@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PITBOT Research</title>
+<meta name="description" content="PITBOT이 혼자 운동하는 순간을 이해하기 위해 진행한 설문, 헬스장 현장 관찰, 운영자 심층 인터뷰, 루틴 심층 인터뷰와 그 결과가 제품이 된 과정.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PITBOT — 리서치">
+<meta property="og:description" content="운동하는 50명의 설문, 헬스장 여덟 곳의 관찰, 운영자와 운동하는 사람들의 인터뷰. PITBOT이 시작된 질문과 답.">
+<meta property="og:image" content="https://pitbot-official.github.io/assets/og.jpg">
+<meta property="og:url" content="https://pitbot-official.github.io/research.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+@font-face { font-family: "Pretendard PB"; src: url("assets/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* 리서치 페이지: 홈과 스타일·스크립트를 공유하지 않는다. 데이터는 캡처 대신 원문 수치로 직접 그린다. 그래프는 흰 바탕 위에서만 쓴다(색 검사 기준 #FFFFFF). */
+:root {
+  --black: #0A0A0B;
+  --char: #141416;
+  --white: #FFFFFF;
+  --fog: #F4F4F2;
+  --stone: #9B9BA2;
+  --ink: #0E0E10;
+  --ink-2: #55565C;
+  --ink-3: #85868C;
+  --line-l: rgba(14,14,16,.12);
+  --line-d: rgba(255,255,255,.14);
+  --orange: #FF6B12;
+  --orange-2: #E85B04;
+  --o1: #FF9F63; --o2: #F2711F; --o3: #C24D00; --o4: #7A2E00;
+  --muted-bar: #C9CACF;
+  --display: "Archivo", "Pretendard PB", "Pretendard", sans-serif;
+  --body: "Pretendard PB", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --pad: clamp(16px, 4.2vw, 64px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--pad); }
+.cond { font-family: var(--display); font-stretch: 62%; font-weight: 900; letter-spacing: -.01em; line-height: .9; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(10,10,11,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; }
+.top .wrap { height: 60px; display: flex; align-items: center; gap: 28px; }
+.logo { display: flex; align-items: center; gap: 9px; text-decoration: none; color: #fff; flex: none; }
+.logo .s { width: 30px; height: 15px; color: var(--orange); }
+.logo .w { width: 84px; height: 13px; }
+.logo em { font-style: normal; font-size: 15px; font-weight: 700; color: rgba(255,255,255,.66); margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--line-d); }
+.top nav { display: flex; gap: 22px; margin-left: auto; }
+.top nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.62); padding: 6px 0; transition: color .25s, box-shadow .25s; }
+.top nav a:hover { color: #fff; }
+.top nav a.on { color: #fff; box-shadow: inset 0 -2px 0 var(--orange); }
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .25s; }
+.pill:hover { background: var(--orange-2); }
+.top .pill { height: 34px; padding: 0 15px; }
+.prog { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--orange); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* sections */
+.sec { padding-block: clamp(96px, 11vw, 160px); }
+.dark { background: var(--black); color: #fff; }
+.fog { background: var(--fog); }
+.band { background: var(--orange); color: var(--ink); padding-block: clamp(80px, 10vw, 140px); }
+.h1 { font-size: clamp(42px, 6.6vw, 100px); font-weight: 800; letter-spacing: -.055em; line-height: 1.08; }
+.h2 { font-size: clamp(30px, 4.3vw, 60px); font-weight: 800; letter-spacing: -.05em; line-height: 1.16; }
+.h3 { font-size: clamp(23px, 2.5vw, 34px); font-weight: 800; letter-spacing: -.045em; line-height: 1.28; }
+.lead { font-size: clamp(17px, 1.45vw, 20px); color: var(--ink-2); max-width: 38em; line-height: 1.75; }
+.dark .lead { color: #B9BAC0; }
+.p { color: var(--ink-2); max-width: 40em; }
+.dark .p { color: #B9BAC0; }
+.p b, .lead b { color: var(--ink); font-weight: 800; }
+.dark .p b, .dark .lead b { color: #fff; }
+.cap { font-size: 14.5px; color: var(--ink-3); line-height: 1.6; }
+.dark .cap { color: #8E8F96; }
+.mt-s { margin-top: 18px; } .mt-m { margin-top: 32px; } .mt-l { margin-top: clamp(48px, 6vw, 80px); } .mt-xl { margin-top: clamp(80px, 10vw, 140px); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.rule { border-top: 1px solid var(--line-l); }
+.dark .rule { border-color: var(--line-d); }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+
+/* hero */
+.hero { padding-block: clamp(110px, 13vw, 190px) clamp(90px, 10vw, 140px); }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: end; }
+.hero .who { font-size: 16px; font-weight: 700; color: var(--orange); }
+.hero .h1 { margin-top: 22px; }
+.hero .lead { margin-top: 30px; }
+.matrix { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(8px, 1.1vw, 14px); max-width: 420px; }
+.matrix i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.16); transition: background .4s, transform .4s; }
+.matrix i.on { background: var(--orange); }
+.matrix-cap { margin-top: 22px; max-width: 420px; font-size: 16px; color: #C9CAD0; }
+.matrix-cap b { color: #fff; font-size: 20px; letter-spacing: -.02em; }
+
+/* flow (조사 흐름) — 심볼의 계단 실루엣에서 온 계단 배치 */
+.stairs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: clamp(48px, 6vw, 80px); align-items: end; }
+.stairs li { padding: 22px 22px 0 0; border-top: 2px solid var(--ink); position: relative; }
+.stairs li:nth-child(1) { margin-top: 160px; } .stairs li:nth-child(2) { margin-top: 120px; } .stairs li:nth-child(3) { margin-top: 80px; } .stairs li:nth-child(4) { margin-top: 40px; } .stairs li:nth-child(5) { margin-top: 0; }
+.stairs { align-items: start; }
+.stairs li.p2 { border-color: var(--orange-2); }
+.stairs .when { font-size: 14.5px; font-weight: 700; color: var(--ink-3); }
+.stairs li.p2 .when { color: var(--orange-2); }
+.stairs h3 { font-size: 20px; font-weight: 800; letter-spacing: -.035em; margin-top: 6px; }
+.stairs p { color: var(--ink-2); font-size: 16px; margin-top: 10px; line-height: 1.65; }
+
+/* chapter band */
+.chap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.chap .no { font-size: clamp(120px, 17vw, 260px); color: var(--ink); }
+.chap .h2 { max-width: 12em; }
+.chap p { margin-top: 18px; font-size: clamp(17px, 1.45vw, 20px); max-width: 34em; color: rgba(14,14,16,.78); }
+
+/* background video */
+.bgfilm { margin-top: clamp(24px, 3vw, 40px); overflow: hidden; background: #fff; aspect-ratio: 16 / 9; }
+.bgfilm video { width: 100%; height: 100%; object-fit: cover; }
+
+/* survey pick */
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 36px; }
+.picks button { text-align: left; padding: 18px 20px; border: 1px solid var(--line-l); border-radius: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; transition: border-color .25s, background .25s, color .25s; }
+.picks button:hover { border-color: var(--ink); }
+.picks button[aria-pressed="true"] { border-color: var(--orange-2); background: #FFF3EA; }
+.skip { margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }
+.verdict { margin-top: 36px; font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; letter-spacing: -.035em; line-height: 1.45; max-width: 30em; }
+.verdict span { color: var(--orange-2); }
+
+/* bar chart */
+.bars { margin-top: 30px; display: grid; gap: 18px; }
+.bars.pending { filter: blur(6px); opacity: .35; pointer-events: none; user-select: none; }
+.brow { display: grid; grid-template-columns: minmax(0, 21em) minmax(0, 1fr); gap: 6px 24px; align-items: center; outline-offset: 6px; }
+.brow .lb { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.brow.em .lb { font-weight: 800; }
+.track { position: relative; height: 18px; margin-right: 7.5em; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0 4px 4px 0; background: var(--muted-bar); transition: width 1s cubic-bezier(.2,.7,.2,1), background .3s; }
+.brow.em .fill { background: var(--orange-2); }
+.brow:hover .fill, .brow:focus-visible .fill { filter: brightness(1.06); }
+.val { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 16px; font-weight: 800; color: var(--ink); opacity: 0; transition: opacity .5s .5s, left 1s cubic-bezier(.2,.7,.2,1); }
+.val small { font-size: 13.5px; font-weight: 600; color: var(--ink-3); margin-left: 6px; }
+.bars.go .val { opacity: 1; }
+.chart-foot { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+details.tbl summary { cursor: pointer; font-size: 14.5px; font-weight: 700; color: var(--ink-2); list-style: none; }
+details.tbl summary::-webkit-details-marker { display: none; }
+details.tbl summary::after { content: " +"; }
+details.tbl[open] summary::after { content: " −"; }
+details.tbl table { margin-top: 12px; border-collapse: collapse; font-size: 15px; min-width: min(100%, 420px); }
+details.tbl th, details.tbl td { text-align: left; padding: 7px 18px 7px 0; border-bottom: 1px solid var(--line-l); font-weight: 600; }
+details.tbl th { color: var(--ink-3); font-size: 13.5px; }
+details.tbl td.n { font-variant-numeric: tabular-nums; text-align: right; }
+.dark details.tbl summary { color: #B9BAC0; }
+.dark details.tbl th, .dark details.tbl td { border-color: var(--line-d); }
+
+/* tooltip */
+.tip { position: fixed; z-index: 80; pointer-events: none; background: var(--ink); color: #fff; border-radius: 6px; padding: 9px 12px 10px; font-size: 14px; line-height: 1.45; max-width: 260px; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.tip.on { opacity: 1; transform: none; }
+.tip b { display: block; font-size: 16px; font-weight: 800; }
+
+/* segmented bar */
+.seg { display: flex; gap: 2px; height: 28px; margin-top: 30px; }
+.seg span { position: relative; border-radius: 4px; display: flex; align-items: center; padding-left: 9px; font-size: 14px; font-weight: 800; white-space: nowrap; min-width: 0; transition: filter .2s; }
+.seg span b { font-weight: 800; }
+.seg span:hover, .seg span:focus-visible { filter: brightness(1.08); }
+.seg span.lt { color: var(--ink); } .seg span.dk { color: #fff; }
+.seg span.hide-l b { visibility: hidden; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 15px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+
+/* voc list */
+.voc { margin-top: clamp(40px, 5vw, 64px); }
+.voc-h, .voc li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.3fr); gap: 24px; }
+.voc-h { font-size: 14px; font-weight: 700; color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.voc li { padding: 20px 0; border-bottom: 1px solid var(--line-l); align-items: baseline; }
+.voc li b { font-size: 17px; letter-spacing: -.03em; }
+.voc li q { font-size: 16px; font-weight: 600; color: var(--ink); quotes: "“" "”"; }
+.voc li span { color: var(--ink-2); font-size: 16px; }
+
+/* injury */
+.inj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(40px, 5vw, 70px); }
+.inj .matrix { max-width: 460px; }
+.inj .matrix i.sub { background: #F7C9A8; }
+.inj-step { display: flex; gap: 8px; margin-top: 26px; }
+.inj-step button { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-d); font-size: 15px; font-weight: 700; color: #C9CAD0; transition: background .25s, color .25s, border-color .25s; }
+.inj-step button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.inj-read { margin-top: 22px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 800; letter-spacing: -.03em; line-height: 1.5; min-height: 3em; }
+.quotes { display: grid; gap: 14px; }
+.quotes blockquote { padding: 20px 22px; border-left: 2px solid var(--orange); background: rgba(255,255,255,.04); font-size: 16.5px; font-weight: 600; line-height: 1.6; color: #E6E6EA; }
+.quotes .cap { margin-top: 4px; }
+
+/* columns (Q17) */
+.cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; height: 220px; margin-top: 30px; border-bottom: 1px solid var(--line-l); max-width: 520px; }
+.cols .c { display: flex; flex-direction: column; align-items: center; justify-content: end; height: 100%; outline-offset: 4px; }
+.cols .c i { width: 24px; border-radius: 4px 4px 0 0; background: var(--muted-bar); height: 0; transition: height 1s cubic-bezier(.2,.7,.2,1); }
+.cols .c.em i { background: var(--orange-2); }
+.cols .c b { font-size: 15px; font-weight: 800; margin-bottom: 8px; opacity: 0; transition: opacity .5s .6s; }
+.cols.go .c b { opacity: 1; }
+.cols-x { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 520px; text-align: center; font-size: 14.5px; color: var(--ink-3); font-weight: 700; margin-top: 8px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); margin-top: clamp(48px, 6vw, 80px); }
+
+/* filter row */
+.frow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+.frow button { height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-l); font-size: 16px; font-weight: 700; transition: background .25s, color .25s, border-color .25s; }
+.frow button:hover { border-color: var(--ink); }
+.frow button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.dark .frow button { border-color: var(--line-d); color: #C9CAD0; }
+.dark .frow button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+
+/* PT conclusion */
+.say { margin-top: clamp(48px, 6vw, 80px); padding-top: 28px; border-top: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); }
+.say .h3 span { color: var(--orange-2); }
+
+/* field (affinity) */
+.aff { margin-top: clamp(48px, 6vw, 72px); display: grid; gap: 0; }
+.area { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--line-d); }
+.area > h3 { font-size: 16px; font-weight: 800; letter-spacing: -.025em; line-height: 1.45; color: #fff; }
+.area > h3 small { display: block; font-size: 14px; font-weight: 600; color: #8E8F96; margin-top: 2px; }
+.clusters { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+.cl { display: grid; gap: 9px; justify-items: start; text-align: left; max-width: 150px; padding: 8px; margin: -8px; border-radius: 6px; transition: background .25s; }
+.cl:hover { background: rgba(255,255,255,.05); }
+.cl .dd { display: grid; grid-template-columns: repeat(5, 8px); gap: 4px; }
+.cl .dd i { width: 8px; height: 8px; border-radius: 50%; background: #6E6F76; transition: background .3s; }
+.cl[aria-pressed="true"] .dd i { background: var(--orange); }
+.cl span { font-size: 14.5px; font-weight: 700; color: #C9CAD0; line-height: 1.4; }
+.cl[aria-pressed="true"] span { color: #fff; }
+.cl em { font-style: normal; font-size: 13px; color: #8E8F96; font-weight: 600; }
+.aff-detail { margin-top: 26px; padding: 26px 28px; border-radius: 6px; background: var(--char); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); }
+.aff-detail .k { font-size: 14.5px; font-weight: 700; color: var(--orange); }
+.aff-detail h4 { font-size: clamp(20px, 2vw, 26px); font-weight: 800; letter-spacing: -.04em; margin-top: 6px; line-height: 1.35; }
+.aff-detail p { color: #C9CAD0; margin-top: 12px; font-size: 16px; }
+.aff-detail .card { align-self: start; padding: 18px 20px; border: 1px dashed rgba(255,255,255,.22); border-radius: 6px; font-size: 16px; color: #E6E6EA; line-height: 1.6; }
+.aff-detail .card small { display: block; font-size: 13.5px; color: #8E8F96; font-weight: 700; margin-bottom: 8px; }
+
+/* measured figures */
+.meas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); margin-top: clamp(48px, 6vw, 72px); }
+.meas figure { border-top: 1px solid var(--line-d); padding-top: 22px; }
+.meas svg { width: 100%; height: auto; display: block; }
+.meas h4 { font-size: 19px; font-weight: 800; letter-spacing: -.035em; margin-top: 20px; line-height: 1.4; }
+.meas p { color: #B9BAC0; font-size: 16px; margin-top: 8px; }
+
+/* owner */
+.owner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); margin-top: clamp(48px, 6vw, 72px); }
+.owner h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 800; letter-spacing: -.04em; line-height: 1.35; padding-top: 22px; border-top: 2px solid var(--ink); }
+.owner h3.warn { border-color: var(--orange-2); }
+.owner > div > p { color: var(--ink-2); margin-top: 14px; }
+.owner ul { margin-top: 18px; }
+.owner li { padding: 12px 0 12px 22px; border-top: 1px solid var(--line-l); font-weight: 600; font-size: 16px; position: relative; }
+.owner li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 8px; height: 2px; background: var(--ink); }
+.owner h3.warn + p + ul li::before { background: var(--orange-2); }
+.reality { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.reality div { padding-top: 18px; border-top: 1px solid var(--line-l); }
+.reality b { display: block; font-size: 17px; letter-spacing: -.03em; line-height: 1.4; }
+.reality p { color: var(--ink-2); font-size: 16px; margin-top: 8px; }
+
+/* insights */
+.ins { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 80px); }
+.ins li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 22px 0; border-top: 1px solid var(--line-l); transition: opacity .35s; }
+.ins li.dim { opacity: .22; }
+.ins .n { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 22px; color: var(--orange-2); line-height: 1.2; }
+.ins b { font-size: 18px; letter-spacing: -.035em; line-height: 1.4; }
+.ins p { grid-column: 2; color: var(--ink-2); font-size: 16px; line-height: 1.65; }
+.ins .who { grid-column: 2; font-size: 13.5px; font-weight: 700; color: var(--ink-3); margin-top: 4px; }
+
+/* questions (HMW) */
+.hmw { margin-top: clamp(40px, 5vw, 64px); }
+.hmw > li { border-top: 1px solid var(--line-d); }
+.hmw > li:last-child { border-bottom: 1px solid var(--line-d); }
+.hq { width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: start; text-align: left; padding: 22px 0; }
+.hq .n { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 20px; color: #6E6F76; line-height: 1.3; }
+.hq .t { font-size: clamp(16.5px, 1.4vw, 19px); font-weight: 700; letter-spacing: -.025em; line-height: 1.5; color: #E6E6EA; }
+.hq .src { display: block; font-size: 14px; font-weight: 600; color: #8E8F96; margin-top: 6px; }
+.hq .tag { font-size: 14px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: var(--orange); color: var(--ink); white-space: nowrap; margin-top: 2px; }
+.hq .tag.open { background: transparent; color: #8E8F96; border: 1px solid var(--line-d); font-weight: 700; }
+.hq[aria-expanded="true"] .n { color: var(--orange); }
+.hq[aria-expanded="true"] .t { color: #fff; }
+.ha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); padding: 0 0 30px 66px; }
+.ha p { color: #C9CAD0; font-size: 16px; }
+.ha p b { color: #fff; display: block; font-size: 18px; margin-bottom: 6px; letter-spacing: -.03em; }
+.media { border-radius: 6px; overflow: hidden; background: #000; aspect-ratio: 16 / 10; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+.media.sq { aspect-ratio: 1; max-width: 360px; }
+.media.contain { background: #F1F3F2; }
+.media.contain video, .media.contain img { object-fit: contain; }
+
+/* chapter 2 */
+.goals { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.goals li { padding-top: 18px; border-top: 2px solid var(--ink); }
+.goals b { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 20px; color: var(--orange-2); }
+.goals p { margin-top: 8px; font-weight: 700; font-size: 17px; letter-spacing: -.025em; line-height: 1.5; }
+.people { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.ppl { display: flex; gap: 10px; flex-wrap: wrap; }
+.ppl span { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 13.5px; font-weight: 800; background: var(--fog); color: var(--ink-2); text-align: center; line-height: 1.2; }
+.ppl span.tr { background: var(--ink); color: #fff; }
+.cards330 { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; max-width: 520px; }
+.cards330 i { aspect-ratio: 1; border-radius: 2px; background: #D7D8DC; }
+.cards330 i.k { background: var(--orange-2); }
+
+.themes { margin-top: clamp(40px, 5vw, 64px); }
+.themes > li { border-top: 1px solid var(--line-l); }
+.themes > li:last-child { border-bottom: 1px solid var(--line-l); }
+.tq { width: 100%; display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; padding: 22px 0; }
+.tq .n { font-size: 14.5px; font-weight: 800; color: var(--ink-3); }
+.tq .t { font-size: clamp(18px, 1.7vw, 23px); font-weight: 800; letter-spacing: -.04em; line-height: 1.4; }
+.tq .tag { font-size: 14px; font-weight: 800; color: var(--orange-2); white-space: nowrap; }
+.tq .pm { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-l); position: relative; margin-left: 12px; flex: none; display: inline-block; vertical-align: middle; }
+.tq .pm::before, .tq .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); }
+.tq .pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s; }
+.tq[aria-expanded="true"] .pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+.ta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); padding: 0 0 34px 90px; }
+.ta .full { font-weight: 700; color: var(--ink); line-height: 1.6; }
+.ta .ans { margin-top: 18px; padding: 16px 18px; background: #FFF3EA; border-radius: 6px; color: var(--ink); font-size: 16px; font-weight: 600; }
+.ta .ans b { color: var(--orange-2); display: block; font-size: 14.5px; margin-bottom: 4px; }
+.mini { margin-top: 20px; display: grid; gap: 10px; }
+.mini div { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.mini span.b { position: relative; height: 10px; }
+.mini span.b i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 3px 3px 0; background: var(--muted-bar); }
+.mini span.b em { position: absolute; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+
+/* closing */
+.end .rows { margin-top: clamp(40px, 5vw, 64px); }
+.end .rows li { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 1fr); gap: 24px; padding: 26px 0; border-top: 1px solid var(--line-d); align-items: baseline; }
+.end .rows li:last-child { border-bottom: 1px solid var(--line-d); }
+.end .rows .cond { font-size: clamp(40px, 4.6vw, 66px); white-space: nowrap; }
+.end .rows p { font-size: clamp(18px, 1.7vw, 23px); font-weight: 700; letter-spacing: -.03em; color: #E6E6EA; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
+.pill.ghost { background: transparent; border: 1px solid var(--line-d); }
+.pill.ghost:hover { background: rgba(255,255,255,.08); }
+.pill.big { height: 50px; padding: 0 26px; font-size: 16px; }
+.notes { margin-top: clamp(64px, 8vw, 110px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.notes div { font-size: 14.5px; color: #8E8F96; line-height: 1.65; }
+.notes b { display: block; color: #C9CAD0; font-size: 15px; margin-bottom: 4px; }
+
+footer { background: var(--black); color: #8E8F96; font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; padding-block: 26px 34px; border-top: 1px solid var(--line-d); }
+footer b { color: #C9CAD0; }
+
+@media (max-width: 1080px) {
+  .top nav { display: none; }
+  .top .pill { margin-left: auto; }
+  .stairs { grid-template-columns: 1fr; }
+  .stairs li { margin-top: 0 !important; padding: 18px 0 22px; }
+  .reality { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .hero .grid, .split, .inj, .duo, .say, .owner, .people, .aff-detail, .ha, .ta { grid-template-columns: 1fr; }
+  .hero .grid { align-items: start; }
+  .chap { grid-template-columns: 1fr; gap: 0; }
+  .picks { grid-template-columns: 1fr; }
+  .brow { grid-template-columns: 1fr; }
+  .track { margin-right: 6.5em; }
+  .voc-h { display: none; }
+  .voc li { grid-template-columns: 1fr; gap: 6px; }
+  .area { grid-template-columns: 1fr; gap: 14px; }
+  .meas { grid-template-columns: 1fr; }
+  .ins { grid-template-columns: 1fr; }
+  .goals { grid-template-columns: 1fr; }
+  .ha { padding-left: 0; }
+  .ta { padding-left: 0; }
+  .tq { grid-template-columns: 1fr auto; }
+  .tq .n { grid-column: 1 / -1; }
+  .end .rows li { grid-template-columns: 1fr; gap: 6px; }
+  .logo em { display: none; }
+  .cards330 { grid-template-columns: repeat(22, 1fr); }
+}
+@media (max-width: 520px) {
+  .reality, .notes { grid-template-columns: 1fr; }
+  .hq { grid-template-columns: 36px minmax(0, 1fr); }
+  .hq .tag { grid-column: 2; justify-self: start; }
+  .tq .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .fill, .val, .cols .c i, .cols .c b, .matrix i { transition: none !important; }
+}
+/* ---------- 근거: 출처 줄, 원본 보기 ---------- */
+.src { margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: var(--ink-3); max-width: 48em; }
+.dark .src { color: #8E8F96; }
+.src q { quotes: "“" "”"; color: var(--ink-2); }
+.dark .src q { color: #C9CAD0; }
+.orig { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.orig:hover { color: var(--orange-2); }
+.dark .orig { color: #C9CAD0; }
+.dark .orig:hover { color: #fff; }
+.chart-foot .acts { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.stairs .rec { margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.stairs .rec a { color: var(--ink-2); font-weight: 700; text-underline-offset: 3px; }
+
+/* ---------- 설문은 이렇게 ---------- */
+.how { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-bottom: clamp(56px, 7vw, 88px); margin-bottom: clamp(56px, 7vw, 88px); border-bottom: 1px solid var(--line-l); }
+.how > button { display: block; width: 100%; border-radius: 10px; overflow: hidden; background: var(--fog); }
+.how > button img { width: 100%; height: auto; }
+.how h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 800; letter-spacing: -.04em; line-height: 1.35; }
+.how dl { margin-top: 18px; display: grid; gap: 0; }
+.how dl div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-l); }
+.how dt { font-size: 15px; font-weight: 800; color: var(--ink-3); }
+.how dd { margin: 0; font-size: 16px; color: var(--ink); line-height: 1.6; }
+
+/* ---------- 서술형 답 (VOC) ---------- */
+.voc-h, .voc li { grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr) minmax(0, 1fr) !important; }
+.voc li { align-items: start !important; }
+.voc li b small { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--ink-3); letter-spacing: 0; }
+.voc .vq { display: grid; gap: 12px; }
+.voc .vq p { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.65; }
+.voc .vq .qt::before { content: "“"; } .voc .vq .qt::after { content: "”"; }
+.voc .vq p small { font-size: 13.5px; font-weight: 700; color: var(--ink-3); margin-left: 6px; white-space: nowrap; }
+.voc li > span { color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+.voc li > span em { display: block; font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--ink-3); margin-bottom: 4px; }
+
+/* ---------- 부상 원인 19개 ---------- */
+.ans19 { display: grid; gap: 0; }
+.ans19 li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line-d); font-size: 16px; line-height: 1.55; color: #9C9DA3; }
+.ans19 li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; margin-top: 8px; background: rgba(255,255,255,.18); }
+.ans19 li.k { color: #F1F1F3; font-weight: 600; }
+.ans19 li.k::before { background: var(--orange); }
+
+/* ---------- 운영자 인터뷰 ---------- */
+.who2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin-top: clamp(40px, 5vw, 56px); }
+.who2 div { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 2px solid var(--ink); }
+.who2 b { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 18px; }
+.who2 p { font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+.og { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 64px); }
+.og section h3 { font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; letter-spacing: -.035em; line-height: 1.4; }
+.og section.warn h3 { color: var(--orange-2); }
+.og blockquote { margin-top: 14px; padding-left: 16px; border-left: 2px solid var(--ink); font-size: 16px; font-weight: 600; line-height: 1.7; color: var(--ink); }
+.og section.warn blockquote { border-color: var(--orange-2); }
+.og blockquote::before { content: "“"; } .og blockquote p::after { content: "”"; }
+.og blockquote p { display: inline; }
+.og cite { display: block; margin-top: 6px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.og cite b { color: var(--ink-2); }
+.brief { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-top: 26px; border-top: 1px solid var(--line-l); }
+.brief button { display: block; width: 100%; border-radius: 10px; overflow: hidden; background: var(--fog); }
+.brief img { width: 100%; height: auto; }
+.brief h4 { font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
+.brief p { margin-top: 10px; font-size: 16px; color: var(--ink-2); line-height: 1.7; }
+.brief blockquote { margin-top: 14px; padding: 16px 18px; background: var(--fog); border-radius: 6px; font-size: 16px; font-weight: 600; line-height: 1.7; }
+
+/* ---------- 현장 기록 ---------- */
+.proto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(48px, 6vw, 80px); }
+.proto figure button { display: block; width: 100%; border-radius: 10px; overflow: hidden; background: #1C1C1F; }
+.proto figure img { width: 100%; height: auto; }
+.proto figcaption { margin-top: 12px; }
+.proto .parts { margin-top: 22px; display: grid; gap: 10px; }
+.proto .parts li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: baseline; color: #C9CAD0; font-size: 16px; line-height: 1.6; }
+.proto .parts b { font-family: var(--display); font-stretch: 62%; font-weight: 900; font-size: 22px; color: var(--orange); line-height: 1; }
+.rule-q { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line-d); font-size: clamp(17px, 1.5vw, 20px); font-weight: 700; line-height: 1.6; color: #fff; letter-spacing: -.02em; }
+.rule-q cite { display: block; margin-top: 8px; font-style: normal; font-size: 14.5px; font-weight: 500; color: #8E8F96; letter-spacing: 0; }
+.visits { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 28px; align-items: start; }
+.vlist { display: grid; gap: 2px; position: sticky; top: 84px; }
+.vlist button { width: 100%; text-align: left; padding: 12px 14px 12px 24px; border-radius: 8px; position: relative; color: #8E8F96; transition: background .2s, color .2s; }
+.vlist button::before { content: ""; position: absolute; left: 9px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: transparent; transition: background .2s; }
+.vlist button:hover { background: rgba(255,255,255,.05); color: #C9CAD0; }
+.vlist button[aria-selected="true"] { background: rgba(255,255,255,.08); color: #fff; }
+.vlist button[aria-selected="true"]::before { background: var(--orange); }
+.vlist .vd { display: block; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vlist b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; margin-top: 2px; }
+.vlist .vt { display: block; font-size: 14px; line-height: 1.45; margin-top: 2px; }
+.vpanel { min-width: 0; }
+.vhead { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--line-d); }
+.vhead h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.04em; line-height: 1.3; }
+.vhead p { font-size: 15px; color: #8E8F96; }
+.vphotos { columns: 3 190px; column-gap: 12px; margin-top: 22px; }
+.vphotos figure { break-inside: avoid; margin: 0 0 16px; }
+.vphotos button { display: block; width: 100%; border-radius: 8px; overflow: hidden; background: #1C1C1F; }
+.vphotos img { width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.vphotos button:hover img { transform: scale(1.03); }
+.vphotos figcaption { margin-top: 7px; font-size: 14px; line-height: 1.5; color: #9C9DA3; }
+.vnone { margin-top: 22px; padding: 16px 18px; border: 1px dashed rgba(255,255,255,.2); border-radius: 8px; font-size: 15px; color: #9C9DA3; line-height: 1.6; }
+.vbody { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); margin-top: 30px; }
+.vbody h4 { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.vrows { margin-top: 12px; display: grid; gap: 14px; }
+.vrows div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+.vrows dt { font-size: 14px; font-weight: 700; color: #8E8F96; line-height: 1.6; }
+.vrows dd { margin: 0; font-size: 16px; line-height: 1.65; color: #E4E4E7; }
+.vins { margin-top: 12px; display: grid; gap: 14px; }
+.vins li { font-size: 16px; line-height: 1.65; color: #E4E4E7; padding-left: 14px; border-left: 1px solid rgba(255,107,18,.55); }
+.vins li span { display: block; font-size: 13.5px; font-weight: 700; color: var(--orange); margin-bottom: 2px; }
+.board { margin-top: 22px; }
+.board button { display: block; width: 100%; border-radius: 10px; overflow: hidden; background: #0F0F11; border: 1px solid var(--line-d); }
+.board img { width: 100%; height: auto; }
+.meas .src { font-size: 14px; }
+
+/* ---------- 크게 보기 ---------- */
+.zv { position: fixed; inset: 0; z-index: 90; background: rgba(6,6,7,.95); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); color: #fff; }
+.zv .zv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.zv .zv-hint { font-size: 14px; color: #8E8F96; }
+.zv .zv-x { height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 15px; font-weight: 700; margin-left: auto; }
+.zv .zv-x:hover { background: rgba(255,255,255,.2); }
+.zv .zv-stage { min-height: 0; display: grid; place-items: center; overflow: auto; overscroll-behavior: contain; margin-top: 10px; }
+.zv .zv-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; background: #fff; }
+.zv.pan .zv-stage { place-items: start; }
+.zv.pan .zv-stage img { max-width: none; max-height: none; border-radius: 0; }
+.zv .zv-cap { max-width: 900px; margin: 12px auto 0; font-size: 15px; line-height: 1.6; color: #C9CAD0; text-align: center; }
+
+/* ---------- 루틴 인터뷰 참여자와 말 ---------- */
+.pp { margin-top: 18px; display: grid; gap: 0; }
+.pp li { padding: 12px 0; border-top: 1px solid var(--line-l); display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.pp b { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 17px; color: var(--ink); }
+.pp b.tr { color: var(--orange-2); }
+.pp p { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.tvoice { margin-top: 16px; display: grid; gap: 12px; }
+.tvoice li { font-size: 16px; font-weight: 600; line-height: 1.65; color: var(--ink); padding-left: 14px; border-left: 2px solid var(--ink); }
+.tvoice li span { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-3); margin-top: 3px; }
+.ta h5 { margin-top: 22px; font-size: 14.5px; font-weight: 800; color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .how, .brief { grid-template-columns: minmax(0, 1fr); }
+  .how > button, .brief button { max-width: 320px; }
+  .how dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .who2, .og { grid-template-columns: minmax(0, 1fr); }
+  .proto { grid-template-columns: minmax(0, 1fr); }
+  .visits { grid-template-columns: minmax(0, 1fr); }
+  .vlist { position: static; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .vlist li { flex: none; scroll-snap-align: start; }
+  .vlist button { width: auto; min-width: 176px; }
+  .vphotos { columns: 2 140px; }
+  .vbody { grid-template-columns: minmax(0, 1fr); }
+  .vrows div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .vphotos img { transition: none; } }
+/* ---------- 한눈에: 알게 된 것 → 제품 ---------- */
+.map-h, .map li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, .45fr); gap: clamp(16px, 3vw, 40px); }
+.map-h { margin-top: 26px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 14px; font-weight: 700; color: var(--ink-3); }
+.map li { padding: 20px 0; border-bottom: 1px solid var(--line-l); align-items: baseline; }
+.map .f b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.025em; line-height: 1.45; }
+.map .f a { display: inline-block; margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-3); text-underline-offset: 3px; }
+.map .f a:hover { color: var(--orange-2); }
+.map .d { font-size: 16px; color: var(--ink-2); line-height: 1.65; }
+.map .pr { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 18px; letter-spacing: -.01em; color: var(--orange-2); text-decoration: none; }
+.map .pr:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 장 머리: 이 장에서 알게 된 것 ---------- */
+.chap .take { margin-top: 26px; display: grid; gap: 8px; }
+.chap .take li { position: relative; padding-left: 20px; font-size: clamp(16px, 1.3vw, 18.5px); font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
+.chap .take li::before { content: ""; position: absolute; left: 0; top: .7em; width: 9px; height: 2px; background: var(--ink); }
+.chap .take a { text-decoration: none; border-bottom: 1px solid rgba(14,14,16,.35); transition: border-color .2s; }
+.chap .take a:hover { border-color: var(--ink); }
+
+/* ---------- 장 끝: 이 장의 발견이 제품에서 ---------- */
+.pstrip { margin-top: clamp(64px, 8vw, 104px); padding-top: 22px; border-top: 2px solid var(--ink); }
+.dark .pstrip { border-color: #fff; }
+.pstrip > h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 800; letter-spacing: -.04em; line-height: 1.35; }
+.pstrip > p { margin-top: 8px; font-size: 16px; color: var(--ink-2); max-width: 46em; }
+.dark .pstrip > p { color: #B9BAC0; }
+.pstrip ol { margin-top: 18px; }
+.pstrip li { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.25fr); gap: 14px; padding: 16px 0; border-top: 1px solid var(--line-l); align-items: baseline; }
+.dark .pstrip li { border-color: var(--line-d); }
+.pstrip .from { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+.pstrip .from small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.dark .pstrip .from { color: #E4E4E7; }
+.dark .pstrip .from small { color: #8E8F96; }
+.pstrip .ar { font-weight: 700; color: var(--ink-3); }
+.pstrip .to { font-size: 16px; color: var(--ink-2); line-height: 1.6; }
+.dark .pstrip .to { color: #C9CAD0; }
+.pstrip .to a { display: inline-block; margin-right: 8px; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 17px; color: var(--orange-2); text-decoration: none; }
+.dark .pstrip .to a { color: var(--orange); }
+.pstrip .to a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 단계 표시(순서가 있는 곳에만) ---------- */
+.sn { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 10px; border-radius: 50%; border: 1.5px solid currentColor; font-family: var(--display); font-stretch: 75%; font-size: .62em; font-weight: 800; vertical-align: .18em; }
+.stp { display: flex; gap: 10px; align-items: baseline; margin-bottom: 16px; font-size: 15px; font-weight: 800; color: var(--ink-3); }
+.stp b { font-family: var(--display); font-stretch: 75%; font-size: 24px; color: var(--orange-2); }
+.dark .stp { color: #8E8F96; }
+.dark .stp b { color: var(--orange); }
+
+/* ---------- 질문 19개: 제품별 묶음 ---------- */
+.hgrp { margin-top: clamp(40px, 5vw, 64px); }
+.hgrp > header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding-bottom: 14px; }
+.hgrp h3 { font-size: clamp(20px, 2vw, 27px); font-weight: 800; letter-spacing: -.04em; color: #fff; }
+.hgrp h3 small { margin-left: 8px; font-size: .62em; font-weight: 700; color: #8E8F96; letter-spacing: 0; }
+.hgrp header p { width: 100%; font-size: 16px; color: #B9BAC0; }
+.hgrp header a { font-size: 14.5px; font-weight: 700; color: #C9CAD0; text-underline-offset: 3px; }
+.hgrp .hmw { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .map-h { display: none; }
+  .map li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pstrip li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pstrip .ar { display: none; }
+}
+.end .rows p small { display: block; margin-top: 10px; font-size: 14.5px; font-weight: 600; color: #8E8F96; letter-spacing: 0; line-height: 1.6; }
+
+/* ===== 2026-11-25 리뉴얼 층: 홈과 같은 결(밝은 머리글, 차분한 장 표지, 넓은 숫자 글꼴, 큰 글씨) ===== */
+:root { --ink: #1F1F1F; --ink-2: #47474C; --ink-3: #6E6E73; --black: #0A0A0A; --line-l: rgba(31,31,31,.12); }
+body { font-size: 17.5px; }
+.cond { font-stretch: normal; font-variation-settings: "wdth" 112; font-weight: 700; letter-spacing: -.02em; }
+.top { background: rgba(255,255,255,.92); color: var(--ink); border-bottom: 1px solid rgba(31,31,31,.08); }
+.top .wrap { height: 64px; }
+.logo { color: var(--ink); }
+.logo em { color: var(--ink-3); border-left-color: rgba(31,31,31,.16); }
+.top nav { gap: 2px; }
+.top nav a { color: var(--ink-2); padding: 7px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.top nav a:hover { color: var(--ink); background: var(--fog); }
+.top nav a.on { color: var(--ink); background: var(--fog); box-shadow: none; }
+.top nav .nn { font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 700; font-size: 12px; color: var(--orange-2); margin-right: 6px; }
+.chapeye { font-size: 14px; font-weight: 700; color: var(--orange-2); margin-bottom: 20px; letter-spacing: -.01em; }
+.dark .chapeye { color: var(--orange); }
+/* chapter openers: calm, numbered, with takeaway cards */
+.band { background: var(--fog); color: var(--ink); padding-block: clamp(110px, 11vw, 170px) clamp(84px, 8vw, 124px); }
+.chap .no { font-size: clamp(54px, 6vw, 92px); color: var(--orange); line-height: 1; margin-bottom: 20px; }
+.chap .h2 { max-width: 16em; }
+.chap p { color: var(--ink-2); }
+.chap .take { margin-top: 38px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; counter-reset: tk; }
+.chap .take li { padding: 20px 22px 22px; background: #fff; border-radius: 16px; font-size: 17px; line-height: 1.5; counter-increment: tk; transition: box-shadow .2s; }
+.chap .take li::before { content: "핵심 " counter(tk); position: static; display: block; width: auto; height: auto; background: none; font-size: 13px; font-weight: 700; color: var(--orange-2); margin-bottom: 10px; letter-spacing: 0; }
+.chap .take a { display: block; border-bottom: 0; }
+.chap .take a::after { content: " →"; color: var(--ink-3); }
+.chap .take li:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.band.nite { background: var(--black); color: #fff; }
+.band.nite .h2 { color: #fff; }
+.band.nite .chap p { color: #B9BAC0; }
+.band.nite .take li { background: #17171A; }
+.band.nite .take a { color: #fff; }
+.band.nite .take a::after { color: #8E8F96; }
+.band.nite .take li::before { color: var(--orange); }
+.band.nite .take li:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+/* sections moved from dark to light */
+.lite .matrix i { background: rgba(31,31,31,.12); }
+.lite .matrix-cap { color: var(--ink-2); }
+.lite .matrix-cap b { color: var(--ink); }
+.lite .ans19 li { border-color: var(--line-l); }
+.lite .ans19 li::before { background: rgba(31,31,31,.2); }
+.lite .inj-step button { border-color: var(--line-l); color: var(--ink-2); }
+.lite .inj-step button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lite .quotes blockquote { background: var(--fog); color: var(--ink); }
+.lite .hmw > li, .lite .hmw > li:last-child { border-color: var(--line-l); }
+.lite .hq .src { color: var(--ink-3); }
+.lite .hq .tag.open { color: var(--ink-3); border-color: var(--line-l); }
+.lite .hq[aria-expanded="true"] .t { color: var(--ink); }
+.lite .ha p { color: var(--ink-2); }
+.lite .ha p b { color: var(--ink); }
+.lite .hgrp h3 { color: var(--ink); }
+.lite .hgrp h3 small { color: var(--ink-3); }
+.lite .hgrp header p { color: var(--ink-2); }
+.lite .hgrp header a { color: var(--ink-2); }
+.chap { grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
+.lite .hq .n { color: var(--ink-3); }
+.lite .hq .t { color: var(--ink); }
+.lite .hq[aria-expanded="true"] .n { color: var(--orange-2); }
+.lite .hq[aria-expanded="true"] .t { color: var(--ink); }
+.lite .ans19 li { color: var(--ink-2); }
+.lite .ans19 li.k { color: var(--ink); }
+.end .rows li { grid-template-columns: minmax(0, 19em) minmax(0, 1fr); }
+.end .rows .cond { font-size: clamp(32px, 3.3vw, 52px); }
+@media (max-width: 720px) { .end .rows li { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .voc-h { display: none; } .voc li { grid-template-columns: 1fr !important; gap: 12px; } .voc li > span { padding-top: 4px; border-top: 1px dashed var(--line-l); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym" viewBox="0 0 88 45"><path fill="currentColor" d="M0.343638 27.4258L19.565 8.20448C19.7834 7.98601 20.0798 7.86328 20.3887 7.86328H30.1992C30.5082 7.86328 30.8045 7.74054 31.023 7.52208L38.2039 0.3412C38.4223 0.122733 38.7186 0 39.0276 0H54.3715C54.6805 0 54.9768 0.122732 55.1953 0.341199L86.9396 32.0855C87.6735 32.8194 87.1537 34.0742 86.1159 34.0742H74.5579C74.249 34.0742 73.9527 34.1969 73.7342 34.4154L64.2235 43.9261C64.005 44.1446 63.7087 44.2673 63.3997 44.2673H1.16737C0.129528 44.2673 -0.390227 43.0125 0.343638 42.2787L8.20691 34.4154C8.42538 34.1969 8.72169 34.0742 9.03064 34.0742H69.2244C70.2622 34.0742 70.782 32.8194 70.0481 32.0855L41.4074 3.44482C40.9525 2.98989 40.2149 2.98989 39.76 3.44482L14.1315 29.0733C13.913 29.2917 13.6167 29.4145 13.3078 29.4145H1.16737C0.129528 29.4145 -0.390226 28.1597 0.343638 27.4258Z"/></symbol>
+    <symbol id="wm" viewBox="0 0 205 32"><g fill="currentColor"><path d="M182.641 31.971V6.85092H169.167V0H204.336V6.85092H190.862V31.971H182.641Z"/><path d="M127.519 25.3484V6.62256C127.519 2.64902 130.168 0 134.141 0H160.815C164.788 0 167.437 2.64902 167.437 6.62256V25.3484C167.437 29.3219 164.788 31.971 160.815 31.971H134.141C130.168 31.971 127.519 29.3219 127.519 25.3484ZM136.928 25.12H158.029C158.759 25.12 159.216 24.6633 159.216 23.9325V8.03841C159.216 7.30765 158.759 6.85092 158.029 6.85092H136.928C136.197 6.85092 135.74 7.30765 135.74 8.03841V23.9325C135.74 24.6633 136.197 25.12 136.928 25.12Z"/><path d="M87.6157 31.971V12.56H112.965C113.695 12.56 114.152 12.1033 114.152 11.3725V8.03841C114.152 7.30765 113.695 6.85092 112.965 6.85092H87.6157V0H115.842C119.77 0 122.373 2.60335 122.373 6.53121V13.1994C124.52 14.2042 125.799 16.3052 125.799 19.0912V25.4397C125.799 29.3676 123.195 31.971 119.267 31.971H87.6157ZM116.39 25.12C117.121 25.12 117.578 24.6633 117.578 23.9325V20.5984C117.578 19.8677 117.121 19.4109 116.39 19.4109H95.837V25.12H116.39Z"/><path d="M64.1954 31.971V6.85092H50.7217V0H85.8903V6.85092H72.4166V31.971H64.1954Z"/><path d="M40.7734 31.971V0H48.9947V31.971H40.7734Z"/><path d="M39.0509 12.7884C39.0509 16.7619 36.4018 19.4109 32.4282 19.4109H8.22123V31.971H0V12.56H29.6421C30.3729 12.56 30.8296 12.1033 30.8296 11.3725V8.03841C30.8296 7.30765 30.3729 6.85092 29.6421 6.85092H0V0H32.4282C36.4018 0 39.0509 2.64902 39.0509 6.62256V12.7884Z"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="PITBOT 홈페이지로">
+      <svg class="s" viewBox="0 0 88 45" aria-hidden="true"><use href="#sym"/></svg>
+      <svg class="w" viewBox="0 0 205 32" aria-hidden="true"><use href="#wm"/></svg>
+      <em>리서치</em>
+    </a>
+    <nav aria-label="리서치 목차">
+      <a href="#flow">한눈에</a>
+      <a href="#ch1"><span class="nn">01</span>운동하는 사람</a>
+      <a href="#ch-field"><span class="nn">02</span>헬스장</a>
+      <a href="#ch-owner"><span class="nn">03</span>운영자</a>
+      <a href="#ch-bridge"><span class="nn">04</span>제품으로</a>
+      <a href="#ch2"><span class="nn">05</span>루틴</a>
+    </nav>
+    <a class="pill" href="./">PITBOT 홈</a>
+  </div>
+  <span class="prog" id="prog" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero dark">
+  <div class="wrap grid">
+    <div>
+      <p class="who">PITBOT 리서치</p>
+      <h1 class="h1">혼자 운동하는 순간, 무엇이 비어 있을까요</h1>
+      <p class="lead">PITBOT은 이 질문에서 시작했습니다. 운동하는 사람 50명에게 묻고, 헬스장 여덟 곳에서 사람들이 운동하는 모습을 기록하고, 헬스장을 운영하는 트레이너 두 명과 루틴을 짜는 여섯 명을 인터뷰했습니다. 숫자마다 어느 질문에서 나왔는지, 관찰마다 언제 어디서 누가 적었는지, 말마다 누가 했는지 함께 적었습니다.</p>
+    </div>
+    <figure>
+      <div class="matrix" id="heroDots" role="img" aria-label="50명 중 40명. 혼자 운동할 때 자세가 정확한지 확인할 방법이 없다고 답한 사람"></div>
+      <figcaption class="matrix-cap"><b>50명 중 40명</b><br>혼자 운동할 때 내 자세가 정확한지 확인할 방법이 없다고 답했습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <h2 class="h2 rv">두 번에 걸쳐, 다섯 가지 방법으로 들여다봤습니다</h2>
+    <p class="lead mt-s rv">5월에는 혼자 운동하는 순간과 그 순간이 일어나는 헬스장을 봤고, 7월 말부터 8월 초까지는 사람들이 루틴을 짜고 고치고 믿는 방식을 들었습니다. 첫 번째 조사는 PIT과 POD의 모양을, 두 번째 조사는 LOOP의 흐름을 정했습니다.</p>
+    <ol class="stairs">
+      <li class="rv"><p class="when">2026년 5월 · 구글 폼</p><h3>설문</h3><p>에브리타임, 고파스, 링커리어에 모집 글을 올려 운동 경험이 있는 사람에게 혼자 운동할 때와 PT를 받을 때의 어려움을 물었습니다.</p><p class="rec">문항 34개 · 서술형 4개<br>5월 11일 밤 응답 50명 기준 <a href="#survey-how">원본 보기</a></p></li>
+      <li class="rv"><p class="when">2026년 5월 5~9일</p><h3>헬스장 현장 관찰</h3><p>팀원 네 명이 헬스장 여덟 곳을 찾아가 같은 기록 양식에 공간, 트레이너, 운동하는 사람의 행동을 적고 사진을 남겼습니다.</p><p class="rec">기록지 8장 · 관찰 메모 카드 224장 <a href="#visits-h">기록 보기</a></p></li>
+      <li class="rv"><p class="when">2026년 5월 10일</p><h3>운영자 심층 인터뷰</h3><p>헬스장을 운영하는 트레이너 두 명과 비대면으로 이야기했습니다. 매출 구조, 사람을 쓰는 일, 회원 관리, PITBOT에 대한 생각을 물었습니다.</p><p class="rec">질문 8개 주제 · 받아 적은 답 228개 <a href="#owner">들은 말</a></p></li>
+      <li class="rv"><p class="when">2026년 5월</p><h3>인사이트와 질문</h3><p>관찰 메모 카드를 분류판에 붙여 묶고 ‘어떻게 하면’ 질문으로 바꿨습니다. 설문과 인터뷰까지 함께 읽어 핵심 인사이트를 정리했습니다.</p><p class="rec">분류판 카드 201장 → 묶음 22개 → 질문 19개<br>세 조사를 합친 인사이트 14개</p></li>
+      <li class="rv p2"><p class="when">2026년 7월 30일~8월 4일</p><h3>루틴 심층 인터뷰</h3><p>트레이너 2명을 포함한 여섯 명과 다섯 번 화상으로 인터뷰했습니다(한 번은 두 사람이 함께 답했습니다). 인터뷰 기록을 카드 330장으로 나누고, 9월 초까지 14개 주제로 묶었습니다.</p><p class="rec">인터뷰 5회 · 6명 · 카드 330장 · 주제 14개 <a href="#routine">기록 보기</a></p></li>
+    </ol>
+    <h3 class="h3 mt-xl rv">알게 된 것이 제품이 되기까지</h3>
+    <p class="p mt-s rv">조사에서 알게 된 것과 그래서 정한 것, 그것이 들어간 제품입니다. 근거를 누르면 그 내용이 있는 곳으로 갑니다.</p>
+    <div class="map-h" aria-hidden="true"><span>알게 된 것과 근거</span><span>그래서 정한 것</span><span>제품</span></div>
+    <ol class="map">
+      <li class="rv"><div class="f"><b>혼자서는 자세가 맞는지 알 수 없었습니다</b><a href="#solo">설문 50명 중 40명 · 부상 원인 답 19개 중 10개가 ‘자세’</a></div><p class="d">운동하는 곁에서 자세를 보고, 그 자리에서 화면과 음성으로 알려 줍니다.</p><a class="pr" href="./#pit">PIT</a></li>
+      <li class="rv"><div class="f"><b>도움은 가까이 있어도 닿지 않았습니다</b><a href="#ask">트레이너에게 묻는 사람 50명 중 9명 · 헬스장 8곳 중 7곳에서 먼저 묻는 장면 없음</a></div><p class="d">부르지 않아도 PIT이 먼저 다가가고, 화면을 보지 않아도 POD이 진동으로 힘 줄 곳을 짚어 줍니다.</p><a class="pr" href="./#pod">PIT · POD</a></li>
+      <li class="rv"><div class="f"><b>헬스장은 좁고, 바닥에는 장비와 소지품이 있었습니다</b><a href="#field-meas">머신 사이 50~80cm · 관찰 기록 8장</a></div><p class="d">컴팩트한 둥근 몸체로 사람을 따라 움직이고, 전면 센서와 카메라로 사람과 기구를 피합니다.</p><a class="pr" href="./#pit">PIT</a></li>
+      <li class="rv"><div class="f"><b>기록은 흩어지고, PT가 끝나면 혼자 이어 가지 못했습니다</b><a href="#pt">PT 받아 본 31명 중 11명 · 운영자 ‘종이에 적고 프로그램에 옮겨요’</a></div><p class="d">PIT·POD·WEAR가 모은 데이터가 자동으로 쌓이고, 오늘의 운동이 다음 운동의 기준이 됩니다.</p><a class="pr" href="./#loop">LOOP</a></li>
+      <li class="rv"><div class="f"><b>운영자는 반복되는 설명에 지쳤고, 로봇을 관리할 부담을 걱정했습니다</b><a href="#owner">운영자 2명 인터뷰</a></div><p class="d">기구 설명과 기록은 PIT과 LOOP가 맡고, 운영자는 한 화면에서 PIT을 보고 부르고 멈춥니다.</p><a class="pr" href="./#business">LOOP Admin</a></li>
+      <li class="rv"><div class="f"><b>사람들은 나와 비슷한 사람의 실제 결과를 보고 루틴을 믿었습니다</b><a href="#routine">루틴 인터뷰 6명 · 카드 330장</a></div><p class="d">실제로 수행한 기록으로만 루틴을 등록하고, 체형이 비슷한 사람의 루틴과 변화 기록을 골라 봅니다.</p><a class="pr" href="./#loop">LOOP</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section class="band" id="ch1">
+  <div class="wrap chap">
+    <p class="cond no" aria-hidden="true">01</p>
+    <div>
+      <h2 class="h2">혼자 운동하는 사람</h2>
+      <p>2026년 5월, 운동 경험이 있는 50명에게 설문으로 물었습니다. 이 장에서 알게 된 것은 네 가지입니다.</p>
+      <ul class="take" aria-label="이 장에서 알게 된 것">
+        <li><a href="#solo">혼자서는 자세가 맞는지 알 수 없었다</a></li>
+        <li><a href="#ask">궁금해도 트레이너에게는 잘 묻지 않았다</a></li>
+        <li><a href="#injury">다친 사람은 자세를, 그만둔 사람은 시간을 꼽았다</a></li>
+        <li><a href="#pt">PT의 효과는 PT가 끝나면 이어지지 않았다</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="background">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2 rv">운동 정보는 넘쳐나지만, 나에게 필요한 코칭은 부족합니다</h2>
+      <p class="lead rv">영상과 피트니스 콘텐츠로 누구나 운동 정보를 쉽게 접합니다. 하지만 그중 내 수준과 목표에 맞는 방법을 찾기는 어렵고, 맞는 운동을 골라도 지금 자세가 맞는지, 강도가 적절한지, 무엇을 고쳐야 하는지 스스로 판단하기에는 한계가 있습니다.</p>
+    </div>
+    <div class="bgfilm rv"><video muted loop playsinline preload="none" data-src="assets/research-background.mp4" poster="assets/research-background-poster.jpg" aria-label="운동 중 부상, 정보 과잉, 혼자 운동의 한계를 보여 주는 배경 영상"></video></div>
+  </div>
+</section>
+
+<!-- SURVEY : 혼자 운동할 때 -->
+<section class="sec" id="solo">
+  <div class="wrap">
+    <div class="how" id="survey-how">
+      <button type="button" data-full="assets/research/recruit-survey.webp" data-cap="설문 모집 카드뉴스. 에브리타임, 고파스, 링커리어에 모집 글과 함께 올렸습니다." aria-label="설문 모집 카드뉴스 크게 보기"><img src="assets/research/recruit-survey.webp" alt="설문 모집 카드뉴스: 당신의 소중한 운동 경험을 들려주세요. 대상 운동 경험이 있는 누구나, 소요시간 약 5-7분, 보상 스타벅스 기프티콘(5인 추첨)" loading="lazy" decoding="async" width="1080" height="1080"></button>
+      <div>
+        <h3>설문은 이렇게 받았습니다</h3>
+        <dl>
+          <div><dt>대상</dt><dd>운동 경험이 있는 누구나</dd></div>
+          <div><dt>모집</dt><dd>에브리타임, 고파스, 링커리어에 모집 글과 카드뉴스를 올렸습니다. 스타벅스 기프티콘을 5명에게 추첨으로 드렸습니다.</dd></div>
+          <div><dt>문항</dt><dd>구글 폼 34문항. 응답자 정보, 운동 현황과 어려움, PT 경험, PitBot 검증의 네 부분이고 서술형이 4개입니다.</dd></div>
+          <div><dt>이 페이지의 숫자</dt><dd>5월 11일 밤에 받아 둔 결과(50명)입니다. 설문은 그 뒤에도 열려 있어 5월 13일에는 52명이 됐고, 비율은 거의 같았습니다. 그래프마다 그날의 구글 폼 결과 화면을 붙였습니다.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <h2 class="h2 rv">혼자 운동할 때, 가장 많은 사람이 어렵다고 한 것은 무엇일까요</h2>
+    <p class="lead mt-s rv">여섯 가지 중 하나를 골라 보세요. 운동 경험이 있는 50명의 답을 보여 드립니다.</p>
+    <div class="picks" id="picks" role="group" aria-label="예상해 보기"></div>
+    <button type="button" class="skip" id="skip">고르지 않고 결과 보기</button>
+    <p class="verdict" id="verdict" aria-live="polite" hidden></p>
+    <div class="bars pending" id="soloBars" role="img" aria-label="혼자 운동할 때의 어려움에 그렇다고 답한 비율"></div>
+    <div class="chart-foot">
+      <p class="cap">Q9. 혼자 운동할 때 어려움, 각 항목에 대해 동의 정도를 표시해주세요. 다섯 단계 중 ‘그렇다’와 ‘매우 그렇다’를 고른 사람의 비율입니다. 응답 50명.</p>
+      <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q9.webp" data-cap="Q9 구글 폼 결과 화면 (5월 11일, 응답 50명). 초록은 ‘그렇다’, 보라는 ‘매우 그렇다’입니다.">구글 폼 원본 보기</button><details class="tbl" id="soloTbl"><summary>표로 보기</summary></details></div>
+    </div>
+
+    <div class="mt-xl">
+      <div class="split">
+        <h3 class="h3 rv">그 불안은 가끔 드는 마음이 아니었습니다</h3>
+        <p class="p rv">혼자 운동할 때 자세가 맞는지 불안했던 경험을 물었을 때, <b>절반이 넘는 52%</b>가 자주 또는 매번 그렇다고 답했습니다. 거의 없다는 답은 50명 중 3명이었습니다.</p>
+      </div>
+      <div class="seg" id="freq" role="img" aria-label="자세가 맞는지 불안했던 경험의 빈도"></div>
+      <div class="legend" id="freqLegend"></div>
+      <div class="chart-foot">
+        <p class="cap">Q11. 혼자 운동할 때 자신의 자세가 맞는지 불안했던 경험이 얼마나 자주 있나요? 응답 50명.</p>
+        <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q11.webp" data-cap="Q11 구글 폼 결과 화면 (5월 11일, 응답 50명)">구글 폼 원본 보기</button><details class="tbl" id="freqTbl"><summary>표로 보기</summary></details></div>
+      </div>
+    </div>
+
+    <div class="voc">
+      <h3 class="h3 rv">숫자 뒤에 있던 답</h3>
+      <p class="p mt-s rv">서술형 질문에 적힌 답을 어려움마다 골라, 고치지 않고 옮겼습니다. 맞춤법도 그대로입니다. 오른쪽은 팀이 설문 분석표에 적어 둔 니즈입니다.</p>
+      <p class="cap mt-s">Q10. 운동을 하면서 가장 힘들거나 답답했던 경험과 그 이유를 자유롭게 적어주세요. (답 38개) · Q13. 자신의 자세가 틀렸다는 것을 알게 된 계기와 그 결과를 적어주세요. (답 37개) · Q34. PitBot이 꼭 추가했으면 하는 기능이나 우려되는 점, 자유로운 의견이 있다면 적어주세요. (답 12개)</p>
+      <div class="chart-foot"><div class="acts"><button type="button" class="orig" data-full="assets/research/form-q10.webp" data-cap="Q10 서술형 답 전체 (구글 폼 결과 화면, 5월 13일)">Q10 답 전체 보기</button><button type="button" class="orig" data-full="assets/research/form-q13.webp" data-cap="Q13 서술형 답 전체 (구글 폼 결과 화면, 5월 13일)">Q13 답 전체 보기</button><button type="button" class="orig" data-full="assets/research/form-q34.webp" data-cap="Q34 서술형 답 전체 (구글 폼 결과 화면, 5월 11일)">Q34 답 전체 보기</button></div></div>
+      <div class="voc-h mt-m"><span>어려움</span><span>서술형 답 그대로</span><span>팀이 읽은 것</span></div>
+      <ul id="vocList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY : 궁금할 때 -->
+<section class="sec fog" id="ask">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2 rv">궁금할 때 트레이너에게 묻는 사람은 열 명에 두 명이 안 됐습니다</h2>
+      <p class="lead rv">대부분은 영상과 감에 기댔습니다. 트레이너에게 물어보기 부담스럽다는 답도 56%였습니다. 도움을 줄 사람이 가까이 있어도 말을 걸기는 어려웠습니다.</p>
+    </div>
+    <div class="bars mt-m" id="askBars" role="img" aria-label="혼자 운동할 때 궁금한 점을 해결하는 방법"></div>
+    <div class="chart-foot">
+      <p class="cap">Q14. 혼자 운동할 때 궁금한 점을 어떻게 해결하시나요? 최대 4개까지 고를 수 있어 합이 100%를 넘습니다. 응답 50명.</p>
+      <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q14.webp" data-cap="Q14 구글 폼 결과 화면 (5월 11일, 응답 50명)">구글 폼 원본 보기</button><details class="tbl" id="askTbl"><summary>표로 보기</summary></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY : 부상 -->
+<section class="sec lite" id="injury">
+  <div class="wrap">
+    <h2 class="h2 rv">부상을 겪은 19명에게 원인을 물었더니, 10명이 ‘자세’라고 적었습니다</h2>
+    <div class="inj">
+      <div>
+        <div class="matrix" id="injDots" role="img" aria-label="50명 중 19명이 운동 중 부상을 경험했고, 원인을 적은 답 19개 중 10개에 자세라는 말이 들어 있습니다"></div>
+        <div class="inj-step" role="group" aria-label="보기 단계">
+          <button type="button" data-k="0" aria-pressed="true">부상을 겪은 사람</button>
+          <button type="button" data-k="1" aria-pressed="false">원인에 ‘자세’를 적은 사람</button>
+        </div>
+        <p class="inj-read" id="injRead" aria-live="polite"></p>
+        <p class="src">Q15. 운동 중 부상을 경험한 적이 있나요? 응답 50명 중 ‘있다’ 19명(38%). 원인을 적은 답 19개 중 ‘자세’라는 말을 쓴 답은 10개이고, 무게, 강도, 기구 사용을 탓한 답까지 합치면 14개입니다.</p>
+      </div>
+      <div>
+        <ol class="ans19" id="ans19" aria-label="부상 원인 서술형 답 19개"></ol>
+        <p class="cap mt-s">Q15-1. 운동 중 부상을 경험한 적이 있다면 추정되는 원인이 무엇이라고 생각하시나요? 5월 11일 결과의 답 19개를 모두, 적힌 그대로 옮겼습니다. 주황 점은 ‘자세’라는 말이 들어간 답입니다.</p>
+        <div class="chart-foot"><div class="acts"><button type="button" class="orig" data-full="assets/research/form-q15-1.webp" data-cap="Q15-1 서술형 답 전체 (구글 폼 결과 화면, 5월 11일, 답 19개)">Q15-1 원본</button><button type="button" class="orig" data-full="assets/research/form-q15.webp" data-cap="Q15 구글 폼 결과 화면 (5월 11일, 응답 50명)">Q15 원본</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY : 멈추는 이유 -->
+<section class="sec" id="stop">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2 rv">운동을 그만두게 만든 가장 큰 이유는 시간이었습니다</h2>
+      <p class="lead rv">운동을 하다 중도에 포기한 이유로 78%가 바쁜 일정과 시간 부족을 골랐습니다. 운동은 마음보다 일정에서 먼저 끊겼습니다.</p>
+    </div>
+    <div class="bars mt-m" id="stopBars" role="img" aria-label="운동을 중도에 포기한 이유"></div>
+    <div class="chart-foot">
+      <p class="cap">Q8. 운동을 시작했다가 중도에 포기한 경험이 있다면 가장 큰 이유는 무엇이었나요? 최대 3개. 응답 50명.</p>
+      <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q8.webp" data-cap="Q8 구글 폼 결과 화면 (5월 11일, 응답 50명)">구글 폼 원본 보기</button><details class="tbl" id="stopTbl"><summary>표로 보기</summary></details></div>
+    </div>
+
+    <div class="duo">
+      <div>
+        <h3 class="h3 rv">출장이나 여행 중에는 84%가 루틴을 지키기 어렵다고 했습니다</h3>
+        <p class="p mt-s rv">장소가 바뀌면 운동이 멈췄습니다. 코칭은 사람이 있는 곳으로 따라가야 했습니다.</p>
+        <div class="cols" id="travel" role="img" aria-label="출장·여행 중 루틴 유지의 어려움, 1부터 5까지"></div>
+        <div class="cols-x" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <div class="chart-foot">
+          <p class="cap">Q17. 출장·여행 중 평소 운동 루틴을 유지하기 얼마나 어려운가요? 5에 가까울수록 어렵다는 뜻입니다. 4와 5를 고른 사람은 50명 중 42명입니다.</p>
+          <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q17.webp" data-cap="Q17 구글 폼 결과 화면 (5월 11일, 응답 50명)">구글 폼 원본 보기</button><details class="tbl" id="travelTbl"><summary>표로 보기</summary></details></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="h3 rv">집에서는 기구와 피드백이 없었습니다</h3>
+        <p class="p mt-s rv">주로 집에서 운동한다는 사람은 40%였습니다. 홈트의 한계로는 기구 부족이 가장 많았고, 피드백과 지도가 없다는 답도 44%였습니다.</p>
+        <div class="bars" id="homeBars" role="img" aria-label="집에서 운동할 때의 한계"></div>
+        <div class="chart-foot">
+          <p class="cap">Q18. 홈트(집에서 하는 운동) 시 가장 큰 한계는 무엇인가요? 최대 3개. 응답 50명. 주로 집에서 운동한다는 답(40%)은 Q5에서 나왔습니다.</p>
+          <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q18.webp" data-cap="Q18 구글 폼 결과 화면 (5월 11일, 응답 50명)">Q18 원본</button><button type="button" class="orig" data-full="assets/research/form-q5.webp" data-cap="Q5 주로 어디서 운동하시나요? 구글 폼 결과 화면 (5월 11일, 응답 50명)">Q5 원본</button><details class="tbl" id="homeTbl"><summary>표로 보기</summary></details></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY : PT -->
+<section class="sec fog" id="pt">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2 rv">PT를 받아 본 사람도, 받지 않은 사람도 같은 벽을 말했습니다</h2>
+      <p class="lead rv">두 집단 모두 비용이 압도적이었습니다. 그다음 이야기가 달랐습니다. 받아 본 사람은 PT가 끝난 뒤를, 받지 않은 사람은 1:1 관계와 시간을 말했습니다.</p>
+    </div>
+    <div class="frow" id="ptFilter" role="group" aria-label="응답 집단">
+      <button type="button" data-g="0" aria-pressed="true">PT를 받아 본 31명</button>
+      <button type="button" data-g="1" aria-pressed="false">받지 않은 19명</button>
+    </div>
+    <div class="bars" id="ptBars" role="img" aria-label="PT에 대한 불만과 받지 않은 이유"></div>
+    <div class="chart-foot">
+      <p class="cap" id="ptCap"></p>
+      <div class="acts"><button type="button" class="orig" data-full="assets/research/form-q23.webp" data-cap="Q23 구글 폼 결과 화면 (5월 11일, PT를 받아 본 31명)">Q23 원본</button><button type="button" class="orig" data-full="assets/research/form-q24.webp" data-cap="Q24 구글 폼 결과 화면 (5월 11일, PT를 받지 않은 19명)">Q24 원본</button><details class="tbl" id="ptTbl"><summary>표로 보기</summary></details></div>
+    </div>
+    <div class="say">
+      <h3 class="h3 rv">PITBOT은 트레이너를 대신하지 않고, <span>트레이너가 곁에 없는 시간</span>을 채우기로 했습니다</h3>
+      <div>
+        <p class="p rv">PT가 주는 교정과 꾸준함은 분명했습니다. 문제는 PT가 없는 시간이었습니다. 받아 본 31명 중 11명(35.5%)이 ‘PT 받을 땐 잘 됐는데 혼자서는 안 됐다’를 골랐고, 받지 않은 19명에게는 비용과 1:1 관계, 시간 맞추기가 벽이었습니다.</p>
+        <p class="src">이 방향은 조사 내내 같았습니다. 관찰 기록 양식에는 처음부터 <q>핏봇이 트레이너를 대체하는 것이 아니라, 현장 운영에서 어떤 부담을 덜 수 있는지 보기 위한 관찰이다.</q>라고 적었고, 5월 9일 목동 기록에는 <q>핏봇은 트레이너가 비어 있는 시간대의 보조 트레이너 역할을 할 수 있음.</q>이라는 메모가 남았습니다. 헬스장 운영자는 PITBOT에 가장 필요한 기능으로 <q>항상 못 붙어 있는 시간에 혼자 운동할 수 있도록 반복 업무 부담을 줄일 수 있는 기능</q>을 꼽았습니다.</p>
+      </div>
+    </div>
+    <div class="pstrip">
+      <h3>이 장의 발견이 제품에서</h3>
+      <p>제품 이름을 누르면 홈페이지의 제품 설명으로 갑니다.</p>
+      <ol>
+        <li><p class="from">혼자서는 자세가 맞는지 알 수 없었다<small>Q9 50명 중 40명 · Q15-1 부상 원인 19개 중 10개</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pit">PIT</a>곁으로 와서 자세를 보고, 화면과 음성으로 바로 알려 줍니다.</p></li>
+        <li><p class="from">궁금해도 트레이너에게는 잘 묻지 않았다<small>Q14 트레이너에게 질문 50명 중 9명 · Q9 물어보기 부담 28명</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pod">POD · WEAR</a>부르지 않아도, 화면을 보지 않아도 진동으로 힘 줄 곳을 짚어 줍니다.</p></li>
+        <li><p class="from">PT가 끝나면 혼자서는 이어 가지 못했다<small>Q23 PT 받아 본 31명 중 11명</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#loop">LOOP</a>PT가 끝나도 기록과 루틴이 남아, 오늘의 운동이 다음 운동의 기준이 됩니다.</p></li>
+        <li><p class="from">장소가 바뀌면 운동이 멈췄다<small>Q17 출장·여행 중 어렵다 50명 중 42명 · Q18 홈트는 기구 부족 32명</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#subscription">구독</a>헬스장에서도 집에서도, 운동하는 곳이 달라져도 구독 하나로 코칭이 이어집니다.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 : 헬스장 -->
+<section class="band nite" id="ch-field">
+  <div class="wrap chap">
+    <p class="cond no" aria-hidden="true">02</p>
+    <div>
+      <h2 class="h2">헬스장이라는 공간</h2>
+      <p>2026년 5월 5일부터 9일까지, 팀원 네 명이 헬스장 여덟 곳을 같은 양식으로 기록했습니다.</p>
+      <ul class="take" aria-label="이 장에서 알게 된 것">
+        <li><a href="#visits-h">트레이너는 카운터와 PT 회원 곁에 있었고, 나머지는 혼자 운동했다</a></li>
+        <li><a href="#visits-h">사람들은 거울을 보고, 세트 사이에는 휴대폰을 봤다</a></li>
+        <li><a href="#field-meas">기구 사이는 50~80cm, 바닥에는 장비와 소지품이 놓여 있었다</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD -->
+<section class="sec dark" id="field">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2 rv">트레이너는 카운터와 PT 회원 곁에 있었고, 나머지는 거울과 휴대폰을 보며 혼자 운동했습니다</h2>
+      <p class="lead rv">2026년 5월 5일부터 9일까지 팀원 네 명이 학교 앞, 아파트 단지, 역세권의 헬스장 여덟 곳을 찾아갔습니다. 모두 같은 기록 양식에 적고 사진을 남겼고, 관찰자마다 기록 옆에 메모를 달았습니다. 메모는 모두 224장이었습니다.</p>
+    </div>
+
+    <div class="proto">
+      <figure class="rv">
+        <button type="button" data-full="assets/research/field-form.webp" data-cap="헬스장 현장 관찰 기록 프로토콜 (빈 양식, 세 쪽)" aria-label="관찰 기록 양식 크게 보기"><img src="assets/research/field-form.webp" alt="헬스장 현장 관찰 기록 프로토콜 빈 양식 세 쪽" loading="lazy" decoding="async" width="2137" height="2260"></button>
+        <figcaption class="cap">관찰 전에 함께 만든 기록 양식. 여덟 번 모두 이 양식에 적었습니다.</figcaption>
+      </figure>
+      <div>
+        <h3 class="h3 rv"><span class="sn">1</span>같은 양식으로 여덟 번 적었습니다</h3>
+        <ol class="parts">
+          <li><b>A</b><span>공간과 환경. 동선, 대기, 스마트폰, 트레이너가 서는 곳과 하는 일, 구역마다의 기구</span></li>
+          <li><b>B</b><span>PITBOT의 형태와 이동 근거. 기구 사이 폭, 트레이너가 서는 거리, 화면이 있어야 할 눈높이</span></li>
+          <li><b>C</b><span>사람의 행동. 3~5명을 골라 운동 전, 중, 후를 보고, 트레이너가 있으면 교정 방식과 빈도를 적기</span></li>
+        </ol>
+        <blockquote class="rule-q">“핏봇이 트레이너를 대체하는 것이 아니라, 현장 운영에서 어떤 부담을 덜 수 있는지 보기 위한 관찰이다.”<cite>기록 양식 4번 ‘트레이너·직원 행동 관찰’의 안내 문장. 사진 칸에는 ‘사람의 얼굴이나 개인정보가 나오지 않도록 주의한다’고 적었습니다. 당시 이름은 핏봇(PitBot)이었습니다.</cite></blockquote>
+      </div>
+    </div>
+
+    <h3 class="h3 mt-xl rv" id="visits-h"><span class="sn">2</span>기록지 여덟 장</h3>
+    <p class="p mt-s rv">날짜를 누르면 그날의 사진과 기록, 관찰자의 메모를 볼 수 있습니다. 기록과 메모는 적힌 그대로이고, 사진 설명은 양식의 ‘촬영 위치 / 촬영 이유 / 핏봇 관련 시사점’ 칸이나 같은 구역의 기록을 옮긴 것입니다. 얼굴이 보이는 사람은 흐리게 처리했습니다.</p>
+    <div class="visits">
+      <ol class="vlist" id="vlist" role="tablist" aria-label="관찰 기록 여덟 장"></ol>
+      <article class="vpanel" id="vpanel" role="tabpanel" aria-live="polite"></article>
+    </div>
+
+    <h3 class="h3 mt-xl rv"><span class="sn">3</span>메모 224장 중 201장을 분류판에 붙였습니다</h3>
+    <p class="p mt-s rv">기록지 여덟 장에서 나온 메모를 한곳에 모은 뒤, 그중 201장을 분류판에 붙여 7개 영역, 22개 묶음으로 나눴습니다. 아래 그림의 점 하나가 분류판에 붙은 카드 한 장입니다.</p>
+    <div class="board rv"><button type="button" data-full="assets/research/board-field.webp" data-pan="1" data-cap="에스노그라피 1차 분류판 원본. 숫자는 묶음 번호입니다. 초록 점은 ‘어떻게 하면’ 질문으로 이어진 묶음, 분홍 카드는 다시 확인이 필요하다고 표시한 메모입니다. 끌어서 둘러볼 수 있습니다." aria-label="분류판 원본 크게 보기"><img src="assets/research/board-field-s.webp" alt="메모 카드 201장이 22개 묶음으로 붙어 있는 분류판 원본" loading="lazy" decoding="async" width="1600" height="577"></button></div>
+    <p class="cap mt-s">분류판 원본. 누르면 카드 글씨까지 읽을 수 있는 크기로 열립니다.</p>
+    <div class="aff mt-l" id="aff" aria-label="현장 관찰 메모 분류"></div>
+    <div class="aff-detail" id="affDetail" aria-live="polite"></div>
+    <p class="cap mt-s">점 하나가 분류판에 붙은 카드 한 장입니다. 묶음을 누르면 팀이 묶음에 붙인 설명과 그 묶음의 카드 한 장을 볼 수 있습니다.</p>
+
+    <h3 class="h3 mt-xl rv" id="field-meas"><span class="sn">4</span>현장에서 적어 온 숫자</h3>
+    <div class="meas">
+      <figure class="rv">
+        <svg viewBox="0 0 320 220" role="img" aria-label="트레이너가 회원과 유지하는 거리. 평소 1m, 직접 터치하며 가르칠 때 50cm">
+          <circle cx="160" cy="112" r="96" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+          <circle cx="160" cy="112" r="50" fill="none" stroke="#FF6B12" stroke-width="1.5"/>
+          <circle cx="160" cy="112" r="14" fill="#FF6B12"/>
+          <circle cx="214" cy="40" r="7" fill="#fff"/>
+          <circle cx="190" cy="74" r="7" fill="#fff" opacity=".55"/>
+          <text x="226" y="34" fill="#C9CAD0" font-size="13" font-weight="700">평소 1m</text>
+          <text x="216" y="112" fill="#FF6B12" font-size="13" font-weight="700">터치할 때 50cm</text>
+        </svg>
+        <h4>트레이너는 평소 1m, 손으로 고칠 때는 50cm까지 다가갔습니다</h4>
+        <p class="src">5월 6일 우면동 기록 <q>평소에는 약 1m 내외 / 직접 터치하며 티칭해줄 때는 50cm 내외</q> · 5월 5일 안암동 기록 <q>1M 정도 거리를 둠.</q> · 5월 6일 삼성중앙역 기록 <q>한 회원당 약 15~25회 교정 발생. 세트당 2~3회 멘트</q></p>
+      </figure>
+      <figure class="rv">
+        <svg viewBox="0 0 320 220" role="img" aria-label="머신과 머신 사이 간격 50에서 80cm">
+          <rect x="22" y="40" width="96" height="140" rx="6" fill="#2A2A2E"/>
+          <rect x="202" y="40" width="96" height="140" rx="6" fill="#2A2A2E"/>
+          <line x1="118" y1="110" x2="202" y2="110" stroke="#FF6B12" stroke-width="1.5"/>
+          <line x1="118" y1="98" x2="118" y2="122" stroke="#FF6B12" stroke-width="1.5"/>
+          <line x1="202" y1="98" x2="202" y2="122" stroke="#FF6B12" stroke-width="1.5"/>
+          <text x="160" y="92" fill="#FF6B12" font-size="15" font-weight="800" text-anchor="middle">50~80cm</text>
+          <text x="70" y="114" fill="#8E8F96" font-size="12" font-weight="700" text-anchor="middle">머신</text>
+          <text x="250" y="114" fill="#8E8F96" font-size="12" font-weight="700" text-anchor="middle">머신</text>
+        </svg>
+        <h4>머신 사이는 50~80cm였습니다</h4>
+        <p class="src">5월 5일 안암동 기록 <q>머신끼리 가까이 붙어있는 경우에는 50-60cm 정도</q> · 5월 6일 우면동 기록 <q>근력 머신의 경우 사람이 겨우 지나갈 정도로 협소, 대략 80cm 내외</q> · 5월 6일 아파트 상가 기록 <q>팔 한 쪽만 뻗어도 옆 기구에 닿을 만큼 간격이 매우 좁음.</q></p>
+      </figure>
+      <figure class="rv">
+        <svg viewBox="0 0 320 220" role="img" aria-label="하루 중 평일 저녁 7시에서 8시가 가장 붐볐습니다">
+          <rect x="16" y="96" width="288" height="28" rx="4" fill="rgba(255,255,255,.12)"/>
+          <rect x="244" y="96" width="24" height="28" rx="4" fill="#FF6B12"/>
+          <line x1="256" y1="60" x2="256" y2="92" stroke="#FF6B12" stroke-width="1.5"/>
+          <text x="256" y="52" fill="#FF6B12" font-size="14" font-weight="800" text-anchor="middle">19~20시</text>
+          <text x="16" y="150" fill="#8E8F96" font-size="12" font-weight="700">0시</text>
+          <text x="160" y="150" fill="#8E8F96" font-size="12" font-weight="700" text-anchor="middle">12시</text>
+          <text x="304" y="150" fill="#8E8F96" font-size="12" font-weight="700" text-anchor="end">24시</text>
+        </svg>
+        <h4>평일 저녁 7~8시에 가장 붐볐습니다</h4>
+        <p class="src">5월 6일 청담역 기록 <q>평일 저녁 19~20시 피크타임에는 직장인 + PT 회원 중심으로 사람이 몰리고, 통로 동선이 겹치며 멈칫하는 장면이 빈번해진다.</q> · 같은 날 24시간 헬스장 기록의 메모 <q>24시간 운영의 특성상 새벽·심야 사용자도 핏봇 케어 대상이 될 수 있다.</q></p>
+      </figure>
+    </div>
+    <p class="cap mt-m">세 숫자는 관찰자가 현장에서 보고 기록지에 ‘약’, ‘정도’로 적은 어림값입니다.</p>
+    <div class="pstrip">
+      <h3>이 장의 발견이 PIT의 모양이 되었습니다</h3>
+      <p>기록지에 적힌 공간의 조건이 PIT의 몸체와 주행, 화면을 정했습니다.</p>
+      <ol>
+        <li><p class="from">머신 사이는 50~80cm였다<small>5월 5일 안암동 · 5월 6일 우면동 기록</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pit">PIT</a>컴팩트한 크기와 둥근 몸체로 기구 사이와 벤치 주변에서도 움직입니다.</p></li>
+        <li><p class="from">바닥에 장비가 놓여 있고, 사람이 통로를 막았다<small>5월 5일 안암동 · 5월 6일 삼성중앙역 · 5월 7일 개운사길 기록</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pit">PIT</a>전면 장애물 감지 센서와 카메라가 이동 경로의 사람과 운동 기구를 알아보고 충돌을 막습니다.</p></li>
+        <li><p class="from">자세마다 눈높이가 다르고, 누우면 화면이 보이지 않았다<small>5월 6일 아파트 상가 · 5월 7일 압구정 기록</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pit">PIT</a>시선 높이에 맞춰 각도가 바뀌는 화면으로 보여 주고, 화면이 안 보일 때는 음성으로 교정하고 세트를 셉니다.</p></li>
+        <li><p class="from">사람은 계속 자리를 옮겼다. 고정된 기계라면 옮길 때마다 다시 로그인해야 한다<small>5월 7일 압구정 기록 메모 23</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pit">PIT</a>사용자를 따라 이동하고, 얼굴을 인식해 자리를 옮겨도 같은 루틴을 이어 갑니다.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3 : 운영자 -->
+<section class="band" id="ch-owner">
+  <div class="wrap chap">
+    <p class="cond no" aria-hidden="true">03</p>
+    <div>
+      <h2 class="h2">헬스장을 운영하는 사람</h2>
+      <p>2026년 5월 10일, 트레이너를 겸하는 헬스장 운영자 두 명을 인터뷰했습니다.</p>
+      <ul class="take" aria-label="이 장에서 알게 된 것">
+        <li><a href="#owner">매출은 PT에, 하루는 반복되는 설명에 묶여 있었다</a></li>
+        <li><a href="#owner">기구 사용법 안내, 부상 감지, 기록 자동 저장을 먼저 원했다</a></li>
+        <li><a href="#owner">로봇을 관리할 부담과 결과에 대한 책임을 걱정했다</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="sec" id="owner">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2 rv">매출은 PT에, 하루는 반복되는 설명에 묶여 있었습니다</h2>
+      <p class="lead rv">5월 10일 밤, 비대면으로 두 사람을 차례로 인터뷰했습니다. 매출이 어디서 나오는지, 사람을 쓰는 일, 회원 관리, 기구 사고, 그리고 PITBOT 같은 기계가 헬스장에 들어온다면 어떨지 물었습니다. 아래 말은 녹음을 받아 적은 기록에서 그대로 옮겼습니다.</p>
+    </div>
+    <div class="who2">
+      <div><b>I-01</b><p>개인 헬스장 운영자. 1년 넘게 운영, 직원 5명(PT 트레이너 3명 포함)</p></div>
+      <div><b>I-02</b><p>1:1 PT만 하는 샵을 혼자 운영하는 트레이너. 회원 약 15명, 대형 헬스장 팀장 경험</p></div>
+    </div>
+    <div class="og" id="ownList"></div>
+    <div class="brief">
+      <button type="button" data-full="assets/research/recruit-interview.webp" data-cap="운영자 인터뷰 모집 카드뉴스" aria-label="운영자 인터뷰 모집 카드뉴스 크게 보기"><img src="assets/research/recruit-interview.webp" alt="운영자 인터뷰 모집 카드뉴스: 헬스장 사장님들의 운영 경험을 들려주세요. 대상 헬스장 운영자 누구나, 진행 방식 비대면 인터뷰, 소요시간 약 90분 내외, 보상 현금 20,000원" loading="lazy" decoding="async" width="1080" height="1080"></button>
+      <div>
+        <h4>인터뷰는 이렇게 했습니다</h4>
+        <p>모집 글로 운영자를 찾고, 질문지의 여덟 가지 주제(운영 현황, 비용, 인력, 트레이너 겸직, 회원 확보와 이탈, 기구를 잘못 쓰는 일, 기술 도입, PitBot)를 차례로 물었습니다. PitBot 차례에는 화면으로 방향을 이렇게 소개하고, 기능마다 생각을 물었습니다.</p>
+        <blockquote>“트레이너를 완전히 대체하기보다는, 트레이너가 항상 붙어 있지 못하는 시간에 회원이 혼자 운동할 수 있도록 돕고, 운영자는 회원 관리와 반복 안내 업무의 부담을 줄일 수 있도록 돕는 방향을 생각하고 있습니다.”</blockquote>
+        <p class="src">세 번째 운영자 인터뷰도 잡혀 있었지만 진행 기록이 남아 있지 않아 두 명의 말만 실었습니다.</p>
+      </div>
+    </div>
+    <div class="pstrip">
+      <h3>이 장의 발견이 제품에서</h3>
+      <p>운영자가 원한 것과 걱정한 것을 함께 반영했습니다.</p>
+      <ol>
+        <li><p class="from">같은 설명을 되풀이하는 일이 가장 지쳤다<small>운영자 I-01</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#pit">PIT</a>기구 설명과 기록처럼 반복되는 일을 맡아, 트레이너가 1:1 지도에 집중하게 돕습니다.</p></li>
+        <li><p class="from">기록은 종이에 적고 다시 옮겼다<small>운영자 I-02</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#loop">LOOP</a>PIT·POD·WEAR가 모은 운동 데이터가 자동으로 쌓입니다.</p></li>
+        <li><p class="from">로봇까지 관리하게 될까 걱정했다<small>운영자 I-02</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#business">LOOP Admin</a>혼잡도와 PIT 상태를 한 화면에서 보고, 필요하면 바로 부르거나 일부·전체를 멈춥니다.</p></li>
+        <li><p class="from">결과의 책임은 트레이너가 져야 한다<small>운영자 I-02</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#about">PITBOT</a>트레이너를 대신하지 않고, 트레이너가 곁에 없는 시간을 채웁니다.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4 : 제품으로 -->
+<section class="band" id="ch-bridge">
+  <div class="wrap chap">
+    <p class="cond no" aria-hidden="true">04</p>
+    <div>
+      <h2 class="h2">발견에서 제품으로</h2>
+      <p>세 조사를 합쳐 인사이트를 정리하고, 분류판의 묶음마다 ‘어떻게 하면’ 질문을 붙인 뒤, 질문마다 제품의 답을 찾았습니다.</p>
+      <ul class="take" aria-label="이 장에서 알게 된 것">
+        <li><a href="#insights">세 조사를 합친 인사이트 14개</a></li>
+        <li><a href="#answer">‘어떻게 하면’ 질문 19개 중 14개에 제품의 답을 찾았다</a></li>
+        <li><a href="#answer">나머지 5개는 아직 풀고 있다</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="sec" id="insights">
+  <div class="wrap">
+    <p class="stp"><b>1</b>세 조사를 합친 인사이트</p>
+    <div class="split">
+      <h2 class="h2 rv">열네 개의 인사이트, 세 사람의 문제</h2>
+      <p class="lead rv">5월 중간 발표에서 설문, 관찰, 운영자 인터뷰를 함께 읽고 핵심 인사이트 14개로 정리했습니다. 위의 숫자와 기록, 말이 이 문장들의 근거입니다. 누구의 문제인지 골라 보세요.</p>
+    </div>
+    <div class="frow" id="insFilter" role="group" aria-label="누구의 문제인지 고르기">
+      <button type="button" data-a="all" aria-pressed="true">전체</button>
+      <button type="button" data-a="user" aria-pressed="false">운동하는 사람</button>
+      <button type="button" data-a="maker" aria-pressed="false">루틴을 만드는 사람</button>
+      <button type="button" data-a="owner" aria-pressed="false">운동 공간 운영자</button>
+    </div>
+    <ul class="ins" id="insList"></ul>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="sec fog lite" id="answer">
+  <div class="wrap">
+    <p class="stp"><b>2</b>질문에서 제품의 답으로</p>
+    <div class="split">
+      <h2 class="h2 rv">‘어떻게 하면’ 질문 19개가 제품의 모양을 정했습니다</h2>
+      <p class="lead rv">분류판의 묶음마다 ‘어떻게 하면 ~할 수 있을까?’라는 질문을 붙이고, 답을 맡은 제품별로 나눴습니다. 질문을 누르면 그 답과 화면을 볼 수 있습니다. 아직 풀지 못한 질문도 그대로 두었습니다.</p>
+    </div>
+    <p class="mt-m"><button type="button" class="orig" data-full="assets/research/board-hmw.webp" data-pan="1" data-cap="‘어떻게 하면’ 질문 보드 원본. 질문 앞 번호는 분류판의 묶음 번호입니다.">질문 보드 원본 보기</button></p>
+    <div id="hmwGroups"></div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="band" id="ch2">
+  <div class="wrap chap">
+    <p class="cond no" aria-hidden="true">05</p>
+    <div>
+      <h2 class="h2">루틴을 고르고 믿는 기준</h2>
+      <p>2026년 7월 30일부터 8월 4일까지, LOOP를 설계하기 전에 루틴을 직접 짜고 쓰는 여섯 명(트레이너 2명 포함)과 다섯 번 화상으로 인터뷰했습니다.</p>
+      <ul class="take" aria-label="이 장에서 알게 된 것">
+        <li><a href="#routine">루틴은 남의 것을 가져와 내 몸에 맞게 고쳐 쓴다</a></li>
+        <li><a href="#routine">오늘의 무게는 지난번 기록과 오늘의 컨디션이 정한다</a></li>
+        <li><a href="#routine">믿음은 나와 비슷한 사람의 실제 결과에서 나온다</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="routine">
+  <div class="wrap">
+    <h2 class="h2 rv">사람들은 루틴을 어떻게 짜고, 언제 고치고, 무엇을 믿을까요</h2>
+    <ol class="goals">
+      <li class="rv"><b>1</b><p>루틴을 설계하는 실제 사고 과정과 결정의 순서를 이해합니다.</p></li>
+      <li class="rv"><b>2</b><p>운동 중 실제로 행동을 바꾸는 정보와, 결과를 믿게 만드는 지표를 확인합니다.</p></li>
+      <li class="rv"><b>3</b><p>트레이너와 직접 운동하는 사람이 루틴을 짜는 방식의 차이를 찾습니다.</p></li>
+    </ol>
+    <div class="people">
+      <div>
+        <h3 class="h3">인터뷰한 사람</h3>
+        <ul class="pp">
+          <li><b>I-01</b><p>25세 대학생. 운동 1년, 주 1~3회. SNS 루틴을 보고 따라 하는 사람</p></li>
+          <li><b>I-02</b><p>29세 간호사. 운동 3년, 주 3~4회. 동석한 한 사람과 함께 답했습니다</p></li>
+          <li><b class="tr">I-03</b><p>25세 트레이너, 대학생. 운동 6년. 회원 22명의 루틴을 짭니다</p></li>
+          <li><b>I-04</b><p>25세 대학생. 운동 5년, 주 5~6회. 스스로 루틴을 짭니다</p></li>
+          <li><b class="tr">I-05</b><p>34세 헬스장 트레이너. 운동 10년, 주 4~5회</p></li>
+        </ul>
+        <p class="p mt-m">최근 운동을 떠올리는 질문에서 시작해 루틴을 짜는 순서, 고치는 순간, 운동 중에 보는 정보, 결과를 믿게 하는 근거, 써 본 앱의 불편까지 일곱 단계로 물었고, 마지막에는 LOOP 시안 화면을 보여 주며 의견을 들었습니다. 인터뷰가 끝나면 진행한 팀원이 문답을 받아 적었습니다.</p>
+      </div>
+      <figure>
+        <div class="cards330" id="cards330" role="img" aria-label="인터뷰 카드 330장"></div>
+        <figcaption class="cap mt-s">받아 적은 문답을 한 문장씩 카드로 나눈 330장. 같은 이야기를 묶어 14개 주제로 정리했습니다.</figcaption>
+        <p class="mt-s"><button type="button" class="orig" data-full="assets/research/board-routine-cards.webp" data-pan="1" data-cap="인터뷰 카드 330장 원본. 인터뷰마다 한 줄씩 쌓았습니다.">카드 330장 원본 보기</button> <button type="button" class="orig" data-full="assets/research/board-routine-mt1.webp" data-pan="1" data-cap="주제 묶음 정리판 원본 (주제 1~7)">주제 정리판 원본 보기</button></p>
+      </figure>
+    </div>
+
+    <h2 class="h2 mt-xl rv">열네 개의 주제, 그리고 LOOP의 답</h2>
+    <p class="lead mt-s rv">주제를 누르면 그 주제가 나온 인터뷰의 말과 카드 묶음, 그리고 그 이야기가 LOOP의 어떤 화면이 되었는지 볼 수 있습니다.</p>
+    <ul class="themes" id="themeList"></ul>
+    <p class="cap mt-s">묶음 옆 숫자는 그 묶음에 붙은 카드 수입니다. 한 카드가 여러 묶음에 붙기도 해 합이 330장보다 많습니다.</p>
+    <div class="pstrip">
+      <h3>이 장의 발견이 LOOP가 되었습니다</h3>
+      <p>주제마다 이어진 화면은 위 목록에서 주제를 열면 영상으로 볼 수 있습니다.</p>
+      <ol>
+        <li><p class="from">남의 루틴을 가져와 내 몸에 맞게 고쳐 쓴다<small>주제 1 · I-01</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#loop">루틴 찾기</a>체형이 비슷한 사람의 루틴, 실제 변화 기록이 있는 루틴을 골라 봅니다.</p></li>
+        <li><p class="from">오늘의 무게는 오늘의 컨디션이 정한다<small>주제 2·3 · I-01, I-02</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#loop">오늘 컨디션</a>운동 전에 컨디션과 주의할 부위를 고르면 루틴의 강도와 구성이 바뀝니다.</p></li>
+        <li><p class="from">기록은 다음 운동을 바꿔 줄 때 쓸모가 있다<small>주제 6 · I-01, I-03</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#loop">운동 리포트</a>운동 데이터가 자동으로 기록되고, 리포트가 다음 운동에서 바꿀 점을 짚어 줍니다.</p></li>
+        <li><p class="from">나와 비슷한 사람의 실제 결과를 믿는다<small>주제 7·13 · I-01, I-02</small></p><span class="ar" aria-hidden="true">→</span><p class="to"><a href="./#loop">루틴 등록</a>실제로 수행한 기록으로 루틴을 등록하고, 전후 사진과 수행 데이터를 후기로 남깁니다.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- END -->
+<section class="sec dark end" id="end">
+  <div class="wrap">
+    <h2 class="h2 rv">그래서 PITBOT은</h2>
+    <ul class="rows">
+      <li class="rv"><span class="cond">PIT</span><p>혼자 운동하는 순간 곁으로 와서 자세를 보고, 화면과 음성으로 알려 줍니다.<small>01 자세를 확인할 방법이 없다 · 02 좁고 붐비는 헬스장 · 03 반복되는 설명</small></p></li>
+      <li class="rv"><span class="cond">POD · WEAR</span><p>화면을 보지 않아도, 진동으로 힘을 줄 곳을 짚어 줍니다.<small>01 궁금해도 묻지 않는다 · 02 화면을 보기 어려운 자세</small></p></li>
+      <li class="rv"><span class="cond">LOOP</span><p>오늘의 운동을 기록해 다음 운동의 기준으로 만들고, 내 운동 경험을 누군가의 루틴으로 잇습니다.<small>01 PT가 끝나면 이어지지 않는다 · 03 흩어진 기록 · 05 비슷한 사람의 실제 결과를 믿는다</small></p></li>
+    </ul>
+    <div class="ctas">
+      <a class="pill big" href="./">PITBOT 제품 보기</a>
+      <a class="pill big ghost" href="./#subscription">얼리버드 예약</a>
+    </div>
+    <div class="notes">
+      <div><b>설문</b>2026년 5월, 구글 폼 34문항. 5월 11일 결과 50명 기준(13일 최종 52명). PT 문항은 받아 본 31명과 받지 않은 19명이 각각 답했습니다.</div>
+      <div><b>헬스장 현장 관찰</b>2026년 5월 5~9일. 팀원 4명, 헬스장 8곳, 기록지 8장, 관찰 메모 224장, 분류판 카드 201장.</div>
+      <div><b>운영자 심층 인터뷰</b>2026년 5월 10일, 비대면. 트레이너를 겸하는 헬스장 운영자 2명. 녹음을 받아 적은 답 228개.</div>
+      <div><b>루틴 심층 인터뷰</b>2026년 7월 30일~8월 4일, 화상. 트레이너 2명을 포함한 6명, 5회. 인터뷰 카드 330장, 주제 14개.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>PITBOT</b> · YOUR TRAINER, ALWAYS ON</span>
+    <span>Team <b>곽예소 · 이호진 · 전지민 · 최혜윤</b> · 고려대학교 제품개발 (Capstone Design)</span>
+    <span>© 2026 PITBOT</span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="zv" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기" hidden>
+  <div class="zv-top"><span class="zv-hint"></span><button type="button" class="zv-x">닫기</button></div>
+  <div class="zv-stage"></div>
+  <p class="zv-cap" id="lbCap"></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- 데이터 (Figma 졸전_제품개발 원문: WK10 설문 분석, WK13 User Research, WK11 에스노그라피 분류, 유저리서치 인터뷰 정리) ---------- */
+  var N = 50;
+  var SOLO = [ // Q9. 그렇다+매우 그렇다
+    { k: 'pose', t: '내 자세가 정확한지 확인할 방법이 없다', n: 40 },
+    { k: 'gear', t: '어떤 기구를 어떻게 써야 할지 모르겠다', n: 35 },
+    { k: 'ask', t: '트레이너에게 물어보기 부담스럽다', n: 28 },
+    { k: 'effect', t: '효과가 있는지 객관적으로 확인하기 어렵다', n: 35 },
+    { k: 'flow', t: '출장·이동·바쁜 일정으로 운동 흐름이 자주 끊긴다', n: 31 },
+    { k: 'eyes', t: '헬스장에서 다른 사람의 시선이 신경 쓰인다', n: 17 }
+  ];
+  var FREQ = [ // Q11
+    { t: '거의 없다', n: 3, c: 'var(--o1)', ink: 'lt' },
+    { t: '가끔 있다', n: 19, c: 'var(--o2)', ink: 'lt' },
+    { t: '자주 있다', n: 15, c: 'var(--o3)', ink: 'dk' },
+    { t: '매번 있다', n: 11, c: 'var(--o4)', ink: 'dk' },
+    { t: '혼자 운동하지 않는다', n: 2, c: 'var(--muted-bar)', ink: 'lt' }
+  ];
+  var VOC = [{"t":"내 자세가 맞는지 모른다","n":"Q9-1 · 50명 중 40명","q":[["혼자서 운동을 할때 동영상을 찍으며 자세를 보는 편인데 남이 봐주는 것처럼 바로바로 체크가 안되니 불편하고 답답합니다","Q10"],["거울로 보면서 하는 것과 동영상을 찍고 확인하는 것에 생각보다 큰 차이가 느껴짐 거울로 봤을땐 몰랐는데 영상으로 확인하니 자세가 불안정함","Q13"]],"need":"‘확인’이 아닌 ‘확신’ - 외부에서 와야 종결되는 검증의 닫힘."},{"t":"기구를 어떻게 쓰는지 모른다","n":"Q9-2 · 50명 중 35명","q":[["상체 운동기구를 이용하고 싶었지만, 어떻게 이용해야 할지 모르고 주변의 시선도 신경 쓰여서 한 번도 이용해보지 못하는 상황이 힘들고 답답했다.","Q10"],["정확한 기구 사용법을 모르고 자세가 맞는지 알 수없어 답답함","Q10"]],"need":"‘이 기구는 너에게 적합해’ 라는 외부 허락."},{"t":"효과가 보이지 않는다","n":"Q9-4 · 50명 중 35명","q":[["예전에 헬스장을 굉장히 자주 갈 때가 있었는데, 눈에 보이는 눈바디의 변화가 아예 없어서 점점 의지를 잃어갔다. 눈에만 안 보이는 거겠지 하고 헬스장 내 인바디를 재본 적도 있었는데 정말 아무 변화가 없었다. 내가 운동을 잘못 하고 있는 건가 싶었다.","Q10"],["분명 열심히 했는데 인바디 결과가 달라진 게 없었을 때 짜증이 났다","Q10"]],"need":"내 노력이 헛되지 않다는 외부의 객관적 증거."},{"t":"물어보기가 어렵다","n":"Q9-3 · 50명 중 28명","q":[["일단 시작할때에는 모르는 바가 많아 주변 트레이너 관정님께 여쭤보기도 했다 그런데 반복되니 민망하고 꺼려져서 그만두고싶고 주변에 방해가 된가 생각하니 헬스장을 자주가기 어령워졌다","Q10"],["헬스장에서 트레이너들이 주로 성별이 남자인 경우만 봐서 내가 내성적인 성격이었기 때문에 운동하다가 궁금한점이 있어도 물어보기 껄끄러웠다. 그리고 헬스장에 남녀노소가 섞여서 같이 운동을 해서 시선이 부담스러웠다. 이런 이유들때문에 헬스장에 유료로 등록했어도 안가게 되었다.","Q10"]],"need":null},{"t":"PT는 비싸다","n":"PT 받지 않은 19명 중 18명이 비용을 꼽음","q":[["올바른 자세로 운동을 하고 있는지, 내 몸 상태에 맞는 운동이 어떤것일지 확인해줄 사람이 있었으면 하는데, 대학생에게 통상적인 피티나 일대일 운동 수업 가격이 너무 부단스럽게 느껴진다.","Q10"]],"need":"필요할 때만, 무거운 약속 없이 - 자율적 코칭 접근권."},{"t":"PT가 끝나면 혼자 이어 가지 못한다","n":"PT 받아 본 31명 중 11명","q":[["트레이너가 이 기구로는 그렇게 하면 안된다고 알려줬었다. 근데 그 말을 들은 이후로 어떻게 하는 거였는지 까먹어서 그냥 계속 모르겠는 상태로 혼자 운동했었다.","Q13"]],"need":"PT 종료 이후에도 ‘나에 대한 메모리’ 가 보존되는 코치."},{"t":"집에서는 할 수 있는 운동이 좁다","n":"홈트 한계 · 기구 부족 50명 중 32명","q":[["기구를 못 들여놓으니까 홈트를 주로 유산소만 하게 되는데 이 부분이 항상 좀 아쉬웠다. 헬스장에서 할 만한 근력 운동을 집에서도 누릴 수 있으면 참 좋겠다","Q34"]],"need":"공간이 운동 가능 범위를 결정하지 않게 - 환경 독립적 코칭."}];
+  var INJ = ["없음","잘못된 자세?","부정확한 자세 및 고강도 운동","자세가 엉성해서. 엉성하게 하는데 무게만 무겁게 한다고 운동이 되는 게 아니었다. 오히려 내 몸을 망치고 있었던 것 같았다.","꾸준히 안 하다가 갑자기 의욕 넘쳐 무리해서인 것 같다","부상까진 아니더라도 손목이 되게 시큰거렸었는데. 무게를 욕심내서 높게 잡아서였던 것 같다.","무리한 강도와 틀린자세","원래 허리가 좋지 않음","운동 자세를 잘못 하고 있어서 인듯","자세 이상","바르지 않은 자세","자세 문제 호흡문제","몰라서 생기는 부상 힘들어서 템포를 빠르게 진행하다 생기는 부상","몸이 견디지 못하는 고중량운동","열정 과다","자세 부정확","잘못된 자세, 잘못된 무게, 잘못된 곳에 힘을 주었던 것?","평소에 안쓰던 근육을 갑자기 무리하게 써서 몸에 무리가 가서 힘을 제대로 받쳐주지 못해서.","기구의 잘못된 사용"];
+  var VISITS = [{"when":"5월 5일 오후 5시","where":"성북구 안암동","kind":"회원권 위주 헬스장","by":"전지민","photos":[{"src":"assets/research/field/v1-1.jpg","thumb":"assets/research/field/v1-1-s.jpg","cap":"운동하는 사람들로 인해 통로가 막혀 있음. 돌아서 가야함.","w":627,"h":760},{"src":"assets/research/field/v1-2.jpg","thumb":"assets/research/field/v1-2-s.jpg","cap":"기구들로 인해 복잡함","w":608,"h":760},{"src":"assets/research/field/v1-3.jpg","thumb":"assets/research/field/v1-3-s.jpg","cap":"헬스장 카운터, 운동복, 신발장 위치 / 헬스장 공간 중 가장 넓어 핏봇이 위치하기에 적합","w":570,"h":760},{"src":"assets/research/field/v1-4.jpg","thumb":"assets/research/field/v1-4-s.jpg","cap":"기구 옆에 서서 핸드폰 보는 사람들","w":538,"h":760}],"rows":[["대기 행동","이미 누가 기구를 사용 중이면 옆에서 부담스럽게 기다리기보다는 자신이 기다린다게 티나지 않게 기다리는듯."],["관리 사각지대","카운터의 위치가 헬스장 안이 잘 보이지 않는 쪽에 있어서 회원이 어려움을 겪더라도 카운터에서 보이지 않음."],["PT 외 회원","관찰되지 않음. (내가 1년 전 처음 이 헬스장 왔을 때는 운동 지식이 하나도 없어서 유튜브 영상을 보면서 운동을 진행함. 그러다가 싸이클 타려고 하는데 의자 높낮이 조정하는 법을 몰라서 혼자 고군분투 하다가 결국 카운터에 계신 사장님께 직접 가서 여쭤봄. 사장님이 카운터에서 나와 싸이클로 가서 의자 높낮이 조절하는 법을 알려주시고 모르는게 있으면 언제든 여쭤보라고 말해주심. 카운터는 헬스장 안쪽이 안 보이기 때문에 내가 헤매는 걸 말씀드리지 않았으면 눈치 못 채셨을 듯. 그리고 나도 물어볼까 한참 고민하다가 물어본 거라 나보다 더 소심한 사람은 그냥 기구 사용을 포기할듯..)"],["코치·트레이너가 옆에 설 때 거리","1M 정도 거리를 둠."]],"memos":[[3,"기구가 사용 중일 때 옆에서 티나게 기다리지 않고 자연스럽게 대기하는 암묵적 행동 방식이 나타남."],[35,"PT를 하지 않는 사용자들은 운동 중 주변 사람이나 트레이너에게 도움을 요청하지 않음. 먼저 말을 거는 것 자체에 심리적 장벽이 존재하기 때문일 가능성이 높음. 핏봇이 사용자를 기다리지 않고 먼저 다가가 능동적으로 개입하는 방식을 고려해볼 수 있음."]]},{"when":"5월 6일 오후 3시","where":"대단지 아파트 상가","kind":"복합 피트니스 센터","by":"이호진","photos":[{"src":"assets/research/field/v2-1.jpg","thumb":"assets/research/field/v2-1-s.jpg","cap":"PT존 + 스트레칭존 / 통로 폭 / 크기가 크지 않아야 함","w":570,"h":760},{"src":"assets/research/field/v2-2.jpg","thumb":"assets/research/field/v2-2-s.jpg","cap":"유산소존 / 기구 간 간격 / 크기가 크지 않아야 함","w":570,"h":760},{"src":"assets/research/field/v2-3.jpg","thumb":"assets/research/field/v2-3-s.jpg","cap":"헬스장 초입 / 안내문(트레이너에게 문의) / 트레이너가 잘 보이지 않아 코칭 기능이 필요함","w":760,"h":415}],"rows":[["트레이너 개입 순간","PT 회원에게만 자세 교정 등 도움을 줄 뿐 일반 회원에게는 관여하지 않으며, 한곳에만 머물러 있어 다른 회원들의 운동 상태를 살피거나 관리하지 않음"],["머신존","기구 간격이 매우 좁고 사용법 안내문이 따로 없어, 처음 오는 사람은 기구 이용 방식을 파악하기 어려운 환경임"],["인바디/측정존","인바디 측정 구역이 잘 보이지 않는 구석에 위치하여, 아주 자세히 찾아보지 않으면 존재를 알기 어려울 정도로 노출도가 낮음"],["기구 옆 빈 공간의 평균 폭","팔 한 쪽만 뻗어도 옆 기구에 닿을 만큼 간격이 매우 좁음. 핏봇은 기구 사이 틈새를 통과하기보다 사람들의 주 통로를 이용해 이동하는 설계가 현실적임"]],"memos":[[5,"트레이너는 PT 회원에게만 집중하며 일반 회원들은 관리하지 않는 ‘소외된 환경'이 드러남"],[15,"로봇이 다가갈 때 미리 알려주어 운동하는 주변 사람들이 놀라지 않도록 해야 함"]]},{"when":"5월 6일 오후 6시","where":"삼성중앙역 앞","kind":"24시간 대형 피트니스","by":"곽예소","nophoto":true,"photos":[],"rows":[["대기 행동","휴대폰을 보며 5~10분 서서 기다리는 사람이 꽤 보임. \"쓰세요?\"라고 직접 묻지 않고 어색한 거리에서 눈치 보는 양보 문화."],["스마트폰 사용","세트 사이 휴식 시간 거의 100% 휴대폰 사용"],["도움 요청","비PT 회원이 트레이너에게 먼저 다가가는 경우는 없었음"],["한 세션 중 교정 빈도","한 회원당 약 15~25회 교정 발생. 세트당 2~3회 멘트"],["바닥 상태","머신존과 프리웨이트존 경계에 약간의 단차 존재, 덤벨/플레이트가 바닥에 놓여 있는 구간 다수 → 이동 시 장애물"]],"memos":[[77,"한 PT 세션 중 트레이너가 회원에게 15~25회 교정을 가하며 세트당 2~3회 멘트를 한다"],[39,"24시간 운영의 특성상 새벽·심야 사용자도 핏봇 케어 대상이 될 수 있다."]]},{"when":"5월 6일 오후 8시","where":"청담역 앞","kind":"대형 피트니스","by":"곽예소","nophoto":true,"photos":[],"rows":[["기구 이동","프리웨이트존과 머신존을 오갈 때 통로에서 동선이 겹치며 멈칫하는 장면 빈번."],["대기 행동","인기 머신 주위로 1~3명이 대기. 대기 중에는 폰을 보거나 다른 기구 운동 먼저 수행."],["도움 요청","트레이너가 PT 진행 중일 때 일반 회원이 질문하는 경우는 없었음."],["판단 의견","대형 시설 특성상 평일 19~20시 피크타임 혼잡도가 매우 높고, 동시에 자세 피드백 수요는 프리웨이트존·스트레칭존에 집중된다. 따라서 완전 이동형보다는 ‘거점형 + 호출 시 단거리 이동’ 형태가 적합하다. 평소엔 스트레칭존 가장자리에 대기하다, 사용자 앱 호출 등으로 부르면 가까운 머신·프리웨이트 위치로 이동하는 방식. 자율 자유 주행은 한산한 시간대에 한정해 운영하는 것이 안전성과 사용성 모두에 유리해 보인다."]],"memos":[[1,"평일 저녁 19~20시 피크타임에는 직장인 + PT 회원 중심으로 사람이 몰리고, 통로 동선이 겹치며 멈칫하는 장면이 빈번해진다."]]},{"when":"5월 6일 오후 10시","where":"서초구 우면동","kind":"PT와 회원권만 운영하는 작은 헬스장","by":"최혜윤","photos":[{"src":"assets/research/field/v5-1.jpg","thumb":"assets/research/field/v5-1-s.jpg","cap":"유산소존 · 기록지: 매우 좁음, 사람이 발을 디디기도 어려운 정도","w":760,"h":570},{"src":"assets/research/field/v5-2.jpg","thumb":"assets/research/field/v5-2-s.jpg","cap":"근력 머신 사이 · 기록지: 사람이 겨우 지나갈 정도로 협소, 대략 80cm 내외","w":760,"h":570},{"src":"assets/research/field/v5-3.jpg","thumb":"assets/research/field/v5-3-s.jpg","cap":"카운터 · 기록지: 카운터에 앉아있을 경우, 회원이 운동하는 것을 볼 수 없는 각도","w":760,"h":570},{"src":"assets/research/field/v5-4.jpg","thumb":"assets/research/field/v5-4-s.jpg","cap":"인바디 · 기록지: 결과지는 인쇄하여 나옴","w":760,"h":570}],"rows":[["대기 행동","공간 및 기구가 협소해 이용하고자하는 기구를 이미 다른 사람이 쓰고 있어 못 쓰는 듯한 장면을 몇 번 목격함 (근거: 해당 기구가 비자마자 근처 기구를 쓰고 있던 사람이 바로 이동함)"],["PT존","트레이너 선생님이 회원의 동작을 영상으로 찍어줌 소통의 경우 주로 음성, 자세 교정의 경우 아주 살짝의 터치가 있음 트레이너 선생님이 남자분이셔서 여성보다 남성 회원의 경우 적극적으로 터치하며 티칭"],["코치·트레이너가 옆에 설 때 거리","평소에는 약 1m 내외 / 직접 터치하며 티칭해줄 때는 50cm 내외"],["기구 옆 빈 공간의 평균 폭","근력 머신의 경우 사람이 겨우 지나갈 정도로 협소, 대략 80cm 내외"]],"memos":[[6,"식당 테이블별 키오스크에 “직원 호출” 버튼처럼, 선뜻 질문 또는 말을 건네기 어려워하는 회원들을 위해 PtiBot에 “트레이너에게 질문\"과 같은 기능을 추가할 것을 고려해볼 수 있음."],[8,"기존 PT 수업 시, 트레이너가 회원들의 영상을 찍어주는 경우을 다수 발견할 수 있음, 이는 회원들이 혼자 운동할 때 참고할 수 있도록 하기 위함 또는 기록용인데, 이를 PitBot에 달린 카메라를 활용해 대체할 수 있게끔 할 수 있음."]]},{"when":"5월 7일 오전 10시","where":"압구정역 근처","kind":"GX를 함께 하는 종합 운동시설","by":"이호진","photos":[{"src":"assets/research/field/v6-1.jpg","thumb":"assets/research/field/v6-1-s.jpg","cap":"유산소존 / 통로 폭 / 장애물 및 협소한 간격","w":481,"h":760},{"src":"assets/research/field/v6-2.jpg","thumb":"assets/research/field/v6-2-s.jpg","cap":"웨이트 머신 존 / 기구 안내문","w":649,"h":760},{"src":"assets/research/field/v6-3.jpg","thumb":"assets/research/field/v6-3-s.jpg","cap":"웨이트 머신 존 / 기구 간 간격 / 크기가 크지 않아야 함","w":548,"h":760}],"rows":[["관리 사각지대","트레이너가 주로 상담 및 안내 데스크에만 상주하고 PT가 있을 때에만 PT존에서 수업을 진행하기에, 일반 회원은 잘못된 자세로 운동해도 알려주지 않는 방치된 상태가 유지됨"],["반복 업무","이용자들이 사용 후 방치한 원판과 덤벨을 제자리에 옮겨놓는 육체 노동을 반복적으로 수행함"],["한 세션 중 교정 빈도","운동을 하는 동안 한 동작 한 동작마다 쉴 틈 없이 계속 자세를 바로잡아 주었으며, 한 세션 전체가 끊임없는 교정과 설명으로 가득 차 있을 만큼 빈도가 매우 높음"],["빈 공간","기구 간의 간격이 매우 좁고 통행로도 마땅히 마련되어 있지 않아 굉장히 협소함. 또한 중간에 기둥도 몇 개씩 설치되어 있어 지나다니기 불편함(사람 한 명만 지나갈 정도의 공간 마련)"]],"memos":[[23,"고정형일 경우에는 이동 시마다 재로그인이나 설정이 필요하여 운동의 흐름을 방해할 수 있음"],[33,"누워서 무게를 들어올리는 동작 시, 자신의 자세를 실시간으로 점검할 방법이 없어, 시각 정보 대신 정교한 음성 안내를 제공하는 기능이 필요함"]]},{"when":"5월 7일 낮 12시","where":"성북구 개운사길","kind":"3층과 4층으로 나뉜 헬스장","by":"전지민","photos":[{"src":"assets/research/field/v7-1.jpg","thumb":"assets/research/field/v7-1-s.jpg","cap":"바닥에 이런 장비들이 놓여져 있음.","w":570,"h":760},{"src":"assets/research/field/v7-2.jpg","thumb":"assets/research/field/v7-2-s.jpg","cap":"머신 안내 · 기록지: 기구별로 안내가 붙어있긴 하지만 (…) 영어로 되어 있음.","w":570,"h":760},{"src":"assets/research/field/v7-3.jpg","thumb":"assets/research/field/v7-3-s.jpg","cap":"전반적인 헬스장 광경 (4층) · 기록지: 카운터가 없는 4층은 사각지대임.","w":570,"h":760},{"src":"assets/research/field/v7-4.jpg","thumb":"assets/research/field/v7-4-s.jpg","cap":"전반적인 헬스장 광경 (3층)","w":570,"h":760}],"rows":[["대기 행동","기다리는걸 눈치채지 못하도록 기다리다가 자리를 비키면 그때 기구를 이용. (내가 기구 나오자마자 바로 다른 사람이 기구 사용함. 그 사람이 기다리고 있는지 눈치채지도 못했음.)"],["머신존","기구별로 안내가 붙어있긴 하지만 운동 지식이 없는 초보자는 이것만으로는 부족할듯. 그리고 영어로 되어 있음. 이날 레스프레스 하는데 의자 간격이 너무 넓었음. 그래서 간격 좁히려는데 어떻게 하는지 방법을 몰라서 좀 헤맴."],["관리 사각지대","카운터에서 대부분의 공간이 보이기 때문에 프리웨이트, 스트레칭존 빼고는 다 보일듯. 다만 카운터가 없는 4층은 사각지대임."],["그 밖에 본 것","‘으어 무겁다'라고 말하면서 운동하는 사람 있음."]],"memos":[[47,"머신에 사용 안내가 부착되어 있으나 영어로만 표기되어 있어 운동 지식이 부족한 초보자에게는 실질적인 도움이 되지 않음. 처음보는 기구여도 누구나 사용할 수 있도록 안내하는 기능이 필요함."],[56,"바벨을 바닥에 강하게 내려놓으며 멈추는 모습이 관찰됨. 무게가 자신의 수준보다 과하게 설정된 것으로 보였으며 핏봇이 사용자의 수행 상태를 감지해 적정 무게를 추천하는 기능을 통해 부상 예방이 가능할 것으로 보임."]]},{"when":"5월 9일 오후 4시","where":"양천구 신정역 근처","kind":"통로가 넓은 헬스장","by":"최혜윤","photos":[{"src":"assets/research/field/v8-1.jpg","thumb":"assets/research/field/v8-1-s.jpg","cap":"유산소존 · 기록지: 트레드밀 세 대와 천국의 계단 세 대가 따닥따닥 붙어있음","w":760,"h":570},{"src":"assets/research/field/v8-2.jpg","thumb":"assets/research/field/v8-2-s.jpg","cap":"프리웨이트존 · 기록지: 앞면에 거울이 매우 넓게 부착되어 있어","w":760,"h":570},{"src":"assets/research/field/v8-3.jpg","thumb":"assets/research/field/v8-3-s.jpg","cap":"머신존 · 기록지: 모든 머신이 안내문이 없음","w":760,"h":570}],"rows":[["빈 공간","통행 공간이 넓고, 운동 기구간 간격도 꽤 넓게 구성되어 있음. 운동 기구 사이사이 또한 유휴 공간으로 활용할 수 있을 것으로 예상됨. 트레드밀 앞쪽 유휴 공간 파악."],["스마트폰 사용","트레드밀 지지대에 핸드폰을 끼워두고 중간중간 확인하며 운동을 진행하는 것을 확인"],["머신존","모든 머신이 안내문이 없음 기구가 매우 많고 다양한데, 생소한 기구들이 많아 초보자의 경우 사용이 어려울 것으로 예상됨"],["PT존","트레이너 선생님이 회원의 동작을 영상으로 찍어줌 소통의 경우 주로 음성, 자세 교정의 경우 터치가 매우 많음 초심자 대상 수업이어서, 직접 시범을 많이 보여주며 수업을 진행"]],"memos":[[5,"일반 회원은 운동 중 실시간 도움을 받기 어려움. 핏봇은 트레이너가 비어 있는 시간대의 보조 트레이너 역할을 할 수 있음."],[10,"기존에는 기본 대기 거리는 약 1m, 정밀 피드백이나 측정 시에는 50cm 내외까지 접근하는 방식. 핏봇은 항상 가까이 붙어 있는 것이 아니라 거리 단계에 따라 개입 강도를 조절하는 UX가 필요함."]]}];
+  var OWN = [{"h":"매출은 PT에 달려 있었습니다","q":[["지금은 100이에요. (…) 이번 달에 아무도 재등록을 안 하고 등록을 안 했다. 네 그럼 제 매출은 이제 마이너스죠","운영자 I-02","PT 매출이 차지하는 비중을 묻자"],["한 전체의 절반 이상 정도입니다.","운영자 I-01","같은 질문에"]]},{"h":"되풀이하는 설명과 1:1 수업이 가장 지쳤습니다","q":[["예 예 좀 반복적으로 좀 알려드렸는데 그 부분을 다시 계속 알려달라고 하시는 분들 때문에 힘든 적이 있습니다.","운영자 I-01","PT를 하며 반복되는 어려움을 묻자"],["일 대 일로 사람을 보는 거다 보니까 기가 빨려요.","운영자 I-02","PT 세션에서 가장 힘든 점을 묻자"]]},{"h":"혼자 해 보라고 루틴을 드려도 따라오는 사람은 적었습니다","q":[["루틴을 만들어서 어느 정도 짜임이 있으니까 그거를 드리기는 하는데 한 10분 중에 그거를 혼자서 잘 따라 하시는 분들이 많으면 3명 보통 한두 명 정도","운영자 I-02","회원별 맞춤 루틴이 현실적으로 가능한지 묻자"],["한 3개월 넘어서면 점점 뭔가 이탈을 좀 생각을 하시더라고요.","운영자 I-01","회원이 가장 많이 그만두는 시점을 묻자"]]},{"h":"기록은 종이에 적고 다시 옮겼습니다","q":[["종이에다가 수기로 하고 그거를 이제 프로그램에 옮겨요.","운영자 I-02","회원의 운동 데이터 관리를 묻자"],["아무래도 전산에 남겨놓으면 다음에 찾아보기 좀 더 편한 분이 좀 더 있었고 그런 종이를 이렇게 기록을 하자니 뭔가 이렇게 번거로운 것도 좀 있어가지고 이렇게 관리를 하고 있습니다.","운영자 I-01","회원의 운동 기록 관리를 묻자"]]},{"h":"사고는 단순한 데서 났습니다","q":[["런닝 머신에서 보통 사고가 제일 많이 나요. (…) 저걸 안 끄고 내려오는 분들이 있어요.","운영자 I-02","기구를 잘못 써서 생긴 사고를 묻자"],["아령을 놓쳐가지고 발을 찌셔가지고 민원을 주신다든지","운영자 I-01","같은 질문에"]]},{"h":"PITBOT에 먼저 바란 것","q":[["가장 필요하다고 느껴지는 기능이 항상 못 붙어 있는 시간에 혼자 운동할 수 있도록 반복 업무 부담을 줄일 수 있는 기능이에요.","운영자 I-01","가장 필요하다고 느낀 기능을 묻자"],["제일 중요한 건 그냥 기구 사용법 안내. 그다음에 부상 위험 감지 이런게 좀 좋을 것 같아요.","운영자 I-02","같은 질문에"],["운동 기록을 자동으로 저장해 주면 직접 뭔가 이런 기록할 일이 필요가 없어지니까","운영자 I-01","가장 쓸모 있을 데이터를 묻자"]]},{"h":"걱정한 것","q":[["일반 회원분들 중에 좀 AI 말고 트레이너를 원하는 분도 있을 것 같았어요.","운영자 I-01","AI가 PT 일부를 대신한다면 무엇이 걱정되는지 묻자"],["근데 약간 관리가 잘 안 되면 결국에 제가 다 그러니까 로봇도 제가 관리를 해야 되는 거니까 제가 관리할 게 더 많아지지 않을까 싶어요.","운영자 I-02","AI가 트레이너 채용보다 싸다면 쓸지 묻자"],["결과가 안 나오는 데 있어서 책임은 트레이너가 꼭 져야 된다고 생각을 해요.","운영자 I-02","트레이너가 반드시 직접 해야 할 일을 묻자"]]}];
+  var TQ = [[["인스타그램이나 유튜브에 운동하는 사람들, 운동 잘하는 사람들이 올려놓은 그 헬스 루틴이 있는데 그거를 보고 따라 하는데 이제 저한테 맞춰서 따라 해요.","I-01"],["기구는 그대로 따라 하는데 무게나 횟수를 조절을 해요.","I-01"]],[["평소에 하는 무게는 비슷비슷한데 이제 내가 오늘 좀 컨디션이 괜찮은 것 같다 그러면 조금 더 무게를 늘려보는 거고.","I-02"],["뭐 그렇지 컨디션에 따라서 오늘은 이건 도저히 무거운데 이러면서 무게를 살짝 줄이기도 하고.","I-02"]],[["처음에는 내가 힘에 한 80% 정도만 쓸 수 있는 정도의 무게를 하다가","I-02"],["한 세트 처음에 할 때 저번보다 괜찮은데 하면 이제 바로 다음 세트 넘어가기 전에 무게를 5kg 정도 늘리긴 해요.","I-01"]],[["오늘도 그래서 원래 앉아가지고 덤벨로 먼저 하려고 했는데 다른 사람이 쓰고 있어서 케이블을 먼저 했어.","I-02"],["두 개 다 만약에 쓰고 있으면 뒤에 할 거를 먼저 하고, 나중에 그걸 하던지 아니면은 프리웨이트로 덤벨이나 바벨로도 할 수 있기 때문에 대체 가능한 종목은 많아요.","I-02"]],[["자세가 똑바로 되지 않으면 이제 소용이 없는 거잖아요. 그래서 자세를 누가 옆에서 봐준다 하면 참 좋을 것 같긴 한데 트레이너는 좀 너무 부담스러운 것 같고 비싸기도 하고 그래가지고.","I-01"]],[["그냥 메모로 텍스트로 남기는데 사실 헬스는 그렇게 많이 남기지 않고 (…) 헬스는 그냥 오늘 몇 회 몇 회, 이거 몇 세트 했다 이 정도.","I-01"],["옛날에는 기록을 했었는데 운동 방식을 바꾸고 나서 따로 기록에 대한 중요성을 크게 느끼지 못하고 있어서 지금은 안 하고 있어요.","I-03"]],[["다음 날 근육통 오는거랑.","I-02"],["했는데도 뭐 크게 근육통이 없다거나. 아니면은 육안으로 봐도 비슷한 것 같고 펌핑도 잘 안 되는 것 같고.","I-02"]],[["개선할 점에 대한 피드백이 더 도움이 됩니다.","I-03"],["반복적으로 나타나는 그런 거를 이제 미리 알려주면 좋을 것 같습니다.","I-03"]],[["계속 동기부여를 하는 게 중요하지 않을까. 왜냐하면 상장을 받아야 좋은 거지, 칭찬만 받았을 때는 그냥 잘 잊혀지기 쉽잖아요.","I-01"],["그래서 친한 사람이랑 같이 안 가면 저도 안 가게 되는 것 같아요.","I-01"]],[["루틴은 초급자인 경우와 상급자인 경우로 나뉘는데 (…) 상체 하체로 크게 2분할로 나눠서 진행하고 있고","I-03"],["순서는 이미 헬스장 들어가기 전부터 오늘은 이렇게 해서 이렇게 끝내야겠다 생각하고 헬스장 가죠.","I-02"]],[["이 운동 강도랑 난이도 같은 경우에는 그냥 고급 중급 높음 중간 이것만으로는 사실 뭐가 달라졌는지는 잘 모르겠어요.","I-01"],["난 내가 이렇게 (운동)했는데도 내가 초급이라고 해야 되는지 중급이라고 해야 되는지 모르겠어.","I-02"]],[["처음에는 헬스장에 기구가 너무 많으니까 (…) 한 번씩 다 썼는데도 2시간, 2시간 반 이렇게 걸린 적도 있어서.","I-02"],["보통 쓰시는 분들은 이제 초보자 분들이지 않을까라고 생각합니다.","I-03"]],[["더 믿을 만한 것 같아요. (…) 만약에 정말 이게 솔직하게 사실대로 만들어진 루틴이라면 제가 그거를 굳이 조정할 필요도 없지 않을까요?","I-01"],["실제로 이거 루틴으로 따라 해 봤더니 효과가 이렇게 이렇게 있었어 이런 후기 보면은 괜찮은데","I-02"]],[["포징을 했을 때 비어 보이는 부분이 있습니다. 그러면 이제 그 부분에 대한 약점 부위에 대한 운동을 앞에 더 선행으로 해서","I-03"],["거북목이나 라운드 숄더가 있는 경우에는 운동의 자세가 조금씩 달라지기 때문에","I-03"]]];
+  var ASK = [ // Q14
+    { t: '유튜브·인스타그램', n: 41 }, { t: '혼자 감으로 운동', n: 21 }, { t: '친구·지인 조언', n: 19 },
+    { t: '헬스장 기구 설명서·안내판', n: 16 }, { t: '트레이너에게 질문', n: 9, em: true }, { t: '운동 앱', n: 5 }, { t: '혼자 운동하지 않음', n: 1 }
+  ];
+  var STOP = [ // Q8
+    { t: '바쁜 일정·시간 부족', n: 39, em: true }, { t: '비용 부담(PT, 회비 등)', n: 21 }, { t: '동기·의지 상실', n: 19 },
+    { t: '운동 효과가 보이지 않아서', n: 18 }, { t: '부상 또는 통증', n: 9 }, { t: '올바른 운동 방법을 몰라서', n: 8 },
+    { t: '주변 시선이 부담스러워서', n: 4 }, { t: '출장·이사 등으로 환경이 바뀌어서', n: 3 }, { t: '포기한 경험이 없음', n: 2 }, { t: '기타', n: 1 }
+  ];
+  var TRAVEL = [0, 3, 5, 25, 17]; // Q17, 1~5
+  var HOME = [ // Q18
+    { t: '기구 부족', n: 32 }, { t: '공간 부족', n: 23 }, { t: '동기 부족', n: 23 }, { t: '피드백·지도 부재', n: 22, em: true }, { t: '홈트를 하지 않는다', n: 7 }
+  ];
+  var PT = [
+    { n: 31, label: 'PT를 받아 본 31명', q: 'Q23. PT를 받으면서 불만이거나 아쉬웠던 점은 무엇이었나요? 최대 3개. PT를 받아 본 31명의 답이고, 1명씩 고른 답 세 가지는 뺐습니다.', rows: [
+      { t: '비용이 너무 비쌌다', n: 28 }, { t: 'PT 받을 땐 잘 됐는데 혼자서는 안 됐다', n: 11, em: true }, { t: '트레이너의 전문성이 의심스러웠다', n: 9 },
+      { t: '정해진 시간·장소에서만 가능해 불편했다', n: 7 }, { t: '트레이너마다 알려 주는 내용이 달랐다', n: 4 }
+    ] },
+    { n: 19, label: '받지 않은 19명', q: 'Q24. PT를 받지 않은, 또는 받지 않으려는 가장 큰 이유는 무엇인가요? 최대 3개. PT를 받지 않은 19명의 답입니다.', rows: [
+      { t: '비용이 너무 비싸다', n: 18 }, { t: '트레이너와의 1:1 관계가 부담스럽다', n: 8, em: true }, { t: '시간을 맞추기 어렵다', n: 8 },
+      { t: '효과가 있을지 믿음이 가지 않는다', n: 2 }, { t: '스스로 알아서 할 수 있다', n: 2 }, { t: '맞는 트레이너를 찾기 어렵다', n: 2 }, { t: '굳이 필요하지 않다', n: 1 }
+    ] }
+  ];
+
+  var AREAS = [
+    { t: '사용자의 어려움', s: '헬스장에서 실제로 생기는 일', c: [1, 2, 3, 4] },
+    { t: '혼자 운동하는 사람의 행동', c: [5, 6, 7, 8] },
+    { t: 'PT 코칭의 구조', c: [9, 10] },
+    { t: 'PITBOT의 물리 설계', c: [11, 12, 13, 14] },
+    { t: 'PITBOT의 인터랙션 설계', c: [15, 16, 17, 18] },
+    { t: '데이터와 프라이버시', c: [19, 20] },
+    { t: '운영자의 관점', s: '헬스장 효율', c: [21, 22] }
+  ];
+  var CL = { // 번호: [이름, 카드 수, 설명, 관찰 카드]
+    1: ['비PT 회원의 서비스 공백', 19, '일반 회원은 트레이너가 돌보는 범위 밖에 있고, 도움을 청하는 일 자체가 심리적으로도 구조적으로도 닫혀 있었습니다. 헬스장은 사실상 서로 말을 걸지 않는 공간으로 운영되고 있었습니다.', '트레이너는 주로 PT존에 위치해 있어, 일반 회원들은 트레이너를 쉽게 찾아볼 수 없음'],
+    2: ['초보자와 신규 회원의 진입 장벽', 16, '자세를 고치기 전에 어떻게 시작할지부터 몰랐습니다. 기구 사용법 안내가 없거나 영어로만 적혀 있고, 무게 조정이 헷갈려 머뭇거리다 그만두게 됩니다. 회원 이탈과 바로 이어지는 문제였습니다.', '머신 존에 사용법 안내가 없고, 초보자는 이용 방식을 파악하기 어려움'],
+    3: ['스스로 자세를 알아차리기 어려움과 부상 위험', 11, '자세가 흔들려도 본인은 알아차리지 못했습니다. 보조자 없이 드는 무거운 무게, 어색한 각도, 혼자 운동하는 노년층의 위험까지 부상으로 이어지는 원인이 쌓여 있었습니다.', '운동 중 자세가 흔들려도 혼자 운동하는 사용자는 자신의 자세 오류를 정확히 인지하지 못할 수 있음'],
+    4: ['운동을 시작하기 전의 마찰', 5, '운동 자체보다 시작 전 단계의 마찰이 더 컸습니다. 스트레칭을 건너뛰고, 시트를 맞추고, 무게를 정하는 순간에 부상의 계기가 생겼습니다.', '운동 초보자는 현재 무게가 자신에게 적절한지 스스로 판단하기 어려움'],
+    5: ['매끄럽고 효율적인 개인 루틴', 9, '숙련된 회원은 들어오자마자 기구로 향하고 빈자리를 효율적으로 썼습니다. PITBOT은 이 흐름을 방해하지 않게 끼어들어야 했습니다.', '운동 중 멈춤이 짧고, 다음 스텝으로 넘어가는 흐름이 매끄럽게 이어짐'],
+    6: ['거울로 하는 자기 피드백', 3, '사람들은 이미 거울과 셀카로 스스로를 확인하고 있었습니다. PITBOT은 이 행동을 대신하기보다 넓혀야 했습니다.', '프리웨이트존에서는 앞쪽 벽면이 거울로 이루어져 있어, 앞에서 운동하며 본인의 자세를 바로바로 체크함'],
+    7: ['세트 사이의 휴식 시간', 8, '쉬는 동안에는 주로 휴대폰을 봤습니다. 알림과 기록 입력이 자연스럽게 들어갈 수 있는 시간이었습니다.', '세트 사이의 휴식 시간이 필요 이상으로 길어지거나 불규칙하게 나타남'],
+    8: ['기다릴 때 말을 걸지 않는 문화', 4, '기구를 기다릴 때는 티 내지 않고 조용히 기다리는 문화가 있었습니다. 사용자가 부르기 전에 대기 흐름을 먼저 정리해 주는 방식이 필요했습니다.', '기구가 사용 중일 때 옆에서 티나게 기다리지 않고 자연스럽게 대기하는 암묵적 행동 방식이 나타남'],
+    9: ['트레이너의 거리와 말의 패턴', 16, '평소에는 1m 거리의 옆이나 뒤 사선에서 지켜보다가, 정밀하게 고칠 때는 50cm까지 다가가고 필요하면 손으로 잡아 줬습니다. 한 세션에 15~25번, 한 세트에 2~3번 교정했습니다.', 'PT 수업 시 트레이너가 밀착 방어 및 지도를 수행하므로 물리적 거리가 매우 가깝게 형성됨'],
+    10: ['1:1 밀착의 가치와 1:N의 한계', 5, '트레이너는 한 번에 한 회원만 봤습니다. 여러 사람을 함께 보는 일은 구조적으로 어려웠고, 트레이너가 없을 때는 PT 회원조차 새로운 시도를 멈췄습니다.', '트레이너는 1명의 회원만 주로 관리'],
+    11: ['얇은 본체, 공간이 첫 번째 조건', 12, '머신 사이는 50~80cm였습니다. 통로는 좁고 기둥이 많고, 인기 있는 머신 앞에서는 동선이 엉켰습니다. 얇고 낮은 본체는 타협할 수 없는 조건이었습니다.', '기구 사이 간격이 매우 좁아 틈이 없으므로, 공간을 차지하지 않도록 로봇의 부피가 작아야 함'],
+    12: ['자율 주행의 안전과 장애물', 14, '기둥과 단차, 매트와 미끄러운 바닥이 섞여 있고, 바닥에는 덤벨과 휴대폰과 소지품이 놓여 있었습니다. 천천히 움직이고, 바로 멈추고, 낮은 장애물까지 알아차려야 했습니다.', '다수의 기둥이 존재하며 복잡도가 높은 환경으로 이루어져 있어, 유연한 회피 주행이 필요함'],
+    13: ['기다리는 자리와 충전하는 자리', 5, '기다리거나 충전할 수 있는 곳은 입구, 카운터, 신발장, 프리웨이트존 가장자리 정도였습니다. 운동 동선을 막지 않도록 벽에 붙어 기다려야 했습니다.', '기둥 측면 등의 저밀도 구역을 주 대기 거점으로 설정하고, 이용자의 보행권을 침해하지 않는 벽면 밀착 대기'],
+    14: ['운동마다 다른 안전 반경', 9, '바벨은 좌우로 떨어질 위험이 있고, 덤벨은 양팔을 크게 쓰고, 머신 주변은 좁았습니다. 어떤 운동인지 알아보고 안전 거리를 바꿔야 했습니다.', '한 자리에서 머물며 운동을 해도, 운동하는 자세에 따라 운동범위가 시시각각 변함'],
+    15: ['함께 움직이는 코칭', 9, '고정된 기계라면 자리를 옮길 때마다 다시 로그인해야 하고 운동 흐름이 끊깁니다. 사람과 함께 움직이며 이어서 코칭하고, 1m에서 지켜보다 50cm에서 정밀하게 알려 주는 단계가 필요했습니다.', '이용자가 계속 자리를 옮기고 움직임 범위도 매순간 변하기 때문에, 사용자를 따라다니며 최적의 각도를 찾아주어야 함'],
+    16: ['자세마다 다른 눈높이에 맞춘 화면', 12, '앉기, 서기, 눕기, 엎드리기에 따라 눈높이가 완전히 달라졌습니다. 기울기와 회전, 높낮이 조절은 선택이 아니라 필수였고, 운동하는 시야와 거울을 가리지 않아야 했습니다.', '운동 자세에 따라 눈높이가 변하기 때문에, 화면 높이가 사용자의 위치에 맞춰 유연하게 변동되어야 함'],
+    17: ['화면이 안 보일 때는 소리로', 7, '누워서나 엎드려서 운동할 때는 화면을 볼 수 없어 소리가 주된 피드백이 되었습니다. 음악과 이어폰을 쓰는 환경도 함께 고려해야 했습니다.', '고개를 숙이지 않아도 들리는 음성 코칭이 필요할 것으로 보임'],
+    18: ['다가갈 때 먼저 알리기', 4, '운동하는 사람은 앞의 거울이나 화면만 봤습니다. 옆이나 뒤에서 다가가면 알아차리지 못하니, 눈과 귀로 함께 알리고 갑자기 다가가지 않아야 했습니다.', '로봇이 다가갈 때 미리 알려주어 운동하는 주변 사람들이 놀라지 않도록 해야 함'],
+    19: ['흩어진 기록 잇기', 12, '체성분 측정 종이, 헬스 앱, 운동 기록이 제각각 흩어져 있었습니다. 체성분을 해석해 루틴을 추천받는 흐름은 PT 회원만 누리고 있었습니다.', '인바디 측정 구역이 구석에 있어 노출도가 매우 낮아, 몰라서 사용하지 못하는 경우가 발생함'],
+    20: ['민감한 정보 드러나지 않게', 6, '체중과 체형, 체성분은 민감한 정보였습니다. 화면이 보이는 각도를 좁히고, 목소리를 낮추고, 다른 사람이 찍히지 않게 처리해야 했습니다.', '개인의 운동 정보가 남들에게 보이지 않게 배려하는 설계가 필요할 것으로 보임'],
+    21: ['트레이너의 일 나누기', 8, '기구 설명, 체성분 해석, 영상 촬영, 회원 응대처럼 트레이너가 반복하는 일은 표준화할 수 있었습니다. 이 일을 덜면 트레이너는 1:1 지도에 집중할 수 있습니다.', null],
+    22: ['시간대에 따라 다른 운영', 7, '평일 저녁 7~8시에는 부딪힐 위험이 크게 늘고, 새벽과 심야에는 트레이너가 없었습니다. 시간대와 실제로 붐비는 정도에 따라 움직이는 방식이 바뀌어야 했습니다.', '기구 사이 공간이 비좁은데, 사람까지 많은 시간대에는 움직일 여유 공간이 매우 부족함']
+  };
+
+  var INS = [ // 핵심 인사이트 14 (WK13 Insights Clustering). a: user=운동하는 사람, maker=루틴을 만드는 사람, owner=운영자 (WK13 Conclusion 기준)
+    { t: '혼자 운동하는 사람의 자세 불안과 확인의 공백', d: '자세를 정확히 판단하지 못해 거울과 영상, 유튜브, 지인의 조언에 기대지만, 지금 내 동작을 실시간으로 확인받지는 못합니다.', a: ['user', 'maker'] },
+    { t: 'PT의 필요성은 높지만 비용·관계·지속성이 벽', d: 'PT는 자세 교정과 꾸준함, 체계적인 루틴에 효과적이지만 비용과 트레이너 의존, 품질 차이, 관계 부담 때문에 이어 가기 어렵습니다.', a: ['user', 'maker'] },
+    { t: '트레이너에게 기대는 구조와 인력 운영의 위험', d: '트레이너는 헬스장의 핵심 매출원이면서 품질 차이, 퇴사, 회원 쏠림, 교육 부재로 가장 큰 운영 변수가 됩니다.', a: ['owner'] },
+    { t: 'PITBOT이 할 수 있는 일', d: '운영자는 기구 사용법, 운동 기록, 초보자 가이드를 먼저 원했고, 이는 트레이너가 반복하는 일을 덜 수 있는 영역입니다.', a: ['owner', 'user', 'maker'] },
+    { t: 'PT 매출에 기대는 수익 구조와 회원 모집 압박', d: 'PT 매출은 헬스장 매출의 절반에서 전부를 차지하지만 가장 흔들리기 쉬워, 이번 달 등록이 끊기면 바로 손실이 됩니다.', a: ['owner'] },
+    { t: '줄이기 어려운 비용 구조', d: '임대료는 고정되어 있어 줄일 수 있는 것은 마케팅뿐인데 그마저 운영자 혼자의 노동에 묶여 있고, 채용을 시작하면 인건비가 가장 큰 부담이 됩니다.', a: ['owner'] },
+    { t: '1인 운영자의 시간·체력·감정 고갈', d: '어느 일에도 충분히 몰입하지 못한 채 운영하고, 트레이너에게는 반복 설명과 텐션 유지가 큰 감정 노동입니다.', a: ['owner'] },
+    { t: '트레이너 인력 관리의 위험', d: '진입 장벽이 낮아 수업 품질 차이가 가장 큰 운영 위험이 되고, 회원이 특정 트레이너에게 쏠리기도 합니다.', a: ['owner'] },
+    { t: '등록·이탈·재등록을 가르는 것', d: '가격, 운동 효과와 결과, 관리받는 느낌과 만족도가 등록과 재등록을 좌우합니다.', a: ['owner'] },
+    { t: '회원 관리와 소통의 비효율', d: '회원 관리는 많이 할수록 좋은 것이 아니라, 부담스럽지 않은 선에서 봐주고 있다고 느끼게 조절해야 합니다.', a: ['owner'] },
+    { t: '흩어진 운동 데이터와 기록', d: '기록은 이미 쌓이고 있지만 종이, 카톡, 프로그램, 앱에 나뉘어 자동으로 이어지지 않고 같은 일을 두 번 하게 됩니다.', a: ['owner', 'user', 'maker'] },
+    { t: '기구를 잘못 쓰는 일과 안전', d: '실제 사고는 대부분 어려운 기구가 아니라 러닝머신을 끄지 않고 내려오는 것 같은 단순한 실수에서 나오고, 무인 운영의 벽은 사고가 났을 때의 책임 공백입니다.', a: ['owner', 'user', 'maker'] },
+    { t: 'PITBOT의 핵심 기능', d: '기구 사용법 안내, 운동 기록 저장, 초보자 가이드가 우선이었고, 회원별 추천을 담은 운동 일지를 보내는 일의 자동화 가치가 가장 분명했습니다.', a: ['owner', 'user', 'maker'] },
+    { t: 'PITBOT 도입의 위험과 조건', d: '가능성은 인정하면서도 비용 부담, 초보자가 이해하기 어려운 기계적 분석, 결과 책임이 사람에게 돌아오는 점을 경계했습니다.', a: ['owner'] }
+  ];
+  var WHO = { user: '운동하는 사람', maker: '루틴을 만드는 사람', owner: '운동 공간 운영자' };
+
+  var HMW = [ // 19개. c: 관찰 묶음 번호, a: [제품, 답, 미디어]
+    { c: 1, q: '어떻게 하면 비PT 회원도 운동 중 도움이 필요한 순간에 트레이너의 개입 없이 자연스럽게 도움을 받을 수 있을까?', a: ['PIT · POD', '헬스장에서 혼자 운동할 때 PIT이 곁으로 와서 자세를 보고, POD이 진동으로 알려 줍니다. 트레이너에게 먼저 말을 걸 필요가 없습니다.', { img: 'assets/group-wear.jpg' }] },
+    { c: 1, q: '어떻게 하면 트레이너에게 직접 말을 걸지 않아도 비PT 회원이 도움을 요청할 수 있는 낮은 장벽의 채널을 만들 수 있을까?' },
+    { c: 2, q: '어떻게 하면 헬스장 초보자의 기구 앞 머뭇거림을 줄이고, 포기하지 않고 스스로 운동을 시작하게 만들 수 있을까?' },
+    { c: 3, q: '어떻게 하면 혼자 운동하는 사람이 잘못된 자세나 위험한 움직임을 실시간으로 알아차리고 고칠 수 있을까?', a: ['PIT · WEAR · POD', 'PIT의 카메라가 관절 위치와 동작 궤적, 가동 범위를 읽고, WEAR가 근육이 쓰이는 정도를 함께 봅니다. 고칠 점은 PIT의 화면과 POD의 진동으로 바로 전달되어, 운동을 멈추지 않고 고칩니다.', { video: 'assets/coach-beach.mp4', poster: 'assets/coach-beach-poster.jpg' }] },
+    { c: 4, q: '어떻게 하면 운동을 시작하기 전 스트레칭, 시트 조정, 적정 무게 선택 같은 준비를 자연스럽게 하도록 이끌 수 있을까?' },
+    { c: 5, q: '어떻게 하면 숙련자의 익숙한 루틴을 방해하지 않으면서 자연스럽게 끼어들 수 있을까?' },
+    { c: 5, q: '어떻게 하면 기구를 옮겨 다니는 흐름에 맞춰 끊김 없이 코칭할 수 있을까?', a: ['PIT', 'PIT은 사용자의 위치와 상황에 맞춰 이동합니다. 얼굴을 인식해 로그인하므로 자리를 옮겨도 같은 루틴이 이어집니다.', { video: 'assets/coach-squat.mp4', poster: 'assets/coach-squat-poster.jpg' }] },
+    { c: 6, q: '어떻게 하면 거울로 확인하기 어려운 각도와 움직임까지 피드백을 받을 수 있을까?', a: ['PIT', '본체와 디스플레이에 각각 달린 카메라가 사용자의 위치와 운동 동작을 여러 각도에서 인식해, 거울로는 보기 어려운 각도까지 자세를 읽습니다.', { img: 'assets/pit-recognition-poster.jpg' }] },
+    { c: 8, q: '어떻게 하면 기구 대기 상황이 분명하지 않아도, 서로 말을 걸지 않고 기다림이 자연스럽게 풀릴 수 있을까?' },
+    { c: 9, q: '어떻게 하면 트레이너가 실제로 코칭하는 방식에, 트레이너가 할 수 없는 실시간 물리적 피드백까지 더해 더 나은 교정을 만들 수 있을까?', a: ['POD · WEAR', 'WEAR에 장착한 POD이 근육 활성도를 재고, 힘을 더 줘야 할 곳을 진동으로 짚어 줍니다. 화면을 보지 않아도 몸으로 알아차립니다.', { video: 'assets/pod-wear-v5.mp4', poster: 'assets/pod-wear-v5-poster.jpg', sq: true }] },
+    { c: 11, q: '어떻게 하면 좁은 기구 간격과 복잡한 동선 속에서도 통행을 막지 않는 얇은 로봇으로 만들 수 있을까?', a: ['PIT', '컴팩트한 크기와 둥근 몸체로 기구 사이와 벤치 주변에서도 원활하게 움직입니다. 디스플레이, 카메라, 수납, 주행부를 하나의 몸체에 담았습니다.', { video: 'assets/pit-v5.mp4', poster: 'assets/pit-v5-poster.jpg', sq: true }] },
+    { c: 11, q: '어떻게 하면 좁은 몸체 안에서도 화면이 잘 보이고 존재감이 있을 수 있을까?', a: ['PIT', '화면을 본체 맨 위에 두어 기구 사이에서도 잘 보이게 했고, 사용자의 시선 높이에 맞춰 각도를 바꿉니다. 화면 옆 베젤은 체성분을 재는 센서를 겸합니다.', { img: 'assets/pit-bezel.jpg' }] },
+    { c: 12, q: '어떻게 하면 단차, 바닥의 장애물, 미끄러운 바닥에도 방해받지 않고 자율 주행할 수 있을까?', a: ['PIT', '전면 장애물 감지 센서가 카메라와 함께 이동 경로의 사람과 운동 기구를 인식해 충돌을 막습니다. 안정적인 4륜 구조로 움직입니다.', { img: 'assets/pit-orange.jpg' }] },
+    { c: 13, q: '어떻게 하면 운동 동선을 침해하지 않으면서도, 도움이 필요한 순간 어디서든 빠르게 다가갈 수 있을까?', a: ['PIT', 'PIT은 사용자의 위치와 상황에 맞춰 이동하며, 컴팩트한 크기로 기구 사이와 벤치 주변에서도 사용자를 따라갑니다.', { img: 'assets/coach-legpress.jpg' }] },
+    { c: 16, q: '어떻게 하면 운동 자세마다 달라지는 시선의 방향과 높이에 맞출 수 있을까?', a: ['PIT', '시선 인식형 자동 조절 디스플레이가 사용자의 위치와 시선 높이를 인식해 가장 잘 보이는 각도로 스스로 움직입니다. 화면이 보이지 않을 때도 음성으로 교정 안내와 세트 카운트를 합니다.', { img: 'assets/pit-detail-poster.jpg' }] },
+    { c: 17, q: '어떻게 하면 음악과 기구 소리가 섞인 헬스장에서도 피드백을 분명하게 전할 수 있을까?', a: ['POD', '소리가 묻히는 곳에서도 POD의 진동은 몸에 바로 닿습니다. 진동의 길이와 리듬으로 무엇을 고칠지 구분합니다.', { img: 'assets/pod-vibration.jpg' }] },
+    { c: 19, q: '어떻게 하면 흩어진 운동 데이터를 모아, 자기 몸과 운동 상태를 끊김 없이 알 수 있을까?', a: ['LOOP', 'PIT에서 잰 체성분과 운동 기록이 LOOP에 자동으로 쌓입니다. 직접 입력하지 않아도 신체 변화와 운동, 식단을 한 화면에서 봅니다.', { video: 'assets/loop-ui-health.mp4', poster: 'assets/loop-ui-health-poster.jpg', sq: true }] },
+    { c: 21, q: '어떻게 하면 PITBOT이 트레이너를 대신하는 존재가 아니라 돕는 파트너로 받아들여질 수 있을까?', a: ['PIT · LOOP Admin', '기구 설명과 기록처럼 반복되는 일을 PIT이 맡아, 트레이너가 1:1 지도에 집중하도록 돕습니다. 운영자는 LOOP Admin으로 공간과 PIT을 함께 관리합니다.', { img: 'assets/admin-live.webp' }] },
+    { c: 22, q: '어떻게 하면 붐비는 시간에는 방해가 되지 않고, 한산한 시간에는 운영 효율을 적극적으로 높일 수 있을까?', a: ['LOOP Admin', '혼잡도와 PIT의 상태를 실시간으로 보고, 운영 정책을 언제든 바꿉니다. 필요하면 PIT을 바로 부르거나 일부, 또는 전체를 멈춥니다.', { img: 'assets/admin-zones.webp' }] }
+  ];
+
+  var THEMES = [ // 루틴 심층 인터뷰 14개 주제 (MT1~14)와 묶음(카드 수)
+    { t: '루틴을 믿게 하는 것은 실제 결과와 나와 비슷한 사람의 변화', f: '구독한 루틴을 내 환경과 목표, 수준에 맞게 고쳐 쓰는 일이 핵심입니다. 루틴에 대한 믿음은 만든 사람의 실제 수행 기록과, 나와 비슷한 조건의 전후 변화에서 나옵니다.',
+      c: [['SNS, 유튜브, 주변 사람의 콘텐츠에서 루틴을 가져와 시작한다', 14], ['가져온 루틴을 그대로 따르지 않고, 없는 기구는 걸러 내고 필요한 부위의 비중을 바꾼다', 8], ['믿음의 기준은 자격증보다 운동 잘하는 사람의 실제 결과와 나와 비슷한 사람의 전후 변화다', 14]],
+      a: ['LOOP · 루틴 찾기', '체형이 비슷한 사람의 루틴, 실제 변화 기록이 있는 루틴만 골라 볼 수 있습니다.', 'assets/loop-ui-routine.mp4', 'assets/loop-ui-routine-poster.jpg'] },
+    { t: '오늘의 루틴은 오늘의 몸에 맞춰 달라져야 한다', f: '오늘의 루틴은 고정된 세트와 횟수보다, 기본값에 오늘의 컨디션과 통증에 따라 조정되는 범위로 보여 줘야 합니다.',
+      c: [['큰 틀은 두고 종목과 횟수 같은 세부만 바꾼다', 13], ['그날의 몸 상태가 실제 운동량을 정한다', 13], ['컨디션이 나쁘면 무게를 낮추고 자세를 지킨다', 8], ['회복 상태가 운동할 부위와 주기를 정한다', 4], ['조정할 때 가장 먼저 보는 것은 아픈 곳과 주의할 부위다', 10], ['첫 세트로 오늘의 몸을 확인하고 나머지를 조정한다', 3]],
+      a: ['LOOP · 오늘 컨디션 체크', '운동 전에 오늘의 컨디션과 주의할 부위를 고르면, 루틴의 강도와 구성이 오늘의 몸에 맞게 바뀝니다.', 'assets/loop-ui-condition.mp4', 'assets/loop-ui-condition-poster.jpg'] },
+    { t: '지난번 기록이 오늘의 시작값이 된다', f: '각 종목에 지난번 수행값을 얹어 오늘의 시작값을 제안하고, 첫 세트의 느낌으로 나머지를 조정하게 해야 합니다.',
+      c: [['오늘 들 무게는 지난번 수행값을 기준으로 정한다', 10], ['처음부터 최대로 하지 않고 80% 정도로 시작해 올린다', 9], ['알맞은 무게는 숫자보다 직접 해 본 몸의 느낌으로 판단한다', 10], ['무게의 상한은 다치지 않는 선이다', 2], ['휴식 시간은 시계보다 호흡과 회복 감각으로 조절한다', 6], ['준비 운동과 마무리 운동은 필요한 줄 알아도 습관 때문에 건너뛴다', 8]] },
+    { t: '기구가 차 있으면, 같은 근육을 쓰는 다른 운동으로', f: '기구가 찼을 때를 대비해 같은 근육과 같은 움직임을 쓰는 대체 운동을 바로 제안해야 합니다.',
+      c: [['계획한 순서보다 기구가 비었는지가 실제 순서를 정한다', 15], ['대체 운동은 같은 근육과 같은 움직임이어야 하고, 하나가 아니라 우선순위가 있는 후보여야 한다', 13]],
+      a: ['PITBOT', '쓸 수 있는 기구가 달라져도 대체 운동을 제안해, 자신의 페이스대로 운동을 이어 갑니다.'] },
+    { t: '자세는 영상으로, 지금 바로 확인하고 싶다', f: '운동하는 사람을 위한 영상 기반의 자세 확인과 피드백은 PITBOT만의 차별점이 될 수 있습니다.',
+      c: [['새 운동을 배울 때 가장 먼저 찾는 정보는 자세다', 4], ['확인할 방법이 없어 옆 사람에게 묻거나, 거울을 보거나, 찍어서 대신한다. 전문가도 그렇다', 10], ['엉뚱한 부위가 아프면 자세가 틀렸다는 신호로 읽는다', 1], ['자세는 글이나 사진보다 동작을 직접 보여 주는 영상으로 전해져야 이해된다', 18], ['실시간 자세 피드백은 초보자만이 아닌 모든 숙련도의 바람이다', 9]],
+      a: ['PIT', '운동하는 동안 PIT의 카메라가 자세를 읽고, 화면에 내 움직임과 고칠 점을 바로 보여 줍니다.', 'assets/coach-squat.mp4', 'assets/coach-squat-poster.jpg', 'wide'] },
+    { t: '기록은 다음 운동을 바꿀 때 쓸모가 생긴다', f: '기록이 다음 운동을 바꿔 줄 때 사람들은 기록의 쓸모를 느낍니다.',
+      c: [['대부분은 기록하지 않고 기억과 감에 기댄다', 8], ['기록을 그만두는 이유는 입력이 번거로워서다', 4], ['다음 운동을 바꿔 줘야 기록을 이어 간다', 3], ['숫자는 직접 입력하지 않아도 자동으로 쌓이길 원한다', 5]],
+      a: ['LOOP · 운동 리포트', 'PITBOT과 연동된 운동 데이터는 LOOP에 자동으로 기록되고, 리포트는 다음 운동에서 바꿀 점을 짚어 줍니다.', 'assets/loop-ui-report.mp4', 'assets/loop-ui-report-poster.jpg', 'wide'] },
+    { t: '숫자보다 눈에 보이는 변화의 증거', f: '전후 사진과 몸의 감각처럼 변화의 증거를 중심으로 만든 리포트가 쓸모 있습니다.',
+      c: [['펌핑감과 다음 날 근육통이 잘했다는 기준이 된다', 6], ['계획한 것을 끝까지 해냈는지가 성취감을 만든다', 3], ['눈에 보이는 몸의 변화가 동기이자 루틴을 고치는 계기다', 9], ['물과 식사에 흔들리는 체성분 숫자 하나보다 사진과 둘레를 더 믿는다', 4], ['성과 관리는 운동만이 아니라 식단과 함께 묶인다', 3]],
+      a: ['LOOP · 후기와 변화 기록', '루틴을 마친 뒤 같은 자리에서 찍은 전후 사진과 수행 데이터를 후기에 함께 남깁니다.', 'assets/loop-ui-review.mp4', 'assets/loop-ui-review-poster.jpg'] },
+    { t: '피드백은 짧게, 그리고 다음 행동으로', f: '피드백은 사람에 맞춰 실행을 돕고, 다음 행동으로 이어져야 합니다.',
+      c: [['고칠 점 중심의 실행 가능한 피드백을 원하지만, 잘했다는 확인도 필요하다', 7], ['피드백은 진단에서 끝나지 않고 다음 루틴의 변화로 이어져야 한다', 7], ['운동 중의 개입은 흐름을 끊지 않을 만큼 최소여야 한다', 11], ['운동 중에 보는 정보는 시간, 세트, 무게 같은 몇 가지뿐이다', 9]],
+      a: ['PIT · POD · LOOP', '운동 중에는 짧은 안내와 진동으로 알리고, 자세한 이야기는 운동이 끝난 뒤 리포트로 남깁니다.'] },
+    { t: '계속하게 만드는 이유는 사람마다 다르다', f: '운동을 이어 가는 동기는 정체성, 몸의 변화, 습관, 기록처럼 사람마다 다르므로 여러 방향으로 설계해야 합니다.',
+      c: [['운동하는 사람이라는 정체성과 자기만족이 동기다', 2], ['함께하는 사람과 다른 사람의 시선이 운동 행동을 바꾼다', 10], ['쌓이고 보이는 보상이 오래 이어 가게 한다', 6], ['성과를 나누고 자랑하고 싶다', 2], ['지루함과 일상의 벽이 이탈을 만들고, 새로움으로 넘는다', 5]],
+      a: ['LOOP · 루틴 공유', '내 운동 경험이 루틴이 되어 세계 곳곳의 누군가에게 이어집니다.', 'assets/loop-ui-share.mp4', 'assets/loop-ui-share-poster.jpg', 'wide'] },
+    { t: '루틴은 구조를 세우고, 현장에서 조정한다', f: '루틴은 기본 구조를 세운 뒤 사람의 상태와 현장의 수행에 맞춰 조정될 수 있어야 합니다.',
+      c: [['목표, 빈도, 분할, 종목, 세트와 무게의 순서로 설계한다', 8], ['지도의 첫 번째 원칙은 효과보다 안전과 자세다', 7], ['상태 확인, 실시간 조정, 한 줄 메모가 세션과 세션을 잇는다', 6], ['설계, 전달, 기록 도구가 흩어져 같은 일을 두 번 한다', 6], ['나이, 질환, 수준에 따라 몇 가지 변수만 바꿔 개인에게 맞춘다', 7], ['트레이너의 노하우는 구조화하면 제품의 자산이 된다', 3]] },
+    { t: '추천은 이유와 함께 볼 때 믿는다', f: '난이도와 추천은 그 사람의 수행 능력을 설명하는 근거와 함께 보여 줘야 받아들여집니다.',
+      c: [['초급, 중급, 고급이라는 이름은 구체적인 수행 정보로 풀어 줘야 한다', 10], ['수준을 판단하려면 운동 기간, 다루는 무게 같은 객관적인 기준이 필요하다', 5], ['스스로 판단하기보다 기록을 바탕으로 한 추천을 선호한다', 8], ['조정과 추천의 이유를 설명해 주면 받아들인다', 5], ['루틴은 생활 패턴과 가능한 운동 횟수에 맞아야 한다', 6]],
+      a: ['LOOP · 내 몸에 맞게 조정', '추천한 루틴의 강도와 구성을 왜 바꿨는지 내 몸과 목표를 근거로 함께 보여 줍니다.'] },
+    { t: '초보자와 숙련자는 다른 도구가 필요하다', f: '초보자와 숙련자는 필요한 정보의 양과 쓰는 방식이 달라, 수준에 맞춘 설계가 필요합니다.',
+      c: [['초보자는 발끝부터 머리까지 세밀한 안내가 필요하다', 9], ['숙련자는 따라 할 도구보다 참고할 자료와 가벼운 도구를 원한다', 10], ['숙련의 기준은 기간이 아니라 감각을 다시 만들어 내는 능력이다', 2]] },
+    { t: '루틴 마켓의 믿음은 실제 수행 기록에서 시작된다', f: '루틴 마켓의 믿음은 실제로 수행한 근거와 합리적으로 고칠 수 있는 여지에서 생깁니다.',
+      c: [['실제 수행 이력으로 만든 루틴과 함부로 바꿀 수 없는 기록이 믿음을 만든다', 6], ['루틴을 고를 때는 세트 구성, 강도의 흐름, 조건이 비슷한 사람의 후기가 필요하다', 12], ['루틴 전체나 일부를 가져다 쓰고, 쓴 뒤에 조정할 수 있기를 바란다', 6], ['기록이 자동으로 루틴이 되고 지도한 기록을 인정받을 때 만드는 사람이 생긴다', 3]],
+      a: ['LOOP · 루틴 등록', '실제로 수행한 운동 기록을 바탕으로 루틴을 등록합니다. 다른 사람의 수행 데이터가 쌓이며 루틴의 정보가 됩니다.', 'assets/loop-ui-register.mp4', 'assets/loop-ui-register-poster.jpg'] },
+    { t: '내 몸의 약점을 아는 것이 먼저다', f: '신체 상태와 약점을 아는 것은 루틴을 고르고 조정하는 기준이므로 시스템에 담겨야 합니다.',
+      c: [['약점은 숫자보다 포즈와 눈으로 비교하며 발견한다', 3], ['객관적인 진단 도구가 없어 지인의 관찰로 대신한다', 5], ['몸을 이해하는 범위는 한 부위를 넘어 이어진 근육과 생활 조건까지 넓어진다', 3]],
+      a: ['PIT · LOOP', 'PIT에서 손과 발로 체성분을 재면 LOOP의 신체 정보가 자동으로 바뀌고, 루틴 추천의 기준이 됩니다.'] }
+  ];
+
+  /* ---------- 공통: 나타나기, 진행선, 목차 ---------- */
+  var io = 'IntersectionObserver' in window;
+  if (io && !reduce) {
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(function (n) { rio.observe(n); });
+  } else { $$('.rv').forEach(function (n) { n.classList.add('in'); }); }
+
+  var prog = $('#prog'), navs = $$('.top nav a');
+  var marks = navs.map(function (a) { return $(a.getAttribute('href')); });
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+    var cur = -1;
+    marks.forEach(function (m, i) { if (m && m.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    navs.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- 툴팁 ---------- */
+  var tip = $('#tip');
+  function showTip(target, v, l) {
+    tip.textContent = '';
+    tip.appendChild(el('b', null, v)); tip.appendChild(document.createTextNode(l));
+    var r = target.getBoundingClientRect();
+    tip.classList.add('on');
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.min(innerWidth - tw - 12, Math.max(12, r.left + r.width / 2 - tw / 2));
+    var y = r.top - th - 10; if (y < 70) y = r.bottom + 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { tip.classList.remove('on'); }
+  function bindTip(node, v, l) {
+    node.tabIndex = 0;
+    node.addEventListener('pointerenter', function () { showTip(node, v, l); });
+    node.addEventListener('pointerleave', hideTip);
+    node.addEventListener('focus', function () { showTip(node, v, l); });
+    node.addEventListener('blur', hideTip);
+  }
+  addEventListener('scroll', hideTip, { passive: true });
+
+  function pct(n, of) { var p = n / of * 100; return (Math.round(p * 10) / 10).toString().replace(/\.0$/, '') + '%'; }
+
+  /* ---------- 막대 그래프 ---------- */
+  function drawBars(box, rows, of, opts) {
+    opts = opts || {};
+    box.textContent = '';
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n; }));
+    var scale = opts.scaleTo || of;
+    rows.forEach(function (r) {
+      var row = el('div', 'brow' + (r.em ? ' em' : ''));
+      row.appendChild(el('span', 'lb', r.t));
+      var tr = el('span', 'track'), f = el('span', 'fill'), v = el('span', 'val', pct(r.n, of));
+      v.appendChild(el('small', null, r.n + '명'));
+      tr.appendChild(f); tr.appendChild(v); row.appendChild(tr);
+      var w = r.n / scale * 100;
+      row._w = w; row._f = f; row._v = v;
+      bindTip(row, pct(r.n, of) + ' · ' + of + '명 중 ' + r.n + '명', r.note || r.t);
+      box.appendChild(row);
+    });
+    if (opts.instant || reduce || !io) { grow(box); }
+    else if (!opts.wait) {
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { grow(box); o.disconnect(); } }, { threshold: .3 });
+      o.observe(box);
+    }
+  }
+  function grow(box) {
+    $$('.brow', box).forEach(function (row) { row._f.style.width = row._w + '%'; row._v.style.left = 'calc(' + row._w + '% + 10px)'; });
+    box.classList.add('go');
+  }
+  function drawTable(details, head, rows) {
+    $$('table', details).forEach(function (t) { t.remove(); });
+    var t = el('table'), th = el('tr');
+    head.forEach(function (h, i) { var c = el('th', i ? 'n' : null, h); th.appendChild(c); });
+    t.appendChild(th);
+    rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (v, i) { tr.appendChild(el('td', i ? 'n' : null, String(v))); }); t.appendChild(tr); });
+    details.appendChild(t);
+  }
+
+  /* ---------- 히어로 점 ---------- */
+  function dots(box, total, on, sub) {
+    box.textContent = '';
+    for (var i = 0; i < total; i++) box.appendChild(el('i'));
+    return $$('i', box);
+  }
+  var hd = dots($('#heroDots'), 50);
+  function fillHero() { hd.forEach(function (d, i) { if (i < 40) setTimeout(function () { d.classList.add('on'); }, reduce ? 0 : 300 + i * 28); }); }
+  fillHero();
+
+  /* ---------- 고르기 → 결과 ---------- */
+  var picks = $('#picks'), soloBars = $('#soloBars'), verdict = $('#verdict');
+  var order = SOLO.slice().sort(function (a, b) { return b.n - a.n; });
+  SOLO.forEach(function (s) {
+    var b = el('button', null, s.t); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.k = s.k;
+    b.addEventListener('click', function () { reveal(s.k); });
+    picks.appendChild(b);
+  });
+  drawBars(soloBars, order.map(function (s) { return { t: s.t, n: s.n, k: s.k }; }), N, { wait: true });
+  function reveal(k) {
+    $$('button', picks).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
+    $$('.brow', soloBars).forEach(function (row, i) { row.classList.toggle('em', k ? order[i].k === k : i === 0); });
+    soloBars.classList.remove('pending');
+    grow(soloBars);
+    var top = order[0], me = SOLO.filter(function (s) { return s.k === k; })[0];
+    verdict.hidden = false; verdict.textContent = '';
+    if (!k || k === top.k) {
+      verdict.appendChild(document.createTextNode(k ? '맞습니다. ' : ''));
+      verdict.appendChild(el('span', null, '50명 중 40명'));
+      verdict.appendChild(document.createTextNode('이 ‘내 자세가 정확한지 확인할 방법이 없다’에 그렇다고 답했습니다. 가장 많은 답이었습니다.'));
+    } else {
+      verdict.appendChild(document.createTextNode('고르신 답에는 '));
+      verdict.appendChild(el('span', null, '50명 중 ' + me.n + '명'));
+      verdict.appendChild(document.createTextNode('이 그렇다고 답했습니다. 가장 많은 답은 ‘내 자세가 정확한지 확인할 방법이 없다’(40명)였습니다.'));
+    }
+  }
+  $('#skip').addEventListener('click', function () { reveal(null); });
+  drawTable($('#soloTbl'), ['어려움', '그렇다', '비율'], order.map(function (s) { return [s.t, s.n + '명', pct(s.n, N)]; }));
+
+  /* ---------- 빈도 (긴 분할 막대) ---------- */
+  var freq = $('#freq'), legend = $('#freqLegend');
+  FREQ.forEach(function (f) {
+    var s = el('span', f.ink); s.appendChild(el('b', null, pct(f.n, N))); s.style.flex = f.n + ' 1 0'; s.style.background = f.c;
+    bindTip(s, pct(f.n, N) + ' · ' + f.n + '명', f.t);
+    freq.appendChild(s);
+    var l = el('span'); var sw = el('i'); sw.style.background = f.c; l.appendChild(sw); l.appendChild(document.createTextNode(f.t)); legend.appendChild(l);
+  });
+  function fitSeg() { $$('span', freq).forEach(function (s) { var t = $('b', s); s.classList.toggle('hide-l', t.offsetWidth + 18 > s.clientWidth); }); }
+  fitSeg(); addEventListener('resize', fitSeg);
+  drawTable($('#freqTbl'), ['답', '사람', '비율'], FREQ.map(function (f) { return [f.t, f.n + '명', pct(f.n, N)]; }));
+
+  /* ---------- 목소리 ---------- */
+  var vl = $('#vocList');
+  VOC.forEach(function (v) {
+    var li = el('li', 'rv'), b = el('b', null, v.t), qs = el('div', 'vq'), nd = el('span');
+    b.appendChild(el('small', null, v.n));
+    v.q.forEach(function (q) { var p = el('p'); p.appendChild(el('span', 'qt', q[0])); p.appendChild(el('small', null, q[1])); qs.appendChild(p); });
+    if (v.need) { nd.appendChild(el('em', null, '팀이 적은 니즈')); nd.appendChild(document.createTextNode(v.need)); }
+    li.appendChild(b); li.appendChild(qs); li.appendChild(nd); vl.appendChild(li);
+    if (io && !reduce) rio.observe(li); else li.classList.add('in');
+  });
+
+  /* ---------- 궁금할 때, 멈추는 이유, 홈트 ---------- */
+  drawBars($('#askBars'), ASK, N);
+  drawTable($('#askTbl'), ['방법', '사람', '비율'], ASK.map(function (r) { return [r.t, r.n + '명', pct(r.n, N)]; }));
+  drawBars($('#stopBars'), STOP, N);
+  drawTable($('#stopTbl'), ['이유', '사람', '비율'], STOP.map(function (r) { return [r.t, r.n + '명', pct(r.n, N)]; }));
+  drawBars($('#homeBars'), HOME, N);
+  drawTable($('#homeTbl'), ['한계', '사람', '비율'], HOME.map(function (r) { return [r.t, r.n + '명', pct(r.n, N)]; }));
+
+  var travel = $('#travel');
+  TRAVEL.forEach(function (n, i) {
+    var c = el('div', 'c' + (i >= 3 ? ' em' : '')); var b = el('b', null, pct(n, N)); var bar = el('i');
+    c.appendChild(b); c.appendChild(bar); c._h = n / 25 * 170;
+    bindTip(c, pct(n, N) + ' · ' + n + '명', (i + 1) + '를 고른 사람');
+    travel.appendChild(c);
+  });
+  function growCols() { $$('.c', travel).forEach(function (c) { $('i', c).style.height = c._h + 'px'; }); travel.classList.add('go'); }
+  if (io && !reduce) { var tio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { growCols(); tio.disconnect(); } }, { threshold: .3 }); tio.observe(travel); } else growCols();
+  drawTable($('#travelTbl'), ['어려운 정도', '사람', '비율'], TRAVEL.map(function (n, i) { return [String(i + 1), n + '명', pct(n, N)]; }));
+
+  /* ---------- 부상 ---------- */
+  var injBox = $('#injDots'), injRead = $('#injRead');
+  var idots = dots(injBox, 50);
+  function injStep(k) {
+    $$('.inj-step button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.k === k)); });
+    idots.forEach(function (d, i) {
+      d.classList.toggle('on', k === 0 ? i < 19 : i < 10);
+      d.classList.toggle('sub', k === 1 && i >= 10 && i < 19);
+    });
+    injRead.textContent = k === 0 ? '운동 중 부상을 경험한 사람은 50명 중 19명(38%)이었습니다.' : '원인을 적은 19명 중 10명이 ‘자세’라는 말을 썼습니다. 잘못된 자세, 자세 이상, 바르지 않은 자세처럼 표현만 달랐습니다.';
+  }
+  var a19 = $('#ans19');
+  INJ.forEach(function (t) { a19.appendChild(el('li', t.indexOf('자세') > -1 ? 'k' : null, t)); });
+  $$('.inj-step button').forEach(function (b) { b.addEventListener('click', function () { injStep(+b.dataset.k); }); });
+  injStep(0);
+  if (io && !reduce) { var iio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { setTimeout(function () { injStep(1); }, 2600); iio.disconnect(); } }, { threshold: .6 }); iio.observe(injBox); }
+
+  /* ---------- PT ---------- */
+  var ptBars = $('#ptBars'), ptCap = $('#ptCap');
+  function ptShow(g) {
+    $$('#ptFilter button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.g === g)); });
+    var G = PT[g];
+    drawBars(ptBars, G.rows, G.n, { instant: ptBars.classList.contains('go') });
+    ptCap.textContent = G.q;
+    drawTable($('#ptTbl'), ['답', '사람', '비율'], G.rows.map(function (r) { return [r.t, r.n + '명', pct(r.n, G.n)]; }));
+  }
+  $$('#ptFilter button').forEach(function (b) { b.addEventListener('click', function () { ptShow(+b.dataset.g); }); });
+  ptShow(0);
+
+  /* ---------- 현장 관찰 분류 ---------- */
+  var aff = $('#aff'), det = $('#affDetail'), clBtns = [];
+  AREAS.forEach(function (A) {
+    var row = el('div', 'area'), h = el('h3', null, A.t);
+    if (A.s) h.appendChild(el('small', null, A.s));
+    row.appendChild(h);
+    var wrap = el('div', 'clusters');
+    A.c.forEach(function (no) {
+      var C = CL[no], b = el('button', 'cl'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.no = no;
+      var dd = el('span', 'dd'); for (var i = 0; i < C[1]; i++) dd.appendChild(el('i'));
+      b.appendChild(dd); b.appendChild(el('span', null, C[0])); b.appendChild(el('em', null, '카드 ' + C[1] + '장'));
+      b.setAttribute('aria-label', C[0] + ', 카드 ' + C[1] + '장');
+      b.addEventListener('click', function () {
+        showCl(no);
+        var r = det.getBoundingClientRect();
+        if (r.top > innerHeight - 120 || r.bottom < 80) det.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      });
+      wrap.appendChild(b); clBtns.push(b);
+    });
+    row.appendChild(wrap); aff.appendChild(row);
+  });
+  function showCl(no) {
+    clBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.no === no)); });
+    var C = CL[no], area = AREAS.filter(function (A) { return A.c.indexOf(no) >= 0; })[0];
+    det.textContent = '';
+    var l = el('div'); l.appendChild(el('p', 'k', area.t + ' · 묶음 ' + no)); l.appendChild(el('h4', null, C[0])); l.appendChild(el('p', null, C[2]));
+    det.appendChild(l);
+    if (C[3]) { var card = el('p', 'card'); card.appendChild(el('small', null, '현장 관찰 카드에서')); card.appendChild(document.createTextNode(C[3])); det.appendChild(card); }
+    else det.appendChild(el('div'));
+  }
+  showCl(9);
+
+  /* ---------- 인사이트 14 ---------- */
+  var insList = $('#insList');
+  INS.forEach(function (it, i) {
+    var li = el('li'); li.dataset.a = it.a.join(' ');
+    li.appendChild(el('span', 'n', String(i + 1).padStart(2, '0')));
+    li.appendChild(el('b', null, it.t));
+    li.appendChild(el('p', null, it.d));
+    li.appendChild(el('span', 'who', it.a.map(function (a) { return WHO[a]; }).join(' · ')));
+    insList.appendChild(li);
+  });
+  $$('#insFilter button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#insFilter button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var a = b.dataset.a;
+      $$('li', insList).forEach(function (li) { li.classList.toggle('dim', a !== 'all' && li.dataset.a.split(' ').indexOf(a) < 0); });
+    });
+  });
+
+  /* ---------- 미디어 (보일 때만 불러와 재생) ---------- */
+  function mediaNode(m) {
+    var box = el('div', 'media' + (m.sq ? ' sq' : ''));
+    if (m.video) {
+      var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.preload = 'none'; v.dataset.src = m.video; if (m.poster) v.poster = m.poster; v.setAttribute('aria-hidden', 'true');
+      box.appendChild(v); watchVideo(v);
+    } else if (m.img) { var im = el('img'); im.src = m.img; im.alt = ''; im.loading = 'lazy'; box.appendChild(im); }
+    return box;
+  }
+  var vio = io ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && v.offsetParent !== null) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (v.src) v.pause();
+    });
+  }, { threshold: .25 }) : null;
+  function watchVideo(v) { if (vio) vio.observe(v); else { v.src = v.dataset.src; } }
+  $$('video[data-src]').forEach(watchVideo);
+
+  /* ---------- 질문 19 ---------- */
+  var HG = [
+    { k: 'pit', t: 'PIT이 답한 질문', d: '운동하는 곁으로 오는 코칭 로봇. 자세 인식, 몸체와 주행, 화면.', h: './#pit' },
+    { k: 'pod', t: 'POD · WEAR가 답한 질문', d: '화면을 보지 않아도 몸으로 느끼는 피드백.', h: './#pod' },
+    { k: 'loop', t: 'LOOP가 답한 질문', d: '흩어진 기록을 한곳에 모으는 앱.', h: './#loop' },
+    { k: 'admin', t: '운영자를 위해 답한 질문', d: 'PIT과 함께 일하는 트레이너와 운영자를 위한 LOOP Admin.', h: './#business' },
+    { k: 'open', t: '아직 풀고 있는 질문', d: '제품에서 아직 답을 정하지 못한 질문입니다.' }
+  ];
+  function hgKey(h) { if (!h.a) return 'open'; var p = h.a[0]; if (p.indexOf('Admin') > -1) return 'admin'; if (p.indexOf('LOOP') === 0) return 'loop'; if (p.indexOf('POD') === 0) return 'pod'; return 'pit'; }
+  var hgBox = $('#hmwGroups'), hgList = {};
+  HG.forEach(function (g) {
+    var items = HMW.filter(function (h) { return hgKey(h) === g.k; });
+    if (!items.length) return;
+    var sec = el('section', 'hgrp'), hd = el('header'), h3 = el('h3', null, g.t);
+    h3.appendChild(el('small', null, items.length + '개')); hd.appendChild(h3);
+    if (g.h) { var a = el('a', null, '홈페이지에서 보기 ↗'); a.href = g.h; hd.appendChild(a); }
+    hd.appendChild(el('p', null, g.d)); sec.appendChild(hd);
+    var ul = el('ul', 'hmw'); sec.appendChild(ul); hgBox.appendChild(sec); hgList[g.k] = { ul: ul, n: 0 };
+  });
+  HMW.forEach(function (h, i) {
+    var grp = hgList[hgKey(h)], hl = grp.ul; grp.n++;
+    var li = el('li'), b = el('button', 'hq'); b.type = 'button';
+    b.appendChild(el('span', 'n', String(grp.n).padStart(2, '0')));
+    var t = el('span', 't', h.q); t.appendChild(el('span', 'src', '현장 관찰 묶음 ' + h.c + ' · ' + CL[h.c][0]));
+    b.appendChild(t);
+    b.appendChild(el('span', 'tag' + (h.a ? '' : ' open'), h.a ? h.a[0] : '풀고 있는 질문'));
+    li.appendChild(b);
+    if (h.a) {
+      var pnl = el('div', 'ha'); pnl.hidden = true; pnl.id = 'hq' + i;
+      var p = el('p'); p.appendChild(el('b', null, h.a[0])); p.appendChild(document.createTextNode(h.a[1]));
+      pnl.appendChild(p); pnl.appendChild(mediaNode(h.a[2]));
+      li.appendChild(pnl);
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', pnl.id);
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(open)); pnl.hidden = !open;
+        $$('video', pnl).forEach(function (v) { if (open) { if (!v.src) v.src = v.dataset.src; var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); } else v.pause(); });
+      });
+    } else { b.disabled = true; b.style.cursor = 'default'; }
+    hl.appendChild(li);
+  });
+
+  /* ---------- 2차: 카드 330장 ---------- */
+  var c330 = $('#cards330');
+  for (var k = 0; k < 330; k++) c330.appendChild(el('i'));
+
+  /* ---------- 크게 보기 (사진·분류판·원본 화면) ---------- */
+  var lb = $('#lb'), lbImg = el('img'), lbCap = $('#lbCap'), lbStage = $('.zv-stage', lb), lbHint = $('.zv-hint', lb), lbBack = null;
+  function openLb(src, cap, pan) {
+    lbBack = document.activeElement;
+    lbImg.alt = cap || ''; lbImg.src = src; if (!lbImg.parentNode) lbStage.appendChild(lbImg);
+    lbCap.textContent = cap || '';
+    lbHint.textContent = pan ? '원래 크기로 열었습니다. 끌거나 스크롤해서 둘러보세요.' : '';
+    lb.classList.toggle('pan', !!pan);
+    lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+    lbStage.scrollLeft = 0; lbStage.scrollTop = 0;
+    $('.zv-x', lb).focus();
+  }
+  function closeLb() {
+    lb.hidden = true; if (lbImg.parentNode) lbImg.parentNode.removeChild(lbImg); lbImg.removeAttribute('src'); document.documentElement.style.overflow = '';
+    if (lbBack && lbBack.focus) lbBack.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-full]');
+    if (b) { e.preventDefault(); openLb(b.dataset.full, b.dataset.cap || '', b.dataset.pan === '1'); }
+  });
+  $('.zv-x', lb).addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbStage) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+  var drag = null;
+  lbStage.addEventListener('pointerdown', function (e) { if (!lb.classList.contains('pan') || e.pointerType === 'touch') return; drag = { x: e.clientX, y: e.clientY, l: lbStage.scrollLeft, t: lbStage.scrollTop }; lbStage.setPointerCapture(e.pointerId); lbStage.style.cursor = 'grabbing'; });
+  lbStage.addEventListener('pointermove', function (e) { if (!drag) return; lbStage.scrollLeft = drag.l - (e.clientX - drag.x); lbStage.scrollTop = drag.t - (e.clientY - drag.y); });
+  lbStage.addEventListener('pointerup', function () { drag = null; lbStage.style.cursor = ''; });
+
+  /* ---------- 현장 기록 고르기 ---------- */
+  var vlist = $('#vlist'), vpanel = $('#vpanel');
+  VISITS.forEach(function (v, i) {
+    var li = el('li'), b = el('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'vt' + i; b.setAttribute('aria-controls', 'vpanel');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.tabIndex = i === 0 ? 0 : -1;
+    b.appendChild(el('span', 'vd', v.when)); b.appendChild(el('b', null, v.where)); b.appendChild(el('span', 'vt', v.kind + ' · ' + v.by));
+    b.addEventListener('click', function () { showVisit(i, true); });
+    li.appendChild(b); vlist.appendChild(li);
+  });
+  function showVisit(i, user) {
+    var v = VISITS[i];
+    $$('button', vlist).forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    vpanel.setAttribute('aria-labelledby', 'vt' + i);
+    vpanel.innerHTML = '';
+    var head = el('div', 'vhead');
+    head.appendChild(el('h3', null, v.where));
+    head.appendChild(el('p', null, '2026년 ' + v.when + ' · ' + v.kind + ' · 관찰 ' + v.by));
+    vpanel.appendChild(head);
+    if (v.photos.length) {
+      var ph = el('div', 'vphotos');
+      v.photos.forEach(function (p, k) {
+        var f = el('figure', k === 0 && v.photos.length > 2 ? 'big' : null), bt = el('button'), im = el('img');
+        bt.type = 'button'; bt.dataset.full = p.src; bt.dataset.cap = p.cap + ' · ' + v.when + ', ' + v.where + ' (' + v.by + ' 촬영)';
+        bt.setAttribute('aria-label', '사진 크게 보기: ' + p.cap);
+        im.src = p.thumb; im.alt = p.cap; im.width = p.w; im.height = p.h; im.loading = 'lazy'; im.decoding = 'async';
+        bt.appendChild(im); f.appendChild(bt); f.appendChild(el('figcaption', null, p.cap)); ph.appendChild(f);
+      });
+      vpanel.appendChild(ph);
+    } else if (v.nophoto) {
+      vpanel.appendChild(el('p', 'vnone', '이날은 사람이 많아 직접 찍지 못해 기록지의 사진 칸을 인터넷 이미지로 대신했습니다. 직접 찍은 사진이 아니어서 여기에는 싣지 않았습니다.'));
+    }
+    var body = el('div', 'vbody'), c1 = el('div'), c2 = el('div');
+    c1.appendChild(el('h4', null, '기록지에 적힌 그대로'));
+    var dl = el('dl', 'vrows');
+    v.rows.forEach(function (r) { var d = el('div'); d.appendChild(el('dt', null, r[0])); d.appendChild(el('dd', null, r[1])); dl.appendChild(d); });
+    c1.appendChild(dl);
+    c2.appendChild(el('h4', null, '관찰자가 단 메모'));
+    var ul = el('ul', 'vins');
+    v.memos.forEach(function (m) { var li = el('li'); li.appendChild(el('span', null, '메모 ' + m[0])); li.appendChild(document.createTextNode(m[1])); ul.appendChild(li); });
+    c2.appendChild(ul);
+    body.appendChild(c1); body.appendChild(c2); vpanel.appendChild(body);
+    if (user && innerWidth <= 900) vpanel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  showVisit(0, false);
+  vlist.addEventListener('keydown', function (e) {
+    var bs = $$('button', vlist), i = bs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? i + 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? i - 1 : null;
+    if (n === null) return;
+    e.preventDefault(); n = (n + bs.length) % bs.length; bs[n].focus(); showVisit(n, false);
+  });
+
+  /* ---------- 운영자 인터뷰: 받아 적은 말 ---------- */
+  var ownList = $('#ownList');
+  OWN.forEach(function (g, gi) {
+    var sec = el('section', 'rv' + (gi === OWN.length - 1 ? ' warn' : ''));
+    sec.appendChild(el('h3', null, g.h));
+    g.q.forEach(function (q) {
+      var bq = el('blockquote'); bq.appendChild(el('p', null, q[0]));
+      var ct = el('cite'); ct.appendChild(el('b', null, q[1])); ct.appendChild(document.createTextNode(' · ' + q[2])); bq.appendChild(ct);
+      sec.appendChild(bq);
+    });
+    ownList.appendChild(sec);
+    if (io && !reduce) rio.observe(sec); else sec.classList.add('in');
+  });
+
+  /* ---------- 주제 14 ---------- */
+  var tl = $('#themeList');
+  THEMES.forEach(function (T, i) {
+    var li = el('li'), b = el('button', 'tq'); b.type = 'button';
+    b.appendChild(el('span', 'n', '주제 ' + (i + 1)));
+    b.appendChild(el('span', 't', T.t));
+    var right = el('span'); if (T.a) right.appendChild(el('span', 'tag', T.a[0])); right.appendChild(el('span', 'pm')); b.appendChild(right);
+    var pnl = el('div', 'ta'); pnl.hidden = true; pnl.id = 'tq' + i;
+    var left = el('div'); left.appendChild(el('p', 'full', T.f));
+    if (TQ[i] && TQ[i].length) {
+      left.appendChild(el('h5', null, '인터뷰에서 받아 적은 말'));
+      var tv = el('ul', 'tvoice');
+      TQ[i].forEach(function (q) { var qi = el('li', null, '“' + q[0] + '”'); qi.appendChild(el('span', null, q[1] + ' 인터뷰')); tv.appendChild(qi); });
+      left.appendChild(tv);
+    }
+    left.appendChild(el('h5', null, '이 주제의 카드 묶음'));
+    var mini = el('div', 'mini'); var mx = 18;
+    T.c.forEach(function (c) {
+      var r = el('div'); r.appendChild(el('span', null, c[0]));
+      var bb = el('span', 'b'), bi = el('i'), be = el('em', null, c[1] + '장');
+      bi.style.width = (c[1] / mx * 72) + '%'; be.style.left = 'calc(' + (c[1] / mx * 72) + '% + 8px)';
+      bb.appendChild(bi); bb.appendChild(be); r.appendChild(bb); mini.appendChild(r);
+    });
+    left.appendChild(mini);
+    if (T.a) { var ans = el('p', 'ans'); ans.appendChild(el('b', null, T.a[0])); ans.appendChild(document.createTextNode(T.a[1])); left.appendChild(ans); }
+    pnl.appendChild(left);
+    if (T.a && T.a[2]) {
+      var wide = T.a[4] === 'wide';
+      var box = el('div', 'media' + (wide ? '' : ' sq contain'));
+      if (wide) box.style.aspectRatio = '16 / 9';
+      var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.preload = 'none'; v.dataset.src = T.a[2]; v.poster = T.a[3]; v.setAttribute('aria-hidden', 'true');
+      if (wide) v.style.objectFit = 'contain';
+      box.appendChild(v); pnl.appendChild(box);
+      if (vio) vio.observe(v);
+    }
+    li.appendChild(b); li.appendChild(pnl); tl.appendChild(li);
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', pnl.id);
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open)); pnl.hidden = !open;
+      $$('video', pnl).forEach(function (vv) { if (open) { if (!vv.src) vv.src = vv.dataset.src; var pp = vv.play(); if (pp && pp.catch) pp.catch(function () {}); } else vv.pause(); });
+    });
+  });
+})();
+</script>
+<script>
+/* 단락마다 어느 장인지 표시 */
+(function () {
+  var map = { ch1: '01 · 혼자 운동하는 사람', 'ch-field': '02 · 헬스장이라는 공간', 'ch-owner': '03 · 헬스장을 운영하는 사람', 'ch-bridge': '04 · 발견에서 제품으로', ch2: '05 · 루틴을 고르고 믿는 기준' };
+  var cur = null;
+  [].forEach.call(document.querySelectorAll('main > section'), function (sec) {
+    if (sec.classList.contains('band')) { cur = map[sec.id] || null; return; }
+    if (!cur || sec.id === 'end') return;
+    var w = sec.querySelector('.wrap'); if (!w) return;
+    var p = document.createElement('p'); p.className = 'chapeye'; p.textContent = cur;
+    w.insertBefore(p, w.firstChild);
+  });
+})();
+</script>
+</body>
+</html>
