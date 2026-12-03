@@ -207,6 +207,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .vrow:hover h3 { color: var(--orange); }
 .vrow:hover p { transform: translateX(10px); }
 .vrow:hover .ar { background: var(--orange); }
+.vrow { cursor: pointer; }
+.vrow:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.vrow .ar::after { transition: transform .35s; }
+.vrow:hover .ar::after, .vrow:focus-visible .ar::after { transform: rotate(135deg) translate(-1px, 1px); }
 .vrow .m-thumb { display: none; }
 .peek { position: fixed; left: 0; top: 0; z-index: 30; width: 280px; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.8); transition: opacity .3s, transform .3s; }
 .peek.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
@@ -268,8 +272,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .stage .big { position: absolute; left: clamp(20px, 3vw, 44px); top: clamp(14px, 2vw, 28px); font-size: clamp(120px, 22vw, 340px); color: rgba(10,10,11,.92); pointer-events: none; }
 .hs { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; display: grid; place-items: center; z-index: 2; }
 .hs::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255,255,255,.3); animation: halo 2.2s infinite; }
-.hs::after { content: "+"; position: relative; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--ink); font-weight: 800; font-size: 16px; line-height: 22px; text-align: center; transition: transform .3s, background .3s, color .3s; }
-.hs[aria-pressed="true"]::after { transform: rotate(45deg); background: var(--black); color: var(--orange); }
+.hs::after { content: attr(data-n); position: relative; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--ink); font-weight: 800; font-size: 12px; line-height: 24px; text-align: center; font-variant-numeric: tabular-nums; transition: transform .3s, background .3s, color .3s, box-shadow .3s; }
+.hs[aria-pressed="true"]::after { transform: scale(1.15); background: var(--black); color: #fff; box-shadow: 0 0 0 3px #fff; }
+.hs:hover::after { transform: scale(1.15); }
 @keyframes halo { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
 .hs-card { position: absolute; left: clamp(20px, 3vw, 44px); bottom: clamp(20px, 3vw, 44px); width: min(400px, 46%); background: rgba(10,10,11,.86); backdrop-filter: blur(14px); border-radius: 6px; padding: 24px 24px 22px; display: grid; gap: 10px; z-index: 3; }
 .hs-card .cap { color: var(--orange); }
@@ -280,7 +285,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .hs-card .dots button[aria-pressed="true"] { background: var(--orange); }
 .hs-card.swap { animation: swap .45s; }
 @keyframes swap { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.reels { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; margin-top: 8px; }
+.reels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .reels figure { position: relative; border-radius: 6px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
 .reels video { width: 100%; height: 100%; object-fit: cover; }
 .reels figcaption { position: absolute; left: 16px; top: 14px; display: flex; gap: 8px; align-items: center; color: #fff; }
@@ -296,8 +301,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sim { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 8px; margin-top: 48px; }
 .sim .scene { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--black); }
 .sim .scene img { width: 100%; height: 100%; object-fit: cover; }
-.sim .scene .pt { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.25); transition: background .3s; }
-.sim .scene .pt.go { background: var(--orange); animation: buzz 1s infinite; }
+.sim .scene .pt { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--orange); opacity: 0; transition: opacity .3s; }
+.sim .scene .pt.go { opacity: 1; animation: buzz 1s infinite; }
 .sim .scene .lbl { position: absolute; left: 18px; top: 16px; color: #fff; background: rgba(10,10,11,.6); padding: 7px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
 .ctrl { border-radius: 6px; background: var(--black); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 22px; }
 .ctrl > .cap { color: var(--stone); }
@@ -321,7 +326,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sense b { font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
 .pod-more { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
 .pod-more figure { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 4.6; background: var(--black); }
-.pod-more img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+.pod-more img, .pod-more video { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
 .pod-more figure:hover img { transform: scale(1.04); }
 .pod-more figure::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, transparent, rgba(10,10,11,.85)); }
 .pod-more figcaption { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: grid; gap: 4px; }
@@ -439,11 +444,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .dmarket p { color: var(--ink-2); font-size: 14.5px; }
 .dstage { position: relative; background: var(--orange); border-radius: 6px; overflow: hidden; aspect-ratio: 1 / 1.02; display: flex; justify-content: center; align-items: center; gap: 4%; padding: 0 5%; }
 .dstage::before { content: ""; position: absolute; inset: 0; background: url("assets/loop-collage.jpg") center / cover; opacity: .14; mix-blend-mode: multiply; }
-.dstage .ph2 { position: relative; width: 42%; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 0 0 7px #111, 0 40px 70px rgba(90,30,0,.35); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.dstage .ph2 img { width: 100%; height: auto; display: block; }
-.dstage .ph2.a { transform: translateY(-5%) rotate(-3deg); aspect-ratio: 354 / 645; }
-.dstage .ph2.b { transform: translateY(6%) rotate(2.5deg); aspect-ratio: 354 / 680; }
-.dstage .ph2.b img { object-fit: cover; object-position: top; height: 100%; }
+.dstage .ph2 { position: relative; width: 37%; border-radius: 13.7% / 6.3%; overflow: hidden; background: #fff; box-shadow: 0 0 0 7px #111, 0 40px 70px rgba(90,30,0,.35); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.dstage .ph2 img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+.dstage .ph2.a { transform: translateY(-5%) rotate(-3deg); aspect-ratio: 402 / 874; }
+.dstage .ph2.b { transform: translateY(6%) rotate(2.5deg); aspect-ratio: 402 / 874; }
 .dstage:hover .ph2.a { transform: translateY(-7%) rotate(-1deg); }
 .dstage:hover .ph2.b { transform: translateY(4%) rotate(1deg); }
 .dstage .tag2 { position: absolute; z-index: 2; background: #fff; border-radius: 6px; padding: 10px 13px; font-size: 13px; box-shadow: 0 18px 40px rgba(14,14,16,.16); display: grid; gap: 1px; }
@@ -485,7 +489,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .chap button[aria-pressed="true"] span { color: var(--orange); }
 .tour-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 8px; margin-top: 40px; }
 .screen { position: relative; border-radius: 6px; background: radial-gradient(120% 90% at 50% 100%, #2A1608, var(--black) 70%); overflow: hidden; aspect-ratio: 1031 / 789; display: grid; place-items: center; }
-.screen img { position: absolute; inset: 3% 4%; width: 92%; height: 94%; object-fit: contain; opacity: 0; transform: translateY(10px) scale(.985); transition: opacity .55s, transform .7s cubic-bezier(.2,.7,.2,1); }
+.screen img { position: absolute; inset: 72px 4% 3%; width: 92%; height: calc(97% - 72px); object-fit: contain; opacity: 0; transform: translateY(10px) scale(.985); transition: opacity .55s, transform .7s cubic-bezier(.2,.7,.2,1); }
 .screen img.on { opacity: 1; transform: none; }
 .screen .stabs { position: absolute; left: 16px; top: 14px; z-index: 2; display: flex; gap: 6px; flex-wrap: wrap; }
 .screen .stabs button { padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(10,10,11,.7); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px var(--line-d); }
@@ -522,7 +526,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .drag-hint { color: var(--stone); display: flex; align-items: center; gap: 10px; }
 .drag-hint button { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-d); display: grid; place-items: center; transition: background .25s, color .25s; }
 .drag-hint button:hover { background: #fff; color: var(--ink); }
-.reel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 40px; padding-bottom: 8px; scrollbar-width: none; cursor: grab; }
+.reel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--pad), env(safe-area-inset-left, 0px)) max(var(--pad), env(safe-area-inset-right, 0px)); margin-top: 40px; padding-bottom: 8px; scrollbar-width: none; cursor: grab; }
 .reel::-webkit-scrollbar { display: none; }
 .reel.dragging { cursor: grabbing; scroll-snap-type: none; }
 .reel figure { flex: none; width: min(560px, 82vw); scroll-snap-align: start; display: grid; gap: 14px; align-content: start; user-select: none; }
@@ -824,27 +828,27 @@ footer b { color: #fff; font-weight: 700; }
 
   <div class="story x" id="story">
     <div class="media" aria-hidden="true">
-      <img class="on" src="assets/pit-orange.jpg" alt="" style="object-position:72% 50%">
-      <img src="assets/wear-arm.jpg" alt="" style="object-position:50% 30%">
-      <img src="assets/pod-render.jpg" alt="">
+      <img class="on" src="assets/pit-render-v2.jpg" alt="" style="object-position:72% 50%">
+      <img src="assets/wear-set.jpg" alt="">
+      <img src="assets/pod-render-v2.jpg" alt="">
       <img src="assets/loop-collage.jpg" alt="">
       <div class="tagline"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
     <div class="blocks">
       <article class="blk on" data-i="0">
-        <img class="m-img" src="assets/pit-orange.jpg" alt="PIT 로봇 렌더" loading="lazy" style="object-position:72% 50%">
+        <img class="m-img" src="assets/pit-render-v2.jpg" alt="PIT 로봇 렌더" loading="lazy" style="object-position:72% 50%">
         <p class="cond nm">PIT</p>
         <h3>AI 자율주행 코칭 로봇</h3>
         <p>이용자를 자동으로 추적 촬영하며 실시간 자세 분석과 교정, 근육 활성화 시각화, 운동 데이터 자동 기록을 수행합니다. 자세가 무너지면 화면과 음성으로 즉각 피드백하고, 측면 베젤과 하단 발판으로 체성분도 측정합니다.</p>
       </article>
       <article class="blk" data-i="1">
-        <img class="m-img" src="assets/wear-arm.jpg" alt="팔에 착용한 WEAR" loading="lazy" style="object-position:50% 30%">
+        <img class="m-img" src="assets/wear-set.jpg" alt="팔·다리·상체·허리용 WEAR 렌더" loading="lazy">
         <p class="cond nm">WEAR</p>
         <h3>신체 착용 웨어러블</h3>
         <p>신체에 착용해 운동 중 발생하는 움직임과 근육 활성 데이터를 수집합니다. 상체, 팔, 다리 등 대근육 부위별로 따로 구매할 수 있고, POD을 분리하면 세탁할 수 있습니다.</p>
       </article>
       <article class="blk" data-i="2">
-        <img class="m-img" src="assets/pod-render.jpg" alt="POD 디바이스 렌더" loading="lazy">
+        <img class="m-img" src="assets/pod-render-v2.jpg" alt="POD 디바이스 렌더" loading="lazy">
         <p class="cond nm">POD</p>
         <h3>모든 WEAR에 호환되는 코어 패치</h3>
         <p>EMG·IMU·압력 데이터로 근육 활성도를 측정해 PIT에 전달하고, 타겟 근육 사용이 부족하면 그 부위에 진동을 보내고 소리로도 안내합니다. 화면을 계속 보지 않아도 코칭을 몸으로 느끼며 운동에 집중할 수 있습니다.</p>
@@ -952,36 +956,36 @@ footer b { color: #fff; font-weight: 700; }
   </div>
 
   <div class="vision x">
-    <div class="vrow" data-peek="0">
+    <div class="vrow" data-peek="0" role="button" tabindex="0" aria-label="Vision: 아래 Ecosystem 카드로 이동">
       <h3 class="cond">Vision</h3>
-      <div><p>누구나 정밀한 코칭을 받고, 축적된 운동 경험이 데이터가 되어 전 세계와 연결되는 피트니스 생태계를 지향합니다.</p><img class="m-thumb" src="assets/scene-arena.jpg" alt="" loading="lazy"></div>
+      <div><p>누구나 정밀한 코칭을 받고, 축적된 운동 경험이 데이터가 되어 전 세계와 연결되는 피트니스 생태계를 지향합니다.</p><img class="m-thumb" src="assets/eco-map.jpg" alt="" loading="lazy"></div>
       <span class="ar" aria-hidden="true"></span>
     </div>
-    <div class="vrow" data-peek="1">
+    <div class="vrow" data-peek="1" role="button" tabindex="0" aria-label="Mission: 아래 Data 카드로 이동">
       <h3 class="cond">Mission</h3>
-      <div><p>사용자의 운동 데이터를 정밀하게 분석해 개인 맞춤 코칭을 제공하고, 운동 경험을 가치 있는 데이터 자산으로 연결합니다.</p><img class="m-thumb" src="assets/data-phones.jpg" alt="" loading="lazy"></div>
+      <div><p>사용자의 운동 데이터를 정밀하게 분석해 개인 맞춤 코칭을 제공하고, 운동 경험을 가치 있는 데이터 자산으로 연결합니다.</p><img class="m-thumb" src="assets/data-loop.jpg" alt="" loading="lazy"></div>
       <span class="ar" aria-hidden="true"></span>
     </div>
-    <div class="vrow" data-peek="2">
+    <div class="vrow" data-peek="2" role="button" tabindex="0" aria-label="Essence: 아래 Coach 카드로 이동">
       <h3 class="cond">Essence</h3>
-      <div><p>언제나 연결되는 개인 맞춤형 퍼스널 트레이닝.</p><img class="m-thumb" src="assets/runner.jpg" alt="" loading="lazy" style="object-position:50% 25%"></div>
+      <div><p>언제나 연결되는 개인 맞춤형 퍼스널 트레이닝.</p><img class="m-thumb" src="assets/coach-lens.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div>
       <span class="ar" aria-hidden="true"></span>
     </div>
     <div class="peek" id="peek" aria-hidden="true">
-      <img src="assets/scene-arena.jpg" alt=""><img src="assets/data-phones.jpg" alt=""><img src="assets/runner.jpg" alt="">
+      <img src="assets/eco-map.jpg" alt=""><img src="assets/data-loop.jpg" alt=""><img src="assets/coach-lens.jpg" alt="">
     </div>
 
-    <div class="panels" id="panels">
+    <div class="panels" id="panels" tabindex="-1">
       <article class="panel on" tabindex="0">
-        <img src="assets/coach-legpress.jpg" alt="레그프레스를 하는 사용자 옆의 PIT" loading="lazy">
+        <img src="assets/coach-lens.jpg" alt="PIT 화면 속, 덤벨 컬을 하며 POD 진동 안내를 받는 사용자" loading="lazy" style="object-position:50% 30%">
         <div class="in"><p class="cond">Coach</p><p>Physical AI가 운동하는 그 순간에 개입합니다.</p><small>실시간 자세 분석과 촉각 피드백으로 혼자서도 안전하고 정확하게 운동합니다.</small></div>
       </article>
       <article class="panel" tabindex="0">
-        <img src="assets/data-phones.jpg" alt="LOOP 앱으로 운동 리포트와 수익을 확인하는 손" loading="lazy" style="object-position:30% 50%">
+        <img src="assets/data-loop.jpg" alt="LOOP 앱의 루틴·리포트 화면" loading="lazy" style="object-position:50% 50%">
         <div class="in"><p class="cond">Data</p><p>운동 경험이 소비에서 자산으로 바뀝니다.</p><small>동작의 질, 수행 기록, 신체 상태, 루틴 이력이 측정 가능한 나만의 피트니스 데이터가 됩니다.</small></div>
       </article>
       <article class="panel" tabindex="0">
-        <img src="assets/scene-arena.jpg" alt="경기장에 모인 크로스핏 팀 선수들" loading="lazy" style="object-position:62% 50%">
+        <img src="assets/eco-map.jpg" alt="세계 곳곳의 PITBOT 사용자가 연결된 지도" loading="lazy" style="object-position:52% 50%">
         <div class="in"><p class="cond">Ecosystem</p><p>개인의 운동 데이터가 글로벌 피트니스 생태계로 확장됩니다.</p><small>개인 기록이 챌린지, 랭킹, 코칭 프로그램, 운동 공간, 대회로 연결됩니다.</small></div>
       </article>
     </div>
@@ -1007,15 +1011,15 @@ footer b { color: #fff; font-weight: 700; }
         <div class="tx"><p class="cond no">01</p><p class="cap when">운동 전</p><h3>루틴 선택</h3><p>LOOP가 목표와 운동 기록을 바탕으로 루틴을 추천합니다. 오늘의 컨디션과 이용할 수 있는 기구에 맞춰 바로 조정합니다.</p></div>
       </li>
       <li class="step">
-        <div class="ph"><img src="assets/wear-arm.jpg" alt="WEAR에 POD을 결합하고 덤벨을 든 사용자" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="ph"><video src="assets/pit-recognition.mp4" poster="assets/pit-recognition-poster.jpg" autoplay muted loop playsinline aria-label="PIT이 얼굴을 인식해 로그인하는 장면"></video></div>
         <div class="tx"><p class="cond no">02</p><p class="cap when">운동 전</p><h3>준비</h3><p>PIT이 얼굴을 인식해 로그인하면 LOOP의 루틴이 연동됩니다. 오늘의 운동 부위에 해당하는 WEAR를 입고 PIT의 도킹 포트에서 꺼낸 POD을 장착하면, POD의 LED와 진동으로 연결을 알리고 PIT 화면에 연결 상태가 표시됩니다.</p></div>
       </li>
       <li class="step">
-        <div class="ph"><video src="assets/pit-recognition.mp4" poster="assets/pit-recognition-poster.jpg" autoplay muted loop playsinline aria-label="PIT이 사용자를 인식하는 장면"></video></div>
+        <div class="ph"><video src="assets/ex-curl.mp4" poster="assets/ex-curl-poster.jpg" autoplay muted loop playsinline aria-label="PIT 곁에서 덤벨 컬을 하고, PIT 화면에 자세와 근육 활성이 표시되는 장면" style="object-position:66% 50%"></video></div>
         <div class="tx"><p class="cond no">03</p><p class="cap when">운동 중</p><h3>운동</h3><p>PIT의 카메라가 관절 위치, 동작 궤적, 가동 범위를 파악하고, WEAR에 장착한 POD이 EMG·IMU·압력 데이터로 근육 활성도를 측정해 PIT에 전달합니다. PIT은 사용자의 위치와 상황에 맞춰 이동합니다.</p></div>
       </li>
       <li class="step">
-        <div class="ph"><img src="assets/pod-vibration.jpg" alt="팔의 POD이 진동하며 힘을 줄 부위를 알리는 장면" loading="lazy"><span class="ripple" style="left:47%;top:57%" aria-hidden="true"></span></div>
+        <div class="ph"><img src="assets/pod-vibration.jpg" alt="팔의 POD이 진동하며 힘을 줄 부위를 알리는 장면" loading="lazy"></div>
         <div class="tx"><p class="cond no">04</p><p class="cap when">운동 중</p><h3>피드백</h3><p>PIT의 카메라에서 잘못된 자세가 포착되면 화면과 음성으로 교정을 안내하고, 해당 부위의 POD이 물리적 진동 피드백을 실시간으로 줍니다. 세트가 끝나면 체감 난이도를 묻고 다음 세트의 목표를 조정합니다.</p><p class="say">“지금 진동이 느껴지는 곳에 힘을 더 주세요. 셋, 넷, 다섯…”</p></div>
       </li>
       <li class="step">
@@ -1049,15 +1053,15 @@ footer b { color: #fff; font-weight: 700; }
   <div class="pit x" id="pit">
     <div class="stage-wrap">
       <div class="stage" id="stage">
-        <img src="assets/pit-orange.jpg" alt="PIT 제품 렌더. 표시된 지점을 눌러 기능을 살펴볼 수 있습니다.">
+        <img src="assets/pit-render-v2.jpg" alt="PIT 제품 렌더. 번호를 눌러 기능을 살펴볼 수 있습니다.">
         <p class="big cond" aria-hidden="true">PIT</p>
-        <button class="hs" style="left:72%;top:21%" data-h="0" aria-pressed="true" aria-label="시선 인식형 자동 조절 디스플레이"></button>
-        <button class="hs" style="left:80.8%;top:25.5%" data-h="1" aria-pressed="false" aria-label="체성분 측정 센싱 베젤"></button>
-        <button class="hs" style="left:69.3%;top:36.8%" data-h="2" aria-pressed="false" aria-label="듀얼 비전 카메라"></button>
-        <button class="hs" style="left:69.2%;top:44.7%" data-h="3" aria-pressed="false" aria-label="POD 마그네틱 도킹 포트"></button>
-        <button class="hs" style="left:69.4%;top:61.3%" data-h="4" aria-pressed="false" aria-label="소지품 수납 공간"></button>
-        <button class="hs" style="left:68.6%;top:90.4%" data-h="5" aria-pressed="false" aria-label="슬라이드형 체성분 측정 발판"></button>
-        <button class="hs" style="left:83.2%;top:85%" data-h="6" aria-pressed="false" aria-label="주행부와 전면 장애물 감지 센서"></button>
+        <button class="hs" style="left:72.9%;top:21.7%" data-h="0" data-n="1" aria-pressed="true" aria-label="시선 인식형 자동 조절 디스플레이"></button>
+        <button class="hs" style="left:79.4%;top:26%" data-h="1" data-n="2" aria-pressed="false" aria-label="체성분 측정 센싱 베젤"></button>
+        <button class="hs" style="left:68.8%;top:35.1%" data-h="2" data-n="3" aria-pressed="false" aria-label="듀얼 비전 카메라"></button>
+        <button class="hs" style="left:68.6%;top:43.2%" data-h="3" data-n="4" aria-pressed="false" aria-label="POD 마그네틱 도킹 포트"></button>
+        <button class="hs" style="left:68.9%;top:59%" data-h="4" data-n="5" aria-pressed="false" aria-label="소지품 수납 공간"></button>
+        <button class="hs" style="left:66.5%;top:88.6%" data-h="5" data-n="6" aria-pressed="false" aria-label="슬라이드형 체성분 측정 발판"></button>
+        <button class="hs" style="left:82.4%;top:83%" data-h="6" data-n="7" aria-pressed="false" aria-label="주행부와 전면 장애물 감지 센서"></button>
       </div>
       <div class="hs-card" id="hsCard" aria-live="polite">
         <p class="cap" id="hsK">01 · Display</p>
@@ -1115,14 +1119,14 @@ footer b { color: #fff; font-weight: 700; }
     </div>
     <div class="sim">
       <div class="scene">
-        <img src="assets/scene-home.jpg" alt="복부와 양 허벅지에 WEAR를 착용하고 스쿼트하는 사용자">
+        <img src="assets/pod-sim-home.jpg" alt="팔과 양 허벅지에 WEAR를 착용하고 PIT 옆에서 런지를 하는 사용자">
         <span class="lbl cap">POD × 3 연결됨</span>
-        <span class="pt" data-z="waist" style="left:36.4%;top:46.4%"></span>
-        <span class="pt" data-z="thighL" style="left:28.2%;top:50%"></span>
-        <span class="pt" data-z="thighR" style="left:46.7%;top:49.6%"></span>
+        <span class="pt" data-z="arm" style="left:64.4%;top:31.4%"></span>
+        <span class="pt" data-z="thighL" style="left:52.4%;top:69.5%"></span>
+        <span class="pt" data-z="thighR" style="left:75.6%;top:76.8%"></span>
       </div>
       <div class="ctrl">
-        <p class="cap">POD 피드백 · 스쿼트</p>
+        <p class="cap">POD 피드백 · 런지</p>
         <div class="pats" id="pats">
           <button type="button" data-p="0" aria-pressed="true"><span><b>허벅지 진동</b><span>무릎 각도 조정</span></span><span class="pat" aria-hidden="true"><i style="width:22px"></i><i style="width:22px"></i></span></button>
           <button type="button" data-p="1" aria-pressed="false"><span><b>목표 근육 진동</b><span>진동이 느껴지는 곳에 힘을 더 주세요</span></span><span class="pat" aria-hidden="true"><i style="width:8px"></i><i style="width:14px"></i><i style="width:20px"></i></span></button>
@@ -1139,8 +1143,8 @@ footer b { color: #fff; font-weight: 700; }
       </div>
     </div>
     <div class="pod-more">
-      <figure><img src="assets/pod-render.jpg" alt="POD 디바이스 렌더" loading="lazy"><figcaption><b>POD</b><span>모든 WEAR에 호환되는 코어 패치. 상체, 팔, 다리 어디든 장착합니다</span></figcaption></figure>
-      <figure><img src="assets/wear-arm.jpg" alt="팔 WEAR에 결합된 POD" loading="lazy" style="object-position:50% 25%"><figcaption><b>WEAR · 팔</b><span>덤벨 컬 중 상완이두근 활성도가 부족하면 진동</span></figcaption></figure>
+      <figure><img src="assets/pod-render-v2.jpg" alt="POD 디바이스 렌더" loading="lazy"><figcaption><b>POD</b><span>모든 WEAR에 호환되는 코어 패치. 상체, 팔, 다리 어디든 장착합니다</span></figcaption></figure>
+      <figure><video src="assets/ex-podscreen.mp4" poster="assets/ex-podscreen-poster.jpg" autoplay muted loop playsinline aria-label="WEAR에 결합된 POD 화면이 진동과 방향 안내를 보여 주는 장면"></video><figcaption><b>WEAR · 팔</b><span>덤벨 컬 중 상완이두근 활성도가 부족하면 진동</span></figcaption></figure>
       <figure><img src="assets/pod-feedback.jpg" alt="POD과 좌우 근력 균형 48 대 52 화면" loading="lazy"><figcaption><b>Balance 48 : 52</b><span>좌우 근육 사용 비율을 실시간으로 비교</span></figcaption></figure>
     </div>
     <ul class="pod-spec" aria-label="POD 디테일">
@@ -1176,8 +1180,8 @@ footer b { color: #fff; font-weight: 700; }
 
     <div class="diet" id="diet">
       <div class="dstage" aria-hidden="false">
-        <div class="ph2 a"><img src="assets/loop-food.png" alt="LOOP 음식 추가 화면: 음식 스캔, 최근 기록, 자주 먹는 음식" loading="lazy"></div>
-        <div class="ph2 b"><img src="assets/loop-diet-routine.png" alt="루틴 등록 화면: 식단 전략 함께 제공, 날짜별 식단 기록" loading="lazy"></div>
+        <div class="ph2 a"><img src="assets/loop-food-18pro.webp" alt="LOOP 음식 추가 화면: 음식 스캔, 최근 기록, 자주 먹는 음식" loading="lazy"></div>
+        <div class="ph2 b"><img src="assets/loop-diet-routine-18pro.webp" alt="루틴 등록 화면: 식단 전략 함께 제공, 날짜별 식단 기록" loading="lazy"></div>
         <div class="tag2 t1"><b class="num">210<small style="font-size:.55em"> kcal</small></b><span>닭가슴살 스테이크 · 스캔 기록</span></div>
         <div class="tag2 t2"><b class="num">42일</b><span>루틴 기간 실제 식단 공개</span></div>
       </div>
@@ -1203,10 +1207,10 @@ footer b { color: #fff; font-weight: 700; }
       <div class="drag-hint"><button type="button" id="rPrev" aria-label="이전 장면">←</button><button type="button" id="rNext" aria-label="다음 장면">→</button></div>
     </div>
     <div class="reel" id="reel">
-      <figure><div class="im"><img src="assets/scene-home.jpg" alt="거실에서 WEAR를 입고 스쿼트하는 사용자" loading="lazy"></div><p class="cap">Home</p><h3>집에서도 이어지는 개인 코칭</h3><p>가족이 함께 써도 각자의 기록과 신체 상태를 구분해 맞는 루틴과 피드백을 제공합니다.</p></figure>
+      <figure><div class="im"><img src="assets/scene-home-v2.jpg" alt="거실에서 PIT 옆에 WEAR를 입고 런지를 하는 사용자" loading="lazy" style="object-position:65% 50%"></div><p class="cap">Home</p><h3>집에서도 이어지는 개인 코칭</h3><p>가족이 함께 써도 각자의 기록과 신체 상태를 구분해 맞는 루틴과 피드백을 제공합니다.</p></figure>
       <figure><div class="im"><img src="assets/group-wear.jpg" alt="WEAR를 착용하고 PIT과 함께 운동하는 사람들" loading="lazy"></div><p class="cap">Gym</p><h3>헬스장에서 혼자 운동할 때</h3><p>헬스장에서 혼자 운동할 때 PIT이 곁으로 와서 자세를 보고, POD이 진동으로 알려줍니다.</p></figure>
-      <figure><div class="im"><img src="assets/scene-pilates.jpg" alt="리포머 필라테스 수업 중인 여러 사람" loading="lazy"></div><p class="cap">Group</p><h3>함께 운동해도, 코칭은 개인에게</h3><p>요가, 필라테스, 크로스핏처럼 같은 동작을 해도 각자의 신체 상태와 수준에 맞는 피드백을 받습니다.</p></figure>
-      <figure><div class="im"><img src="assets/scene-arena.jpg" alt="경기장에 모인 크로스핏 팀 선수들" loading="lazy" style="object-position:60% 50%"></div><p class="cap">Arena</p><h3>개인의 운동에서 경기장까지</h3><p>선수별 움직임과 수행 기록을 실시간으로 분석해 데이터 기반의 경기 운영으로 확장합니다.</p></figure>
+      <figure><div class="im"><img src="assets/scene-mats.jpg" alt="매트 위에서 함께 운동하는 사람들 곁의 PIT" loading="lazy" style="object-position:50% 50%"></div><p class="cap">Group</p><h3>함께 운동해도, 코칭은 개인에게</h3><p>요가, 필라테스, 크로스핏처럼 같은 동작을 해도 각자의 신체 상태와 수준에 맞는 피드백을 받습니다.</p></figure>
+      <figure><div class="im"><img src="assets/scene-arena-v2.jpg" alt="경기장에서 버피를 하는 선수 곁의 PIT" loading="lazy" style="object-position:43% 50%"></div><p class="cap">Arena</p><h3>개인의 운동에서 경기장까지</h3><p>선수별 움직임과 수행 기록을 실시간으로 분석해 데이터 기반의 경기 운영으로 확장합니다.</p></figure>
     </div>
   </div>
 
@@ -1222,7 +1226,7 @@ footer b { color: #fff; font-weight: 700; }
             <p>LOOP Admin은 PITBOT이 도입된 운동 공간의 효율적인 운영을 지원합니다. 공간과 운동기구의 배치를 파악하고, PIT의 운영 상태와 공간 이용 현황을 실시간으로 모니터링하며, 쌓인 운영 데이터로 관리와 의사결정을 돕습니다.</p>
             <div class="who"><span>헬스장</span><span>스튜디오</span><span>그룹 운동 공간</span><span>태블릿 대시보드</span></div>
           </div>
-          <div class="hero-shot"><img src="assets/admin-live.webp" alt="LOOP Admin 실시간 관제 대시보드: 실시간 지도, 혼잡도 히트맵, 시간대별 이용, 알림" loading="lazy"></div>
+          <div class="hero-shot"><img src="assets/admin-live-v2.webp" alt="LOOP Admin 실시간 관제 대시보드: 실시간 지도, 혼잡도 히트맵, 시간대별 이용, 알림" loading="lazy"></div>
         </div>
         <div class="gains">
           <div><p class="cond v num">15<small>분</small></p><b>초기 셋업 단축</b><p>PIT 자율주행 한 번으로 공간 구조와 기구, 운영 구역을 약 15분 만에 자동으로 인식합니다.</p></div>
@@ -1234,7 +1238,7 @@ footer b { color: #fff; font-weight: 700; }
 
       <div class="tour x" id="tour">
         <div class="tour-head">
-          <h2>운영 흐름 그대로, 세 단계의 인터페이스</h2>
+          <h2>운영 흐름 그대로,<br>세&nbsp;단계의 인터페이스</h2>
           <div class="chap" id="chap" role="group" aria-label="LOOP Admin 단계">
             <button type="button" data-c="0" aria-pressed="true"><span>01</span><b>자동 셋업</b></button>
             <button type="button" data-c="1" aria-pressed="false"><span>02</span><b>실시간 관제</b></button>
@@ -1244,12 +1248,12 @@ footer b { color: #fff; font-weight: 700; }
         <div class="tour-body">
           <div class="screen" id="screen">
             <div class="stabs" id="stabs" role="group" aria-label="화면 선택"></div>
-            <img class="on" src="assets/admin-setup.webp" alt="PIT 테스트 주행 시작 화면">
-            <img src="assets/admin-mapping.webp" alt="공간·기구 매핑 진행 화면" loading="lazy">
-            <img src="assets/admin-zones.webp" alt="운영 제안 검토 화면" loading="lazy">
-            <img src="assets/admin-live.webp" alt="실시간 관제 대시보드" loading="lazy">
-            <img src="assets/admin-pitbot.webp" alt="PitBot 관리 화면" loading="lazy">
-            <img src="assets/admin-members.webp" alt="회원 관리 화면" loading="lazy">
+            <img class="on" src="assets/admin-setup-v2.webp" alt="PIT 테스트 주행 시작 화면">
+            <img src="assets/admin-mapping-v2.webp" alt="공간·기구 매핑 진행 화면" loading="lazy">
+            <img src="assets/admin-zones-v2.webp" alt="운영 제안 검토 화면" loading="lazy">
+            <img src="assets/admin-live-v2.webp" alt="실시간 관제 대시보드" loading="lazy">
+            <img src="assets/admin-pitbot-v2.webp" alt="PIT 관리 화면" loading="lazy">
+            <img src="assets/admin-members-v2.webp" alt="회원 관리 화면" loading="lazy">
           </div>
           <div class="tinfo" id="tinfo" aria-live="polite">
             <p class="tk" id="tK"></p>
@@ -1380,7 +1384,7 @@ footer b { color: #fff; font-weight: 700; }
     <p class="note" id="subNote"></p>
 
     <div class="wear">
-      <div class="im"><img id="wearImg" src="assets/wear-arm.jpg" alt="WEAR를 착용한 사용자" loading="lazy" style="object-position:50% 30%"></div>
+      <div class="im"><img id="wearImg" src="assets/wear-set.jpg" alt="WEAR 렌더" loading="lazy" style="object-position:50% 50%"></div>
       <div class="txt">
         <h3>WEAR 구매 · 대여</h3>
         <div class="seg" id="segWear" role="group" aria-label="WEAR 이용 방법">
@@ -1642,14 +1646,28 @@ footer b { color: #fff; font-weight: 700; }
       peek.classList.add('show');
     });
     row.addEventListener('mouseleave', function () { peek.classList.remove('show'); });
-    row.addEventListener('mousemove', function (e) { peek.style.left = (e.clientX + 170) + 'px'; peek.style.top = e.clientY + 'px'; });
+    row.addEventListener('mousemove', function (e) { var x = e.clientX + 170; if (x + 150 > innerWidth) x = e.clientX - 170; peek.style.left = x + 'px'; peek.style.top = e.clientY + 'px'; });
   });
 
   /* core value panels */
   var panels = $$('.panel');
   panels.forEach(function (p) {
     var act = function () { panels.forEach(function (q) { q.classList.toggle('on', q === p); }); };
-    p.addEventListener('mouseenter', act); p.addEventListener('focus', act); p.addEventListener('click', act);
+    p.addEventListener('mouseenter', function () { if (Date.now() > panelLock) act(); }); p.addEventListener('focus', act); p.addEventListener('click', act);
+  });
+
+  /* vision rows → 아래 카드: Vision→Ecosystem, Mission→Data, Essence→Coach */
+  var VMAP = [2, 1, 0], panelLock = 0;
+  $$('.vrow').forEach(function (row) {
+    var go = function () {
+      var k = VMAP[+row.dataset.peek];
+      panels.forEach(function (q, j) { q.classList.toggle('on', j === k); });
+      panelLock = Date.now() + 1200;
+      peek.classList.remove('show');
+      $('#panels').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    };
+    row.addEventListener('click', go);
+    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
   /* PIT hotspots */
@@ -1683,8 +1701,8 @@ footer b { color: #fff; font-weight: 700; }
   var PATS = [
     { z: ['thighL', 'thighR'], seq: [1, 1, 0, 0, 1, 1, 0, 0], vib: [180, 120, 180], k: '허벅지 POD · 무릎 각도 조정', t: '“무릎과 발끝이 정면을 향하도록 유지해주세요.”' },
     { z: ['thighL', 'thighR'], seq: [1, 0, 1, 1, 0, 1, 1, 1], vib: [80, 60, 120, 60, 200], k: 'PRESSURE · 근육 교정', t: '“지금 진동이 느껴지는 곳에 힘을 더 주세요. 셋, 넷, 다섯…”' },
-    { z: ['waist', 'thighL', 'thighR'], seq: [1, 1, 1, 0, 0, 0, 0, 0], vib: [400], k: 'POD · 느린 짧은 진동', t: '“범위를 조금 줄이고 정렬을 유지하세요.”' },
-    { z: ['waist', 'thighL', 'thighR'], seq: [1, 1, 1, 1, 1, 1, 1, 1], vib: [700], k: '모든 POD 동시 운동 종료 진동 · PIT 화면 + 음성', t: '“TIME”' }
+    { z: ['arm', 'thighL', 'thighR'], seq: [1, 1, 1, 0, 0, 0, 0, 0], vib: [400], k: 'POD · 느린 짧은 진동', t: '“범위를 조금 줄이고 정렬을 유지하세요.”' },
+    { z: ['arm', 'thighL', 'thighR'], seq: [1, 1, 1, 1, 1, 1, 1, 1], vib: [700], k: '모든 POD 동시 운동 종료 진동 · PIT 화면 + 음성', t: '“TIME”' }
   ];
   var wave = $('#wave'), bars = [];
   for (var i = 0; i < 48; i++) { var bi = document.createElement('i'); wave.appendChild(bi); bars.push(bi); }
@@ -1818,7 +1836,7 @@ footer b { color: #fff; font-weight: 700; }
   seg($('#segWho'), function (v) { $('#plansMe').hidden = v !== 'me'; $('#plansBiz').hidden = v !== 'biz'; });
   $$('a[data-plan="biz"]').forEach(function (a) { a.addEventListener('click', function () { var b = $('#segWho button[data-v="biz"]'); if (b) b.click(); }); });
   var WEAR = {
-    buy: ['개인 구매', 'LOOP 앱에서 WEAR 구매를 선택하면 전용 패키지 박스에 담겨 집으로 배송됩니다. 대근육 부위별로 필요한 WEAR를 골라 어디서든 운동합니다.', 'assets/wear-arm.jpg', '50% 30%'],
+    buy: ['개인 구매', 'LOOP 앱에서 WEAR 구매를 선택하면 전용 패키지 박스에 담겨 집으로 배송됩니다. 대근육 부위별로 필요한 WEAR를 골라 어디서든 운동합니다.', 'assets/wear-set.jpg', '50% 50%'],
     rent: ['헬스장 대여', '개인 WEAR가 없어도 WEAR 대여가 가능한 헬스장에서 빌려 입고 운동할 수 있습니다. 로그인하면 내 기록이 그대로 이어집니다.', 'assets/group-wear.jpg', '40% 50%']
   };
   seg($('#segWear'), function (v) {
@@ -1897,7 +1915,7 @@ footer b { color: #fff; font-weight: 700; }
   }
 
   /* 개인: 운동하는 곳과 횟수로 내 요금 계산 */
-  var PLACES = {"gym": {"img": "assets/group-wear.jpg", "t": "헬스장에서 혼자 운동할 때", "d": "헬스장에서 혼자 운동할 때 PIT이 곁으로 와서 자세를 보고, POD이 진동으로 알려줍니다."}, "group": {"img": "assets/scene-pilates.jpg", "t": "함께 운동해도, 코칭은 개인에게", "d": "요가, 필라테스, 크로스핏처럼 같은 동작을 해도 각자의 신체 상태와 수준에 맞는 피드백을 받습니다."}, "home": {"img": "assets/scene-home.jpg", "t": "집에서도 이어지는 개인 코칭", "d": "가족이 함께 써도 각자의 기록과 신체 상태를 구분해 맞는 루틴과 피드백을 제공합니다."}};
+  var PLACES = {"gym": {"img": "assets/group-wear.jpg", "t": "헬스장에서 혼자 운동할 때", "d": "헬스장에서 혼자 운동할 때 PIT이 곁으로 와서 자세를 보고, POD이 진동으로 알려줍니다."}, "group": {"img": "assets/scene-mats.jpg", "t": "함께 운동해도, 코칭은 개인에게", "d": "요가, 필라테스, 크로스핏처럼 같은 동작을 해도 각자의 신체 상태와 수준에 맞는 피드백을 받습니다."}, "home": {"img": "assets/scene-home-v2.jpg", "t": "집에서도 이어지는 개인 코칭", "d": "가족이 함께 써도 각자의 기록과 신체 상태를 구분해 맞는 루틴과 피드백을 제공합니다."}};
   var where = 'gym', people = S.home.people, nSess = $('#nSess');
   function renderMine() {
     var n = +nSess.value, hm = where === 'home', P = PLACES[where];
