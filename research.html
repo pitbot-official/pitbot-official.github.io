@@ -53,6 +53,13 @@ footer{color:#5A5B61}
 }
 /* 착지하는 순간 글자가 차례로 살짝 들썩 */
 @keyframes bump{0%,76%,100%{transform:none}81%{transform:translateY(-12%)}88%{transform:none}}
+/* 공개까지 남은 시간 */
+.cd{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,1.6vw,18px);margin-top:clamp(28px,4vw,44px);font-variant-numeric:tabular-nums}
+.cd div{display:grid;justify-items:center;gap:6px;min-width:2.4ch}
+.cd b{font-size:clamp(40px,7vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;color:#FFFFFF}
+.cd small{font-size:13.5px;font-weight:600;color:#8E8F96}
+.cd i{font-style:normal;font-size:clamp(32px,5.4vw,58px);font-weight:600;line-height:1.05;color:#FF6B12}
+.cd-done{margin-top:clamp(28px,4vw,44px);font-weight:700;color:#FFFFFF}
 </style>
 </head>
 <body>
@@ -60,7 +67,25 @@ footer{color:#5A5B61}
   <div class="logo"><svg class="sym" viewBox="0 0 88 45" aria-hidden="true"><path fill="currentColor" d="M0.343638 27.4258L19.565 8.20448C19.7834 7.98601 20.0798 7.86328 20.3887 7.86328H30.1992C30.5082 7.86328 30.8045 7.74054 31.023 7.52208L38.2039 0.3412C38.4223 0.122733 38.7186 0 39.0276 0H54.3715C54.6805 0 54.9768 0.122732 55.1953 0.341199L86.9396 32.0855C87.6735 32.8194 87.1537 34.0742 86.1159 34.0742H74.5579C74.249 34.0742 73.9527 34.1969 73.7342 34.4154L64.2235 43.9261C64.005 44.1446 63.7087 44.2673 63.3997 44.2673H1.16737C0.129528 44.2673 -0.390227 43.0125 0.343638 42.2787L8.20691 34.4154C8.42538 34.1969 8.72169 34.0742 9.03064 34.0742H69.2244C70.2622 34.0742 70.782 32.8194 70.0481 32.0855L41.4074 3.44482C40.9525 2.98989 40.2149 2.98989 39.76 3.44482L14.1315 29.0733C13.913 29.2917 13.6167 29.4145 13.3078 29.4145H1.16737C0.129528 29.4145 -0.390226 28.1597 0.343638 27.4258Z"/></svg><svg class="wm" viewBox="0 0 205 32" role="img" aria-label="PITBOT"><g fill="currentColor"><path class="ch" style="--i:5" d="M182.641 31.971V6.85092H169.167V0H204.336V6.85092H190.862V31.971H182.641Z"/><path class="ch" style="--i:4" d="M127.519 25.3484V6.62256C127.519 2.64902 130.168 0 134.141 0H160.815C164.788 0 167.437 2.64902 167.437 6.62256V25.3484C167.437 29.3219 164.788 31.971 160.815 31.971H134.141C130.168 31.971 127.519 29.3219 127.519 25.3484ZM136.928 25.12H158.029C158.759 25.12 159.216 24.6633 159.216 23.9325V8.03841C159.216 7.30765 158.759 6.85092 158.029 6.85092H136.928C136.197 6.85092 135.74 7.30765 135.74 8.03841V23.9325C135.74 24.6633 136.197 25.12 136.928 25.12Z"/><path class="ch" style="--i:3" d="M87.6157 31.971V12.56H112.965C113.695 12.56 114.152 12.1033 114.152 11.3725V8.03841C114.152 7.30765 113.695 6.85092 112.965 6.85092H87.6157V0H115.842C119.77 0 122.373 2.60335 122.373 6.53121V13.1994C124.52 14.2042 125.799 16.3052 125.799 19.0912V25.4397C125.799 29.3676 123.195 31.971 119.267 31.971H87.6157ZM116.39 25.12C117.121 25.12 117.578 24.6633 117.578 23.9325V20.5984C117.578 19.8677 117.121 19.4109 116.39 19.4109H95.837V25.12H116.39Z"/><path class="ch" style="--i:2" d="M64.1954 31.971V6.85092H50.7217V0H85.8903V6.85092H72.4166V31.971H64.1954Z"/><path class="ch" style="--i:1" d="M40.7734 31.971V0H48.9947V31.971H40.7734Z"/><path class="ch" style="--i:0" d="M39.0509 12.7884C39.0509 16.7619 36.4018 19.4109 32.4282 19.4109H8.22123V31.971H0V12.56H29.6421C30.3729 12.56 30.8296 12.1033 30.8296 11.3725V8.03841C30.8296 7.30765 30.3729 6.85092 29.6421 6.85092H0V0H32.4282C36.4018 0 39.0509 2.64902 39.0509 6.62256V12.7884Z"/></g></svg></div>
   <h1>12월 4일 공개 예정입니다</h1>
   <p>곧 만나요!</p>
+  <div class="cd" id="cd" role="timer" aria-label="공개까지 남은 시간"><div><b id="cdH">--</b><small>시간</small></div><i>:</i><div><b id="cdM">--</b><small>분</small></div><i>:</i><div><b id="cdS">--</b><small>초</small></div></div>
+  <p class="cd-done" id="cdDone" hidden>지금 열리고 있어요. 잠시 뒤 새로고침해 주세요.</p>
 </main>
 <footer>© 2026 PITBOT</footer>
+<script>
+(function(){
+  var T=new Date('2026-12-04T00:00:00+09:00').getTime(), h=document.getElementById('cdH'), m=document.getElementById('cdM'), s=document.getElementById('cdS'), reloaded=0;
+  function two(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var left=Math.max(0,T-Date.now()), t=Math.floor(left/1000);
+    h.textContent=two(Math.floor(t/3600)); m.textContent=two(Math.floor(t%3600/60)); s.textContent=two(t%60);
+    if(left<=0){
+      document.getElementById('cd').hidden=true; document.getElementById('cdDone').hidden=false;
+      /* 공개 시각이 지나면 1분마다 한 번씩 새로 불러, 사이트가 열리면 바로 보이게 */
+      if(Date.now()-reloaded>60000){ if(reloaded) location.reload(); reloaded=Date.now(); }
+    }
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
