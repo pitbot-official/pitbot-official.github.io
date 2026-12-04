@@ -19,7 +19,9 @@
 @font-face { font-family: "Pretendard PB"; src: url("../assets/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 /* PITBOT 전시 키오스크 (아이패드 Pro 13" 세로).
    첫 화면: 1032×1376 무대(아이패드 Pro 13" 세로의 CSS 크기)를 화면에 맞게 확대·축소. COMMA 키오스크와 같은 방식.
-   리서치·공식 홈페이지: 같은 사이트의 실제 페이지를 키오스크 막대 아래 전체 화면 틀에 띄운다. 페이지 내용은 고치지 않는다.
+   12-04 수정 요청: 첫 화면에서 PIT 이미지·버튼 설명·팀 이름을 빼고, 20초 안내를 넣었다.
+   리서치·공식 홈페이지: 같은 사이트의 실제 페이지를 키오스크 막대 아래 전체 화면 틀에 띄운다.
+   페이지 파일은 고치지 않고, 키오스크 안에서만 빼는 부분은 아래 PAGE_CSS로 가린다.
    색: 검정·화이트·키컬러 #FF6B12. 주황은 누를 수 있는 곳과 브랜드 문구에만. */
 :root {
   --black: #0A0A0B;
@@ -73,35 +75,22 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
 .st-h .o { color: var(--orange); }
 .st-ko { position: absolute; left: 64px; top: 398px; font-size: 24px; line-height: 1.5; font-weight: 500; color: rgba(255, 255, 255, .82); letter-spacing: -.01em; }
 
-.st-pit { position: absolute; left: 0; top: 500px; width: 1032px; height: 510px; overflow: hidden; background: #E8600E; }
-.st-pit img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; transform-origin: 75% 60%; }
-.st-pit .cap { position: absolute; left: 64px; bottom: 40px; display: grid; gap: 6px; color: var(--black); }
-.st-pit .cap b { font-family: var(--display); font-stretch: 62%; font-weight: 900; font-size: 64px; line-height: .9; text-transform: uppercase; }
-.st-pit .cap span { font-size: 19px; font-weight: 600; line-height: 1.45; }
-
-.st-cta { position: absolute; left: 64px; right: 64px; top: 1040px; height: 236px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.st-cta { position: absolute; left: 64px; right: 64px; top: var(--cta-top, 600px); bottom: 150px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cta {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; text-align: left;
-  padding: 34px 34px 30px; border-radius: 6px; transition: filter .2s var(--ease);
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left;
+  padding: 44px 40px 40px 44px; border-radius: 6px; transition: filter .2s var(--ease);
 }
 .cta:active { filter: brightness(.9); }
-.cta b { display: block; font-size: 46px; line-height: 1.16; font-weight: 800; letter-spacing: -.035em; }
-.cta .row { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.cta small { font-size: 17.5px; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; }
-.cta svg { width: 44px; height: 44px; flex: none; }
+.cta b { display: block; font-size: 56px; line-height: 1.14; font-weight: 800; letter-spacing: -.035em; }
+.cta svg { width: 60px; height: 60px; flex: none; align-self: flex-end; }
 .cta.r { background: var(--white); color: var(--ink); }
-.cta.r small { color: var(--ink-2); }
 .cta.h { background: var(--orange); color: var(--black); }
-.cta.h small { color: rgba(10, 10, 11, .74); }
 
-.st-foot { position: absolute; left: 64px; right: 64px; top: 1304px; display: flex; justify-content: space-between; gap: 24px; font-size: 15px; font-weight: 500; color: var(--stone); }
-.st-foot b { color: var(--white); font-weight: 700; }
+.st-note { position: absolute; left: 64px; right: 64px; bottom: 76px; font-size: 20px; line-height: 1.5; font-weight: 500; color: var(--stone); letter-spacing: -.01em; }
 
 .rise { opacity: 0; transform: translateY(14px); }
 .ready .rise { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .ready .w1 { transition-delay: .08s; } .ready .w2 { transition-delay: .16s; } .ready .w3 { transition-delay: .24s; } .ready .w4 { transition-delay: .32s; }
-@keyframes drift { from { transform: scale(1); } to { transform: scale(1.04); } }
-.ready .st-pit img { animation: drift 22s ease-in-out infinite alternate; }
 
 /* ── 키오스크 막대 + 페이지 틀 ── */
 #kbar {
@@ -149,7 +138,6 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
 
 @media (prefers-reduced-motion: reduce) {
   .rise, .ready .rise { opacity: 1; transform: none; transition: none; }
-  .ready .st-pit img { animation: none; }
   .kb-load::after { animation-duration: 2.4s; }
 }
 </style>
@@ -173,21 +161,11 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
     </div>
     <h1 class="st-h rise w1"><span>Your trainer,</span><span class="o">always on.</span></h1>
     <p class="st-ko rise w2">누구나 언제든 자신에게 맞는 코칭을 경험할 수 있는<br>피지컬 AI 피트니스 플랫폼</p>
-    <figure class="st-pit rise w3">
-      <img src="../assets/pit-render-v2.jpg" alt="PITBOT의 코칭 로봇 PIT">
-      <figcaption class="cap"><b>PIT</b><span>자율주행 코칭 로봇</span></figcaption>
-    </figure>
-    <div class="st-cta rise w4">
-      <button class="cta r" type="button" data-go="research">
-        <b>리서치<br>보러 가기</b>
-        <span class="row"><small>설문 50명, 헬스장 8곳 관찰,<br>인터뷰 8명에서 찾은 질문</small><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#ico-arw"/></svg></span>
-      </button>
-      <button class="cta h" type="button" data-go="home">
-        <b>공식 홈페이지<br>둘러보기</b>
-        <span class="row"><small>PIT·POD·WEAR와 LOOP 앱,<br>구독과 운영 방식까지</small><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#ico-arw"/></svg></span>
-      </button>
+    <div class="st-cta rise w3">
+      <button class="cta r" type="button" data-go="research"><b>리서치<br>보러 가기</b><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#ico-arw"/></svg></button>
+      <button class="cta h" type="button" data-go="home"><b>공식 홈페이지<br>둘러보기</b><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#ico-arw"/></svg></button>
     </div>
-    <div class="st-foot rise w4"><span>Team <b>곽예소 · 이호진 · 전지민 · 최혜윤</b></span><span>고려대학교 제품개발 (Capstone Design)</span></div>
+    <p class="st-note rise w4">20초 동안 조작이 없으면 처음 화면으로 돌아가요</p>
   </div></div>
 </div>
 
@@ -208,7 +186,7 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
 
 <div class="idle" id="idle" aria-live="polite">
   <div class="box">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/><circle id="idleArc" cx="60" cy="60" r="52" fill="none" stroke="#FF6B12" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/><circle id="idleArc" cx="60" cy="60" r="52" fill="none" stroke="#FF6B12" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="idleNum" x="60" y="61" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="44" font-weight="800">5</text></svg>
     <b>잠시 후 처음 화면으로 돌아가요</b>
     <span>계속 보시려면 화면을 눌러 주세요</span>
   </div>
@@ -255,16 +233,51 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
     loadEl.classList.toggle('on', !!(F && F.loading));
   }
 
+  /* 키오스크 안에서만 입히는 모양. 공개 페이지 파일은 그대로 둔다. */
+  var BASE_CSS = '*{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}';
+  var PAGE_CSS = {
+    /* 리서치 (12-04 요청): 막대에 '처음으로'·'공식 홈페이지 보기'가 있으니 머리글의 'PITBOT 홈'은 뺀다.
+       '한눈에'는 제목·도입 문단과 '알게 된 것이 제품이 되기까지'를 빼고 조사 다섯 가지만 남긴다. */
+    research: '.top .pill{display:none!important}' +
+      '#flow .h2,#flow .h2+.lead,#flow .stairs~*{display:none!important}' +
+      '#flow .stairs{margin-top:0!important}',
+    home: ''
+  };
+  function dress(name, doc) {
+    if (!doc || !doc.documentElement || doc.getElementById('kiosk-dress')) return;
+    var st = doc.createElement('style');
+    st.id = 'kiosk-dress';
+    st.textContent = BASE_CSS + (PAGE_CSS[name] || '');
+    (doc.head || doc.documentElement).appendChild(st);
+    frames[name].doc = doc;
+  }
+  /* 다 읽힐 때까지 기다리지 않고, 새 문서가 생긴 첫 장면에 입힌다 (뺀 부분이 잠깐 보였다 사라지지 않게) */
+  function watch(name) {
+    var F = frames[name], old = F.doc, n = 0;
+    (function tick() {
+      var d = null;
+      try { d = F.iframe.contentDocument; } catch (e) {}
+      if (d && d !== old && d.URL !== 'about:blank') {
+        if (d.documentElement) { dress(name, d); return; }
+        var mo = new MutationObserver(function () { if (d.documentElement) { mo.disconnect(); dress(name, d); } });
+        mo.observe(d, { childList: true, subtree: true });
+        return;
+      }
+      if (++n < 900) requestAnimationFrame(tick);
+    })();
+  }
+
   function makeFrame(name, src) {
     var P = PAGES[name];
     var f = document.createElement('iframe');
     f.title = P.title;
     f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
     f.setAttribute('allowfullscreen', '');
-    var F = frames[name] = { iframe: f, dirty: false, loading: true, held: [] };
+    var F = frames[name] = { iframe: f, dirty: false, loading: true, held: [], doc: null };
     f.addEventListener('load', function () { prepare(name); });
     f.src = src;
     P.el.appendChild(f);
+    watch(name);
     return F;
   }
 
@@ -274,16 +287,14 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
     F.loading = false; F.held = []; setLoading();
     try { win = F.iframe.contentWindow; doc = F.iframe.contentDocument; } catch (e) { return; }
     if (!doc || !doc.head) return;
-    var st = doc.createElement('style');
-    st.textContent = '*{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent}';
-    doc.head.appendChild(st);
+    dress(name, doc);
     var touched = function () { F.dirty = true; poke(); };
     ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (t) { win.addEventListener(t, touched, { passive: true, capture: true }); });
     doc.addEventListener('gesturestart', function (e) { e.preventDefault(); });
     doc.addEventListener('dblclick', function (e) { e.preventDefault(); });
     doc.addEventListener('click', function (e) { onFrameClick(e, name); }, true);
     win.open = function (u) { route(new URL(String(u), win.location.href), name); return null; };
-    win.addEventListener('pagehide', function () { F.loading = true; setLoading(); });
+    win.addEventListener('pagehide', function () { F.loading = true; setLoading(); watch(name); });
     if (cur !== name) hold(name);
   }
 
@@ -379,9 +390,9 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2400);
   }
 
-  /* 90초 동안 아무도 안 만지면 10초 안내 뒤 첫 화면으로 (COMMA 키오스크와 같음) */
-  var IDLE = 90000, WARN = 10000, last = Date.now(), warned = false;
-  var idleEl = $('#idle'), arc = $('#idleArc');
+  /* 20초 동안 조작이 없으면 첫 화면으로 (12-04 요청). 마지막 5초는 안내 창에서 센다. */
+  var IDLE = 20000, WARN = 5000, last = Date.now(), warned = false;
+  var idleEl = $('#idle'), arc = $('#idleArc'), num = $('#idleNum');
   function poke() { last = Date.now(); if (warned) { warned = false; idleEl.classList.remove('on'); } }
   ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (t) { addEventListener(t, poke, { passive: true, capture: true }); });
   function soundPlaying() {
@@ -392,7 +403,10 @@ body.in-page #start { opacity: 0; visibility: hidden; transition: opacity .45s v
     if (cur === 'start' || soundPlaying()) { last = Date.now(); return; }
     var t = Date.now() - last;
     if (t > IDLE - WARN && !warned) { warned = true; idleEl.classList.add('on'); }
-    if (warned) arc.style.strokeDashoffset = (327 * Math.min(1, (t - (IDLE - WARN)) / WARN)).toFixed(1);
+    if (warned) {
+      arc.style.strokeDashoffset = (327 * Math.min(1, (t - (IDLE - WARN)) / WARN)).toFixed(1);
+      num.textContent = String(Math.max(1, Math.ceil((IDLE - t) / 1000)));
+    }
     if (t > IDLE) { warned = false; idleEl.classList.remove('on'); show('start'); }
   }, 250);
 
