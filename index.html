@@ -157,14 +157,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .diagram .nd .ko { fill: var(--stone); font: 600 13px var(--body); }
 .diagram .ed { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1.5; transition: stroke .3s, opacity .3s; }
 .diagram .ed.hap { stroke: rgba(255,107,18,.6); }
-.diagram .dot { fill: #fff; transition: opacity .3s; }
-.diagram .dot.hap { fill: var(--orange); }
 .diagram.focus .nd rect { opacity: .35; }
 .diagram.focus .nd.on rect { opacity: 1; fill: #26160C; stroke: var(--orange); }
 .diagram.focus .ed { opacity: .12; }
 .diagram.focus .ed.on { opacity: 1; stroke: var(--orange); }
-.diagram.focus .dot { opacity: .1; }
-.diagram.focus .dot.on { opacity: 1; fill: var(--orange); }
 .sys-info { border-left: 1px solid var(--line-d); padding-left: 24px; display: flex; flex-direction: column; gap: 14px; }
 .sys-info .k { color: var(--orange); }
 .sys-info h3 { font-size: 44px; }
@@ -894,16 +890,6 @@ footer b { color: #fff; font-weight: 700; }
           <g class="nd" data-n="market" tabindex="0" role="button" aria-label="루틴 마켓"><rect x="570" y="296" width="210" height="128" rx="8"/><text class="nm" x="590" y="342">ROUTINE MARKET</text><text class="ko" x="590" y="370">루틴 공유 · 자산화</text><text class="ko" x="590" y="396">등록 · 수익 정산</text></g>
           <g class="nd" data-n="app" tabindex="0" role="button" aria-label="LOOP 앱"><rect x="890" y="86" width="175" height="128" rx="8"/><text class="nm" x="910" y="132">LOOP</text><text class="ko" x="910" y="160">개인 사용자 앱</text><text class="ko" x="910" y="186">루틴 · 기록 · 결제</text></g>
           <g class="nd" data-n="admin" tabindex="0" role="button" aria-label="LOOP Admin"><rect x="890" y="296" width="175" height="128" rx="8"/><text class="nm" x="910" y="342">LOOP ADMIN</text><text class="ko" x="910" y="370">운동 공간 운영자</text><text class="ko" x="910" y="396">관제 · KPI · PIT 제어</text></g>
-
-          <circle class="dot" data-e="p1" r="4"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-          <circle class="dot hap" data-e="p2" r="4"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-          <circle class="dot hap" data-e="p3" r="4"><animateMotion dur="1.3s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-          <circle class="dot" data-e="p4" r="4"><animateMotion dur="1.9s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-          <circle class="dot" data-e="p5" r="4"><animateMotion dur="1.9s" begin=".9s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
-          <circle class="dot" data-e="p6" r="4"><animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
-          <circle class="dot" data-e="p7" r="4"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
-          <circle class="dot" data-e="p8" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p8"/></animateMotion></circle>
-          <circle class="dot" data-e="p9" r="4"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#p9"/></animateMotion></circle>
         </svg>
       </div>
     </div>
@@ -1576,7 +1562,7 @@ footer b { color: #fff; font-weight: 700; }
     app: ['Application', 'LOOP', '개인 사용자의 앱. 신체 정보와 식단 기록, 루틴 선택과 조정, 운동 리포트, 루틴 마켓 이용과 등록, 결제를 맡습니다.'],
     admin: ['Application', 'LOOP Admin', '운동 공간 운영자의 관제 화면. 실시간 지도와 KPI 대시보드로 PIT을 제어하고, 회원 구독과 코칭 현황을 봅니다.']
   };
-  var dg = $('#diagram'), ndEls = $$('.nd', dg), edEls = $$('.ed', dg), dotEls = $$('.dot', dg);
+  var dg = $('#diagram'), ndEls = $$('.nd', dg), edEls = $$('.ed', dg);
   var siK = $('#siK'), siT = $('#siT'), siD = $('#siD'), defInfo = [siK.textContent, siT.textContent, siD.textContent];
   var chipsBox = $('#chips'), current = null;
   Object.keys(NODES).forEach(function (k) {
@@ -1593,7 +1579,6 @@ footer b { color: #fff; font-weight: 700; }
       e.classList.toggle('on', on);
       if (on) { linked[e.dataset.a] = 1; linked[e.dataset.b] = 1; }
     });
-    dotEls.forEach(function (d) { d.classList.toggle('on', document.getElementById(d.dataset.e).classList.contains('on')); });
     ndEls.forEach(function (n) { n.classList.toggle('on', !!linked[n.dataset.n] || n.dataset.n === k); });
     $$('button', chipsBox).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.n === k)); });
     var info = k ? NODES[k] : defInfo;
@@ -1605,8 +1590,6 @@ footer b { color: #fff; font-weight: 700; }
     n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusNode(n.dataset.n); } });
   });
   dg.addEventListener('mouseleave', function () { if (!mq.matches) focusNode(null); });
-  var dgSvg = dg.querySelector('svg');
-  if (reduce && dgSvg.pauseAnimations) dgSvg.pauseAnimations();
 
   /* count up when stats come into view */
   if (!reduce && 'IntersectionObserver' in window) {
