@@ -383,7 +383,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .apanel b { display: block; font-size: 17px; letter-spacing: -.02em; }
 .apanel p { color: var(--ink-2); font-size: 14.5px; margin-top: 4px; }
 
-
 /* audience switch: one product intro for members, one for operators */
 .aud { display: inline-flex; gap: 4px; margin-top: 40px; padding: 4px; border-radius: 999px; background: var(--char-2); box-shadow: inset 0 0 0 1px var(--line-d); max-width: 100%; }
 .aud button { display: grid; gap: 1px; text-align: left; padding: 10px 22px 11px; border-radius: 999px; transition: background .3s, color .3s; }
@@ -575,7 +574,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .ebar { background: var(--ink); color: #fff; margin: calc(-1 * clamp(100px, 12vw, 170px)) 0 clamp(64px, 8vw, 110px); }
 .ebar-in { display: flex; justify-content: space-between; align-items: center; gap: 8px 28px; flex-wrap: wrap; padding-block: 16px; font-size: 15px; font-weight: 700; }
 .ebar b { font-size: 30px; color: var(--orange); margin-right: 12px; vertical-align: -3px; }
-.hero-eb { display: block; margin-bottom: 14px; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.hero-eb { display: block; font-size: 14.5px; font-weight: 700; text-decoration: none; }
 .hero-eb::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: var(--orange); vertical-align: 2px; }
 .plan .seg.bill { align-self: flex-start; background: var(--fog); box-shadow: none; }
 .plan .seg.bill button { padding: 8px 16px; font-size: 13.5px; }
@@ -679,10 +678,6 @@ footer { background: var(--black); color: var(--stone); padding-block: 40px calc
 footer .row { display: flex; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
 footer b { color: #fff; font-weight: 700; }
 
-/* modal */
-.modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.92); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) var(--gr) max(16px, env(safe-area-inset-bottom, 0px)) var(--gl); }
-.modal video { width: min(1280px, 100%); max-height: 84vh; border-radius: 6px; background: #000; }
-.modal .close { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.1); font-size: 20px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
@@ -814,7 +809,6 @@ footer b { color: #fff; font-weight: 700; }
       <div class="side">
         <p>누구나 언제든 자신에게 맞는 코칭을 경험할 수 있는 피지컬 AI 피트니스 플랫폼</p>
         <a class="hero-eb" id="heroEb" href="#subscription"></a>
-        <button class="pill fill" id="filmBtn" type="button"><i class="tri"></i>브랜드 필름 0:45</button>
       </div>
     </div>
   </div>
@@ -1075,7 +1069,6 @@ footer b { color: #fff; font-weight: 700; }
       <figure><video src="assets/pit-recognition.mp4" poster="assets/pit-recognition-poster.jpg" autoplay muted loop playsinline aria-label="PIT이 사용자를 인식하는 영상"></video><figcaption class="cap">사용자 인식</figcaption></figure>
     </div>
   </div>
-
 
   <div class="bodyc x" id="body">
     <div class="bodyc-head">
@@ -1462,10 +1455,6 @@ footer b { color: #fff; font-weight: 700; }
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="PITBOT 브랜드 필름" hidden>
-  <button class="close" id="modalClose" type="button" aria-label="닫기">×</button>
-  <video id="film" src="assets/brandfilm.mp4" poster="assets/hero-poster.jpg" controls playsinline preload="none"></video>
-</div>
 
 <script>
 (function () {
@@ -1858,18 +1847,8 @@ footer b { color: #fff; font-weight: 700; }
     sIO.observe($('#startList'));
   } else { $$('#startList li').forEach(function (li) { li.classList.add('lit'); }); }
 
-  /* film modal */
-  var modal = $('#modal'), film = $('#film'), heroV = $('#heroVideo'), filmBtn = $('#filmBtn');
-  function closeFilm() { film.pause(); modal.hidden = true; document.body.style.overflow = ''; if (!reduce) heroV.play().catch(function () {}); filmBtn.focus(); }
-  filmBtn.addEventListener('click', function () {
-    modal.hidden = false; document.body.style.overflow = 'hidden'; heroV.pause(); film.currentTime = 0;
-    film.play().catch(function () {}); $('#modalClose').focus();
-  });
-  $('#modalClose').addEventListener('click', closeFilm);
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeFilm(); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (!modal.hidden) closeFilm();
     if (!sheet.hidden) setSheet(false);
   });
 
